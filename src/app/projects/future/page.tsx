@@ -55,6 +55,14 @@ export default function FutureProjectPage() {
                     </div>
                 </section>
 
+                <section aria-labelledby="installation-photos-heading" className="mb-16">
+                    <h2 id="installation-photos-heading" className="text-3xl font-bold tracking-tight mb-6">Installation photography</h2>
+                    <figure className="max-w-xl">
+                        <Image src="/future/thrift-shop-installation.webp" alt="Future installed on an LED cube beneath the skylights at Enter Through the Thrift Shop in New York" width={1012} height={1800} sizes="(max-width: 640px) 100vw, 576px" className="w-full h-auto rounded-2xl" />
+                        <figcaption className="text-sm text-white/60 mt-3 leading-relaxed"><em>Future</em> at Enter Through the Thrift Shop, New York. Photograph supplied by Bård Ionson.</figcaption>
+                    </figure>
+                </section>
+
                 <section id="exhibition-film" aria-labelledby="film-heading" className="scroll-mt-24 mb-16">
                     <h2 id="film-heading" className="text-3xl font-bold tracking-tight mb-4">Inside the exhibition</h2>
                     <p className="text-lg text-white/70 leading-relaxed max-w-3xl mb-6">A film by Bård Ionson documenting <em>Future</em> at <em>Enter Through the Thrift Shop</em> in Greenwich Village, New York.</p>

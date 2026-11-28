@@ -18,8 +18,8 @@ The exhibition brings paintings, Super 8 film, photography, and generative media
 
 [Watch Bård’s exhibition film](/projects/future#exhibition-film)
 
-![Installation view of Future, a collaboration between Justin Aversano and Bård Ionson](/exhibition-art/node-occupy-future.webp)
+![Future installed on an LED cube at Enter Through the Thrift Shop in New York](/future/thrift-shop-installation.webp)
 
-*Installation photograph supplied by Bård Ionson.*
+*Future at Enter Through the Thrift Shop, New York. Photograph supplied by Bård Ionson.*
 
 [Official exhibition background](https://momentsoftheunknown.com/rsvp/)

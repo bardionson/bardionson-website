@@ -18,7 +18,7 @@ export default function ExhibitionsPage() {
             venue: "60–62 East 11th Street, New York",
             description: "Future, a collaboration between Justin Aversano and Bård Ionson, was presented in Aversano’s artist-led exhibition across seven floors in Greenwich Village. Curated by Justin Aversano and Viktoria Nagibina.",
             link: "/exhibitions/enter-through-the-thrift-shop-2026",
-            image: "/exhibition-art/node-occupy-future.webp"
+            image: "/future/thrift-shop-installation.webp"
         },
         {
             title: "./spiral",
