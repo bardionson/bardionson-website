@@ -4,6 +4,13 @@ import Image from "next/image";
 export default function PortfolioPage() {
     const works = [
         {
+            title: "Future — Moments Of The Unknown",
+            description: "A collaboration with Justin Aversano. 366 Polaroids meet more than 10,000 AI-generated portraits in a StyleGAN moving image that blends real people and imagined identities. Installation photography, an exhibition film, and the project’s exhibition history.",
+            link: "/projects/future",
+            platform: "With Justin Aversano",
+            image: "/exhibition-art/node-occupy-future.webp"
+        },
+        {
             title: "Fire and Bone",
             description: "Double Take #1 with Hash Gallery. Extending my interest in elemental materials, transformation, and the slow grammar of the moving image.",
             link: "https://www.hashgallery.digital/double-take-1",
@@ -153,7 +160,7 @@ export default function PortfolioPage() {
                                 <span className="inline-block text-xs bg-primary/20 text-primary border border-primary/30 rounded-full px-3 py-1 mb-4">{work.platform}</span>
                                 <p className="text-white/60 mb-6 leading-relaxed">{work.description}</p>
                                 <a href={work.link} target={work.link.startsWith("/") ? undefined : "_blank"} rel={work.link.startsWith("/") ? undefined : "noreferrer"} className="inline-flex items-center text-primary hover:text-white font-medium pb-1 border-b border-primary/30 hover:border-primary transition-all">
-                                    {work.link === "/california" ? "Explore California" : "View Collection →"}
+                                    {work.link === "/projects/future" ? "Explore Future" : work.link === "/california" ? "Explore California" : "View Collection →"}
                                 </a>
                             </div>
                         </div>

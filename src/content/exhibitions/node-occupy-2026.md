@@ -9,6 +9,8 @@ link: 'https://nodefoundation.com/program/occupy'
 
 *Future*, a collaboration between Justin Aversano and Bård Ionson, is on view in **OCCUPY 2** at **NODE, Palo Alto, California**.
 
+[Explore the Future project](/projects/future)
+
 ### On view
 
 - November 27–29, 2026

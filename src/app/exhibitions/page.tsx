@@ -13,6 +13,14 @@ export default function ExhibitionsPage() {
             image: "/exhibition-art/node-occupy-future.webp"
         },
         {
+            title: "Future — Enter Through the Thrift Shop",
+            date: "November 11–26, 2026",
+            venue: "60–62 East 11th Street, New York",
+            description: "Future, a collaboration between Justin Aversano and Bård Ionson, was presented in Aversano’s artist-led exhibition across seven floors in Greenwich Village. Curated by Justin Aversano and Viktoria Nagibina.",
+            link: "/exhibitions/enter-through-the-thrift-shop-2026",
+            image: "/exhibition-art/node-occupy-future.webp"
+        },
+        {
             title: "./spiral",
             date: "September 3–11, 2026",
             venue: "Fondazione Aversano, New York / SuperRare",
@@ -95,7 +103,7 @@ export default function ExhibitionsPage() {
         slug?: string;
     };
 
-    const historicExhibitions = getAllExhibitions().filter(ex => !['node-occupy-2026', 'spiral-superrare-2026', 'balloons-in-the-sky-lisbon-2026'].includes(ex.slug));
+    const historicExhibitions = getAllExhibitions().filter(ex => !['node-occupy-2026', 'enter-through-the-thrift-shop-2026', 'spiral-superrare-2026', 'balloons-in-the-sky-lisbon-2026'].includes(ex.slug));
 
     // Combine modern and historic
     const exhibitions: Exhibition[] = [
