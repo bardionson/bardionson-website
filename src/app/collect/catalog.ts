@@ -23,14 +23,23 @@ export const works: Work[] = [
     source: "/news/artificiallibrary-html", sourceLabel: "Explore the 2019 exhibition"
   },{
     slug: "fountain-405", title: "Fountain #405", medium: "Signed large-format Polaroid",
-    dimensions: "22 × 35 inches", status: "Framing in progress", price: "$4,000 USD plus shipping",
-    story: "Fountain #405 began as one image in a series of 501 works I made with a GAN. Working with SuperSense, I brought it back into the analog world through a large-format Polaroid camera. The age of the film softened the colors. That muted palette belongs to this particular photograph.",
+    dimensions: "22 × 35 inches", status: "By inquiry", price: "$4,000 USD plus shipping",
+    story: "Fountain #405 began as one image in a series of 501 works I made with a GAN. Working with SuperSense, I brought it back into the analog world through a large-format Polaroid camera. The age of the film softened the colors. That muted palette belongs to this particular photograph. The signed Polaroid is now framed behind UV glass.",
     facts: [
       ["Frame dimensions", "26.5 × 38 inches"],
       ["Mat dimensions", "20.25 × 32.5 inches"],
-      ["Proposed offering", "Framed, signed Polaroid with the original Fountain #405 NFT. Contact the studio for final bundle and delivery details."]
+      ["Offering", "Framed, signed Polaroid with the original Fountain #405 NFT. Contact the studio for final bundle and delivery details."],
+      ["Framing", "Framed behind UV glass."]
     ],
-    pictures: [image("fountain-polaroid.jpg", "Fountain #405, large-format Polaroid before framing."), image("fountain-digital.jpg", "Fountain #405, original digital work.")],
+    pictures: [
+      image("fountain-framed.jpg", "Fountain #405, signed large-format Polaroid framed behind UV glass."),
+      image("fountain-framed-with-books.jpg", "Fountain #405, framed Polaroid displayed with art books."),
+      image("fountain-signature-detail.jpg", "Fountain #405, detail of Bård Ionson’s signature."),
+      image("fountain-frame-detail.jpg", "Fountain #405, close-up of the frame and mat."),
+      image("fountain-side-detail.jpg", "Fountain #405, side view showing the frame profile."),
+      image("fountain-polaroid.jpg", "Fountain #405, large-format Polaroid before framing."),
+      image("fountain-digital.jpg", "Fountain #405, original digital work.")
+    ],
     source: "/news/fountain-large-format-polaroid", sourceLabel: "Read the Polaroid studio notes"
   },{
     slug: "bones-in-the-sky", title: "Bones In The Sky", medium: "Photographs and AI prints", status: "Print inquiries",

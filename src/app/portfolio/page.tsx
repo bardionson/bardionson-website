@@ -97,10 +97,10 @@ export default function PortfolioPage() {
         },
         {
             title: "Fountain Remix",
-            description: "A tribute to Duchamp's Fountain — remixed through the lens of crypto art and generative systems. Explore the large-format Polaroid of Fountain #405.",
+            description: "A tribute to Duchamp's Fountain — remixed through the lens of crypto art and generative systems. Explore the signed large-format Polaroid of Fountain #405, now framed behind UV glass.",
             link: "/collect/fountain-405",
             platform: "Fountain",
-            image: "/collect-art/fountain-digital.jpg"
+            image: "/collect-art/fountain-framed.jpg"
         }
     ];
 
@@ -144,7 +144,7 @@ export default function PortfolioPage() {
                                         alt={work.title}
                                         fill
                                         unoptimized={work.image.endsWith('.svg') || work.image.endsWith('.gif')}
-                                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                        className={`${work.platform === "Fountain" ? "object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-105`}
                                         sizes="(max-width: 768px) 100vw, 40vw"
                                     />
                                 ) : (

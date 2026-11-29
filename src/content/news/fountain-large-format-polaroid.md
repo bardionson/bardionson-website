@@ -5,11 +5,15 @@ excerpt: >-
   I have converted an AI image back into an analog form. In 1976 Edwin Land
   created the 20×24 inch Polaroid camera and allowed artists to use it.
 image: >-
-  https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/articles/fountain-large-format-polaroid/fountain-0000405-1536x1536.jpg
+  /collect-art/fountain-framed.jpg
 ---
-![](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/articles/fountain-large-format-polaroid/fountain405-polaroid-sm.jpg)
+![Fountain #405, signed large-format Polaroid framed behind UV glass.](/collect-art/fountain-framed.jpg)
 
-Fountain #405 Ai art large format Polaroid
+Fountain #405, signed large-format Polaroid, now framed behind UV glass.
+
+[View the sales page, price, and framing and signature details.](/collect/fountain-405)
+
+![Fountain #405, framed Polaroid displayed with art books.](/collect-art/fountain-framed-with-books.jpg)
 
 I have converted an Ai image back into an analog form. In 1976 Edwin Land created the 20×24 inch Polaroid camera and allowed artists to use it for free in exchange for some of their prints from the camera. Andy Warhol used a camera like this.
 
