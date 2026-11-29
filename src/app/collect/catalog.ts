@@ -1,5 +1,5 @@
 export type Picture = { src: string; caption: string };
-type WorkStatus = "By inquiry" | "Framing in progress" | "Print inquiries" | "Studio or SuperRare" | "Reserved" | "Sold";
+type WorkStatus = "Purchase through the studio" | "By inquiry" | "Framing in progress" | "Print inquiries" | "Studio or SuperRare" | "Reserved" | "Sold";
 export type Work = {
   slug: string; title: string; medium: string; dimensions?: string; status: WorkStatus;
   story: string; facts: [string, string][]; pictures: Picture[];
@@ -23,7 +23,7 @@ export const works: Work[] = [
     source: "/news/artificiallibrary-html", sourceLabel: "Explore the 2019 exhibition"
   },{
     slug: "fountain-405", title: "Fountain #405", medium: "Signed large-format Polaroid",
-    dimensions: "22 × 35 inches", status: "By inquiry", price: "$4,000 USD plus shipping",
+    dimensions: "22 × 35 inches", status: "Purchase through the studio", price: "$4,000 USD plus shipping",
     story: "Fountain #405 began as one image in a series of 501 works I made with a GAN. Working with SuperSense, I brought it back into the analog world through a large-format Polaroid camera. The age of the film softened the colors. That muted palette belongs to this particular photograph. The signed Polaroid is now framed behind UV glass.",
     facts: [
       ["Frame dimensions", "26.5 × 38 inches"],
