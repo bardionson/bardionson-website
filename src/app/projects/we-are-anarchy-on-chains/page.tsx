@@ -40,6 +40,7 @@ const releases = [
         links: [
             { label: "Open the live artwork", href: `https://ord.satflow.com/content/${bitcoinInscription}` },
             { label: "View the inscription record", href: `https://ord.satflow.com/inscription/${bitcoinInscription}` },
+            { label: "Check price and availability on Satflow", href: `https://www.satflow.com/ordinal/${bitcoinInscription}` },
         ],
     },
     {
