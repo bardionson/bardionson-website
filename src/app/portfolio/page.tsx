@@ -62,9 +62,9 @@ export default function PortfolioPage() {
         },
         {
             title: "We Are Anarchy On Chain",
-            description: "Blockchain art on Ethereum and Bitcoin. Generated from a smart contract and stored on chain forever.",
-            link: "https://sansa.xyz/collections/we-are-anarchy-on-chain-by-bard-ionson",
-            platform: "Sansa / Mint.fun",
+            description: "Noise and entropy in generative art across Ethereum, Bitcoin, Polygon, and Optimism. The artwork and the code that generates it live on chain.",
+            link: "/projects/we-are-anarchy-on-chains",
+            platform: "On-chain generative art",
             image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/0b4e57b41fc5065bc4a4f4051891d5f6.svg"
         },
         {
@@ -160,7 +160,7 @@ export default function PortfolioPage() {
                                 <span className="inline-block text-xs bg-primary/20 text-primary border border-primary/30 rounded-full px-3 py-1 mb-4">{work.platform}</span>
                                 <p className="text-white/60 mb-6 leading-relaxed">{work.description}</p>
                                 <a href={work.link} target={work.link.startsWith("/") ? undefined : "_blank"} rel={work.link.startsWith("/") ? undefined : "noreferrer"} className="inline-flex items-center text-primary hover:text-white font-medium pb-1 border-b border-primary/30 hover:border-primary transition-all">
-                                    {work.link === "/projects/future" ? "Explore Future" : work.link === "/california" ? "Explore California" : "View Collection →"}
+                                    {work.link === "/projects/future" ? "Explore Future" : work.link === "/california" ? "Explore California" : work.link === "/projects/we-are-anarchy-on-chains" ? "Explore We Are Anarchy" : "View Collection →"}
                                 </a>
                             </div>
                         </div>
