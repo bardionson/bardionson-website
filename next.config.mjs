@@ -80,7 +80,6 @@ const nextConfig = {
             { source: '/artist-news', destination: '/news' },
             { source: '/artist-contact', destination: '/' },
             { source: '/commission', destination: '/' },
-            { source: '/press', destination: '/news' },
             { source: '/wp-content/uploads/:path*', destination: '/cv' },
         ];
 

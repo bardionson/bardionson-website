@@ -9,6 +9,7 @@ const LINKS = [
     { href: "/collect", label: "Collect", accent: true },
     { href: "/exhibitions", label: "Exhibitions" },
     { href: "/news", label: "News" },
+    { href: "/press", label: "Press" },
     { href: "/primary-market", label: "Primary" },
     { href: "/secondary-market", label: "Secondary" },
     { href: "/balloons-in-the-sky", label: "Balloons In The Sky" },

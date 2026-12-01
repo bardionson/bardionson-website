@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata = {
-  title: "Balloons In The Sky — Bård Ionson",
+  title: "Balloons In The Sky — Bård and Jennifer Ionson",
   description:
     "The final installment of The Simulation Trilogy. A generative AI installation where your button press mints a unique 1/1 NFT and prints a physical artifact.",
 };
@@ -31,6 +31,19 @@ export default function BalloonsInTheSkyPage() {
         </div>
       </section>
 
+      <section className="container mx-auto px-4 mb-12" aria-labelledby="finalist-recognition-title">
+        <div className="max-w-4xl mx-auto glassmorphism rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6 border-primary/40">
+          <Link href="/news/art-award-2026-finalists" className="shrink-0" aria-label="Read the .ART Award finalist announcement">
+            <Image src="/awards/art-award-2026-finalist-white.svg" alt=".ART Award 2026 finalist badge" width={112} height={112} unoptimized />
+          </Link>
+          <div>
+            <h2 id="finalist-recognition-title" className="text-2xl font-bold mb-3">.ART Award 2026 finalists</h2>
+            <p className="text-base text-white/80 leading-relaxed mb-3">Bård and Jennifer Ionson are among the 25 finalists in the inaugural .ART Award. Balloons In The Sky is their collaborative generative installation.</p>
+            <Link href="/news/art-award-2026-finalists" className="text-primary underline underline-offset-4 hover:text-white">Read the finalist announcement</Link>
+          </div>
+        </div>
+      </section>
+
       {/* Hero Video */}
       <section className="container mx-auto px-4 mb-16">
         <div className="max-w-5xl mx-auto relative aspect-video rounded-3xl overflow-hidden shadow-[0_0_60px_rgba(var(--color-primary),0.15)]">
@@ -38,7 +51,7 @@ export default function BalloonsInTheSkyPage() {
             src="https://player.vimeo.com/video/1201213359?badge=0&autopause=0&player_id=0&app_id=58479"
             allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
             className="absolute inset-0 w-full h-full"
-            title="Balloons In The Sky — Bård Ionson"
+            title="Balloons In The Sky — Bård and Jennifer Ionson"
           />
         </div>
       </section>

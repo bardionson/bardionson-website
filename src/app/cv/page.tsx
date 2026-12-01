@@ -84,7 +84,7 @@ export default function CVPage() {
     ];
 
     const honors = [
-        { year: "2026", text: "Semifinalist, .ART Award, with Jennifer Ionson", work: "Balloons In The Sky", url: "https://balloons.inthesky.art" },
+        { year: "2026", text: "Finalist, .ART Award, with Jennifer Ionson", work: "Balloons In The Sky", url: "https://balloons.inthesky.art" },
         { year: "2025", text: "Emerging Artist finalist, Arab Bank Switzerland Digital Art Prize", work: "Vanishing of the Genuine: Bone Flag" },
         { year: "2024", text: "Prize winner (AI category), We Love the Art, Optimism", work: "Spirit Of Fire" },
         { year: "2024", text: "Finalist with Distinction, CONTACT ATTEMPT, Herbert W. Franke Foundation", work: "Arecibo Return" },
@@ -92,6 +92,7 @@ export default function CVPage() {
     ];
 
     const publications = [
+        { year: "2026", text: "Twenty-Five Artists Named Finalists in the Inaugural .ART Award, .ART Registry press release, EIN Presswire, November 30", url: "https://www.einpresswire.com/article/959829188/twenty-five-artists-named-finalists-in-the-inaugural-art-award" },
         { year: "2025", text: "Collecting Art Onchain, Kate Vass, Anteism, Montreal, featuring Bright Land (2018)" },
         { year: "2025", text: "History Of Bitcoin, Slashdot Effect, Smashtoshi" },
         { year: "2023", text: "Bard Ionson, artist interview, FOMA Mag, issue 10 (Heavy FOMA), PDF pages 134-135", url: "https://cdnc.heyzine.com/files/uploaded/v2/98b0f82850cbc022b86921b216ee9fd08d7026e5.pdf#page=134" },

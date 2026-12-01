@@ -37,7 +37,7 @@ export default function NewsPage() {
                                             {article.title}
                                         </h3>
                                         <span className="text-sm text-white/40 whitespace-nowrap shrink-0">
-                                            {new Date(article.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                                            {new Date(article.date).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
                                         </span>
                                     </div>
                                     <p className="text-white/60 text-sm leading-relaxed line-clamp-2">{article.excerpt}</p>

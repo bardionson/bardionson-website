@@ -4,6 +4,8 @@ date: "2026-11-19"
 excerpt: "Balloons In The Sky by Bård and Jennifer Ionson is among the 63 semi-finalist entries in the inaugural .ART Award."
 ---
 
+**Update, November 30, 2026:** [Bård and Jennifer Ionson have advanced to the finalists.](/news/art-award-2026-finalists)
+
 **Bård and Jennifer Ionson** have been named among the **63 semi-finalists in the inaugural .ART Award**, with *Balloons In The Sky*.
 
 The .ART Registry's November 19 announcement reports that the jury selected the semi-finalists from close to 2,000 applications. The award considers the artwork, its creative process, and the artist's practice through a website on a .ART domain.

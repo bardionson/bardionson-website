@@ -48,6 +48,7 @@ export default function RootLayout({
                 <Link href="/collect" className="hover:text-white transition-colors text-primary">Collect</Link>
                 <Link href="/exhibitions" className="hover:text-white transition-colors">Exhibitions</Link>
                 <Link href="/news" className="hover:text-white transition-colors">News</Link>
+                <Link href="/press" className="hover:text-white transition-colors">Press</Link>
                 <Link href="/primary-market" className="hover:text-white transition-colors">Primary</Link>
                 <Link href="/secondary-market" className="hover:text-white transition-colors">Secondary</Link>
                 <Link href="/balloons-in-the-sky" className="hover:text-white transition-colors">Balloons In The Sky</Link>
@@ -69,6 +70,7 @@ export default function RootLayout({
               <p>© {new Date().getFullYear()} Bård Ionson Studio. All rights reserved.</p>
               <div className="flex gap-4">
                 <Link href="/cv" className="hover:text-white transition-colors">CV</Link>
+                <Link href="/press" className="hover:text-white transition-colors">Press</Link>
                 <a href="https://twitter.com/bardionson" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Twitter (X)</a>
               </div>
             </div>

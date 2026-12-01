@@ -53,11 +53,14 @@ export default function Home() {
         <div className="relative z-30 container mx-auto px-4 max-w-6xl">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 glassmorphism p-6 md:p-8 rounded-2xl border-2 border-primary/40 relative overflow-hidden shadow-2xl bg-black/40 backdrop-blur-xl" aria-labelledby="balloons-award-title">
             <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent pointer-events-none" />
+            <Link href="/news/art-award-2026-finalists" className="relative z-10 shrink-0 self-start lg:self-center" aria-label="Read the .ART Award finalist announcement">
+              <Image src="/awards/art-award-2026-finalist-white.svg" alt=".ART Award 2026 finalist badge" width={128} height={128} unoptimized className="h-24 w-24 md:h-28 md:w-28" />
+            </Link>
             <div className="relative z-10 flex-1">
-              <p className="text-primary font-bold tracking-wider text-sm uppercase mb-2">.ART Award 2026 · Semi-finalists</p>
+              <p className="text-primary font-bold tracking-wider text-sm uppercase mb-2">.ART Award 2026 · Finalists</p>
               <h2 id="balloons-award-title" className="text-3xl md:text-4xl font-bold text-white mb-3">Balloons In The Sky</h2>
               <p className="text-base text-white/80 max-w-2xl leading-relaxed">
-                Bård and Jennifer Ionson are among 63 semi-finalists for the inaugural .ART Award.
+                Bård and Jennifer Ionson are among 25 finalists for the inaugural .ART Award.
                 Discover their generative installation, where a moment in flight becomes a one-of-a-kind artwork.
               </p>
             </div>
@@ -65,9 +68,9 @@ export default function Home() {
               <a href="https://inthesky.art/about" target="_blank" rel="noreferrer" className="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full font-medium transition-colors text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
                 Explore Balloons In The Sky
               </a>
-              <a href="https://award.art" target="_blank" rel="noreferrer" className="glassmorphism hover:bg-white/10 text-white px-6 py-3 rounded-full font-medium transition-colors text-center border border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                About the .ART Award
-              </a>
+              <Link href="/news/art-award-2026-finalists" className="glassmorphism hover:bg-white/10 text-white px-6 py-3 rounded-full font-medium transition-colors text-center border border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                Read the finalist announcement
+              </Link>
             </div>
           </div>
         </div>
