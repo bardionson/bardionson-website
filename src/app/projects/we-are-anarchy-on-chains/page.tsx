@@ -57,6 +57,7 @@ const releases = [
         title: "We Are Noise And Form",
         description: "This related release carries the pairing forward. The contract generates a field of noise and a companion work that isolates the form.",
         links: [
+            { label: "View the Optimism series on OpenSea", href: "https://opensea.io/collection/we-are-noise-and-form-on-chain-generative-art" },
             { label: "Read the Optimism contract", href: "https://optimism.blockscout.com/address/0x7bcE387b19D05e2ace15024b5b8C0a0aC731a61c?tab=contract" },
         ],
     },
