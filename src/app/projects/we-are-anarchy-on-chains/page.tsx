@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const projectUrl = "https://www.bardionson.com/projects/we-are-anarchy-on-chains";
-const bitcoinInscription = "588848d6abbc2822e67e9a305f0294ad1572806c50292ae6d71d26d55af9df22i0";
+const bitcoinRevealTransaction = "588848d6abbc2822e67e9a305f0294ad1572806c50292ae6d71d26d55af9df22";
+const bitcoinInscription = `${bitcoinRevealTransaction}i0`;
 const studioEmail = "mailto:Bard@bardIonson.com?subject=We%20Are%20Anarchy%20mint%20inquiry";
 const textLink = "text-primary hover:text-white underline underline-offset-4 transition-colors";
 
@@ -36,10 +37,11 @@ const releases = [
     {
         network: "Bitcoin",
         title: "We Are Anarchy on Bitcoin",
-        description: "Inscribed on April 29, 2023, as Ordinal #2,246,816. The inscription contains the HTML and JavaScript. The animation uses the inscription ID as its seed.",
+        description: "100% on-chain generative art. Bitcoin inscription #2,246,816 stores all 6,655 bytes of the HTML and JavaScript in its April 29, 2023 reveal transaction. Your browser draws the animation entirely from that code, using the inscription’s own ID as its seed.",
         links: [
             { label: "Open the live artwork", href: `https://ord.satflow.com/content/${bitcoinInscription}` },
             { label: "View the inscription record", href: `https://ord.satflow.com/inscription/${bitcoinInscription}` },
+            { label: "View the Bitcoin reveal transaction", href: `https://mempool.space/tx/${bitcoinRevealTransaction}` },
             { label: "Check price and availability on Satflow", href: `https://www.satflow.com/ordinal/${bitcoinInscription}` },
         ],
     },
