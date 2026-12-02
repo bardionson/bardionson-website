@@ -88,6 +88,31 @@ export default function Home() {
       </section>
 
 
+      {/* About the Artist */}
+      <section className="py-20 container mx-auto px-4 border-t border-white/5">
+        <div className="max-w-4xl mx-auto glassmorphism rounded-3xl p-8 md:p-12">
+          <h2 className="text-3xl font-bold mb-6">About the Artist</h2>
+          <p className="text-white/70 leading-relaxed text-lg">
+            <MuseumCollectionCredits />
+          </p>
+          <p className="text-white/70 leading-relaxed text-lg mt-4">
+            Bård Ionson is an artist who is exposing the distortions between realities that exist between worlds.
+            By combining technique and forces of the world he captures the temporary spaces between the physical,
+            electronic, digital and spiritual worlds. These strange visions come from an uncommon combination of
+            tools and techniques such as artificial intelligence, GANs, VCRs, CRTs, oscilloscopes, lasers, scanners,
+            photography, smart contracts, blockchains and sound.
+          </p>
+          <p className="text-white/70 leading-relaxed text-lg mt-4">
+            He has exhibited art in Valencia, Vienna, Brussels, Paris, Denver, Washington DC, Virgin Islands, Dubai,
+            Riyadh, San Francisco, London, Miami, Italy, Manchester, Essen, Berlin, Lisbon and Marfa.
+            His collectors have been able to enjoy his art online at SuperRare, Art Blocks, AsyncArt, and Expanded.art.
+          </p>
+          <Link href="/cv" className="inline-block mt-6 text-primary hover:text-white underline underline-offset-4">
+            View full CV
+          </Link>
+        </div>
+      </section>
+
       {/* Featured Works Gallery */}
       <section className="py-20 container mx-auto px-4 border-t border-white/5">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12">
@@ -202,28 +227,6 @@ export default function Home() {
               <h3 className="text-xl font-bold group-hover:text-primary transition-colors">Bones In The Sky</h3>
             </div>
           </Link>
-        </div>
-      </section>
-
-      {/* About the Artist */}
-      <section className="py-20 container mx-auto px-4 border-t border-white/5">
-        <div className="max-w-4xl mx-auto glassmorphism rounded-3xl p-8 md:p-12">
-          <h2 className="text-3xl font-bold mb-6">About the Artist</h2>
-          <p className="text-white/70 leading-relaxed text-lg">
-            <MuseumCollectionCredits />
-          </p>
-          <p className="text-white/70 leading-relaxed text-lg mt-4">
-            Bård Ionson is an artist who is exposing the distortions between realities that exist between worlds.
-            By combining technique and forces of the world he captures the temporary spaces between the physical,
-            electronic, digital and spiritual worlds. These strange visions come from an uncommon combination of
-            tools and techniques such as artificial intelligence, GANs, VCRs, CRTs, oscilloscopes, lasers, scanners,
-            photography, smart contracts, blockchains and sound.
-          </p>
-          <p className="text-white/70 leading-relaxed text-lg mt-4">
-            He has exhibited art in Valencia, Vienna, Brussels, Paris, Denver, Washington DC, Virgin Islands, Dubai,
-            Riyadh, San Francisco, London, Miami, Italy, Manchester, Essen, Berlin, Lisbon and Marfa.
-            His collectors have been able to enjoy his art online at SuperRare, Art Blocks, AsyncArt, and Expanded.art.
-          </p>
         </div>
       </section>
 
