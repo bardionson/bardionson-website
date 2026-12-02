@@ -22,5 +22,6 @@ On view will be, among others, plotter drawings, generative photography, sculptu
 Franke and generations of artists have consistently explored new territory with analytical methods and the assistance of machines for over 70 years, looking into the future of digital art until they arrived in the metaverse.
 
   
-**PARTICIPATING ARTISTS  
-**Herbert W. Franke, Gottfried Jäger, Hein Gravenhorst, William Latham, Jason Salavon, Heinrich Heidersberger, Hans Dehlinger, Lee Mullican, Betha Sarasin, Patrick Lichty, Jennifer & Kevin McCoy, John F Simon Jr., Operator, Crosslucid, LoVid, Boris Eldagsen, Roope Rainisto, aurèce vettier, Geoff Davis, Bard Ionson, Peter Burr, Travess Smalley, Agoston Nagy, Far, Olivier Bodini, Patrick Tresset, Anne Spalter, Marcel Schwittlick, Mia Forrest, Vikki Bardot, Margaret Murphy, Harto, Sasha Katz, Helio Santos, Reva Fan, Wubbushi, and Jurgen Ostarhild.
+**PARTICIPATING ARTISTS**
+
+Herbert W. Franke, Gottfried Jäger, Hein Gravenhorst, William Latham, Jason Salavon, Heinrich Heidersberger, Hans Dehlinger, Lee Mullican, Betha Sarasin, Patrick Lichty, Jennifer & Kevin McCoy, John F Simon Jr., Operator, Crosslucid, LoVid, Boris Eldagsen, Roope Rainisto, aurèce vettier, Geoff Davis, Bard Ionson, Peter Burr, Travess Smalley, Agoston Nagy, Far, Olivier Bodini, Patrick Tresset, Anne Spalter, Marcel Schwittlick, Mia Forrest, Vikki Bardot, Margaret Murphy, Harto, Sasha Katz, Helio Santos, Reva Fan, Wubbushi, and Jurgen Ostarhild.

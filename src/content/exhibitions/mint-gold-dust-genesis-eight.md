@@ -1,6 +1,11 @@
 ---
 title: Mint Gold Dust Genesis Eight
 year: '2022'
+videos:
+  - src: 'https://player.vimeo.com/video/640869479?dnt=1&app_id=122963'
+    title: Mysterious Value
+    width: 1000
+    height: 1000
 ---
 ## Mint Gold Dust Genesis Eight
 

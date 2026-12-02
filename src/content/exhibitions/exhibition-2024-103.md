@@ -3,6 +3,7 @@ title: Exhibition 2024 103
 year: '2024'
 image: >-
   https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/image-6.png
+mergedInto: next-world-forum-2022
 ---
 ![](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/image-6.png)
 

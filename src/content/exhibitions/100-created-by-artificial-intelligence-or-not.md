@@ -2,6 +2,11 @@
 title: 100% created by artificial intelligence – or not
 year: '2023'
 link: 'https://bardionson.com/not-an-artist/'
+videos:
+  - src: 'https://player.vimeo.com/video/793970127?dnt=1&app_id=122963'
+    title: La Trahison de l'IA (The Treachery of Ai)
+    width: 1200
+    height: 675
 ---
 ## _100% created by artificial intelligence – or not_
 

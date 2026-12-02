@@ -4,6 +4,13 @@ import matter from 'gray-matter';
 
 const exhibitionsDir = path.join(process.cwd(), 'src/content/exhibitions');
 
+export interface ExhibitionVideo {
+    src: string;
+    title: string;
+    width: number;
+    height: number;
+}
+
 export interface ExhibitionData {
     slug: string;
     title: string;
@@ -13,6 +20,8 @@ export interface ExhibitionData {
     content: string;
     venue?: string;
     dateStr?: string;
+    videos: ExhibitionVideo[];
+    mergedInto?: string;
 }
 
 export function getAllExhibitions(): ExhibitionData[] {
@@ -39,6 +48,8 @@ export function getAllExhibitions(): ExhibitionData[] {
                 link: data.link || '',
                 venue: data.venue || '',
                 dateStr: data.dateStr || '',
+                videos: data.videos || [],
+                mergedInto: data.mergedInto || undefined,
                 content,
             };
         });

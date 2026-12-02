@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getAllExhibitions } from "@/lib/exhibitions";
+import { getAllExhibitions, type ExhibitionVideo } from "@/lib/exhibitions";
+import { ExhibitionContent, ExhibitionVideos } from "@/components/ExhibitionContent";
 
 export default function ExhibitionsPage() {
     const modernExhibitions = [
@@ -101,19 +102,23 @@ export default function ExhibitionsPage() {
         isHistoric?: boolean;
         year?: string;
         slug?: string;
+        content?: string;
+        videos?: ExhibitionVideo[];
     };
 
-    const historicExhibitions = getAllExhibitions().filter(ex => !['node-occupy-2026', 'enter-through-the-thrift-shop-2026', 'spiral-superrare-2026', 'balloons-in-the-sky-lisbon-2026'].includes(ex.slug));
+    const historicExhibitions = getAllExhibitions().filter(ex => !ex.mergedInto && !['node-occupy-2026', 'enter-through-the-thrift-shop-2026', 'spiral-superrare-2026', 'balloons-in-the-sky-lisbon-2026'].includes(ex.slug));
 
     // Combine modern and historic
     const exhibitions: Exhibition[] = [
         ...modernExhibitions,
         ...historicExhibitions.map(ex => ({
             title: ex.title,
-            date: ex.year,
+            date: ex.dateStr || ex.year,
             year: ex.year,
             venue: ex.venue || 'Historic Exhibition',
-            description: ex.content.substring(0, 150) + (ex.content.length > 150 ? '...' : ''), // Generate excerpt
+            description: '',
+            content: ex.content,
+            videos: ex.videos,
             link: `/exhibitions/${ex.slug}`,
             image: ex.image || undefined,
             isHistoric: true,
@@ -136,8 +141,22 @@ export default function ExhibitionsPage() {
                     <div className="absolute left-4 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-primary/50 via-white/10 to-transparent" />
 
                     <div className="space-y-12">
-                        {exhibitions.map((ex, i) => (
-                            <div key={i} className="relative pl-12 md:pl-20 group">
+                        {exhibitions.map(ex => ex.isHistoric ? (
+                            <article key={ex.slug} className="relative pl-12 md:pl-20">
+                                <div className="absolute left-2.5 md:left-6.5 top-2 w-3 h-3 rounded-full bg-primary/50 border-2 border-primary" />
+                                <div className="glassmorphism rounded-2xl p-6 md:p-8 min-w-0">
+                                    <header className="mb-6">
+                                        <h2 className="text-2xl md:text-3xl font-bold mb-3">{ex.title}</h2>
+                                        <p className="text-sm text-primary/80">{ex.date}</p>
+                                    </header>
+                                    {ex.image && !ex.content?.includes(ex.image) && <img src={ex.image} alt={ex.title} loading="lazy" className="max-w-full h-auto rounded-xl mb-6" />}
+                                    <ExhibitionContent content={ex.content || ""} title={ex.title} />
+                                    <ExhibitionVideos videos={ex.videos || []} />
+                                    <Link href={ex.link || "/exhibitions"} className="inline-block mt-6 text-primary hover:text-white underline underline-offset-4">Exhibition details</Link>
+                                </div>
+                            </article>
+                        ) : (
+                            <div key={ex.title} className="relative pl-12 md:pl-20 group">
                                 {/* Timeline dot */}
                                 <div className="absolute left-2.5 md:left-6.5 top-2 w-3 h-3 rounded-full bg-primary/50 border-2 border-primary group-hover:bg-primary group-hover:shadow-[0_0_12px_rgba(129,140,248,0.5)] transition-all" />
 
@@ -152,19 +171,13 @@ export default function ExhibitionsPage() {
                                                 sizes="(max-width: 768px) 100vw, 33vw"
                                             />
                                         </div>
-                                    ) : (
-                                        ex.isHistoric && (
-                                            <div className="w-full md:w-1/3 aspect-video md:aspect-square bg-neutral-900 rounded-xl overflow-hidden relative shrink-0 flex items-center justify-center border border-white/5">
-                                                <span className="text-white/20 font-serif italic text-lg opacity-50 border-y border-white/20 py-2 uppercase tracking-[0.2em] w-full text-center">Archive</span>
-                                            </div>
-                                        )
-                                    )}
+                                    ) : null}
                                     <div className="w-full md:w-auto flex-1 min-w-0">
                                         <div className="flex flex-col md:items-start justify-between gap-2 mb-4">
                                             <h2 className="text-2xl font-bold group-hover:text-primary transition-colors pr-4">{ex.title}</h2>
                                             <span className="text-sm text-primary/80">{ex.date}</span>
                                         </div>
-                                        {!ex.isHistoric && <p className="text-sm text-primary/80 mb-3">{ex.venue}</p>}
+                                        {ex.venue && <p className="text-sm text-primary/80 mb-3">{ex.venue}</p>}
                                         <p className="text-white/60 leading-relaxed mb-4 break-words">{ex.description}</p>
 
                                         {/* Dynamic Route vs Traditional External Link routing */}

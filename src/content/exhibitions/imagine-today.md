@@ -23,8 +23,9 @@ The British pioneer of generative art, **William Latham**, showcases his latest
 
 IMAGINE TODAY, 2024 embarks on a journey through the digital landscapes of tomorrow, crafted by the visionary minds of today’s AI artists.  
   
-**PARTICIPATING ARTISTS  
-**Niceaunties, Mario Klingemann, William Latham, Crosslucid, Roope Rainisto, Jennifer & Kevin McCoy, Anne Spalter, Bard Ionson, John F Simon, Jr, Phillip Toledano, Sasha Katz, Shi Zheng
+**PARTICIPATING ARTISTS**
+
+Niceaunties, Mario Klingemann, William Latham, Crosslucid, Roope Rainisto, Jennifer & Kevin McCoy, Anne Spalter, Bard Ionson, John F Simon, Jr, Phillip Toledano, Sasha Katz, Shi Zheng
 
 [](https://foundation.app/@artpoint_xyz)
 

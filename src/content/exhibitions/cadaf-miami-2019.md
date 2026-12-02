@@ -2,6 +2,11 @@
 title: CADAF Miami 2019
 year: '2019'
 link: 'https://cadaf.art/artists/bard-ionson'
+videos:
+  - src: 'https://player.vimeo.com/video/385146473?dnt=1&app_id=122963'
+    title: Bård Ionson Art at CADAF Miami Digital Static works
+    width: 1200
+    height: 675
 ---
 ## [CADAF Miami 2019](https://cadaf.art/artists/bard-ionson)
 

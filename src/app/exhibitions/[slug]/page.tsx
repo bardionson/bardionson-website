@@ -1,7 +1,6 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getExhibitionBySlug, getAllExhibitions } from '@/lib/exhibitions';
-import ReactMarkdown from 'react-markdown';
-import rehypeRaw from 'rehype-raw';
+import { ExhibitionContent, ExhibitionVideos } from '@/components/ExhibitionContent';
 import Link from 'next/link';
 
 export async function generateStaticParams() {
@@ -17,6 +16,8 @@ export default function ExhibitionPage({ params }: { params: { slug: string } })
     if (!exhibition) {
         notFound();
     }
+
+    if (exhibition.mergedInto) permanentRedirect(`/exhibitions/${exhibition.mergedInto}`);
 
     return (
         <div className="container mx-auto px-4 py-12 max-w-4xl pt-32 min-h-screen">
@@ -36,7 +37,7 @@ export default function ExhibitionPage({ params }: { params: { slug: string } })
                     )}
                 </div>
 
-                {exhibition.image && (
+                {exhibition.image && !exhibition.content.includes(exhibition.image) && (
                     <img
                         src={exhibition.image}
                         alt={exhibition.title}
@@ -45,9 +46,8 @@ export default function ExhibitionPage({ params }: { params: { slug: string } })
                 )}
 
                 <div className="mt-8 prose-headings:font-bold prose-a:text-primary hover:prose-a:text-white prose-img:rounded-2xl">
-                    <ReactMarkdown rehypePlugins={[rehypeRaw]}>
-                        {exhibition.content}
-                    </ReactMarkdown>
+                    <ExhibitionContent content={exhibition.content} title={exhibition.title} />
+                    <ExhibitionVideos videos={exhibition.videos} />
                 </div>
             </article>
         </div>

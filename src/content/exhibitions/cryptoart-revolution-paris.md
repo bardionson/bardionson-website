@@ -4,6 +4,11 @@ year: '2021'
 image: >-
   https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/image-9.png
 link: 'https://bardionson.com/cryptoart-revolution/'
+videos:
+  - src: 'https://www.youtube.com/embed/Fc7UPuthAkc?feature=oembed'
+    title: 'Cryptoart Revolution Private Opening by @museumcryptoart - Dec. 14, 2021'
+    width: 1200
+    height: 675
 ---
 ## [CryptoArt Revolution Paris](https://bardionson.com/cryptoart-revolution/)
 

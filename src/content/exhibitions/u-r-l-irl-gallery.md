@@ -4,6 +4,11 @@ year: '2022'
 image: >-
   https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/image-10.png
 link: 'https://irlart.com/'
+videos:
+  - src: 'https://player.vimeo.com/video/613067301?dnt=1&app_id=122963'
+    title: URL Exhibition - IRL and MOCA
+    width: 1200
+    height: 658
 ---
 ## U’R,L IRL Gallery
 

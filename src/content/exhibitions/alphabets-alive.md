@@ -1,7 +1,7 @@
 ---
 title: Alphabets Alive!
 year: '2023'
-image: 'https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/image.png'
+image: 'https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/wordpress/2023/07/image-6f1008488e9d.webp'
 link: 'https://books-on-books.com/2023/07/19/alphabets-alive/'
 ---
 ## Alphabets Alive!
@@ -16,7 +16,7 @@ Battledore will be displayed and donated into the library’s collection at the 
 
 This will be the first NFT in the library’s collection.
 
-![](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/image.png)
+![](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/wordpress/2023/07/image-6f1008488e9d.webp)
 
 [](https://foundation.app/@artpoint_xyz)
 
