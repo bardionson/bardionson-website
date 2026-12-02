@@ -242,7 +242,17 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+          <Link href="/exhibitions/spiral-superrare-2026" className="glassmorphism rounded-2xl overflow-hidden group hover:border-primary/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4">
+            <div className="relative aspect-video">
+              <Image src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/news/spiral-exhibition/q7-entity-display-scope.jpg" alt="Q7 Entity Display Scope from Tape T Is In The System" fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div className="p-6">
+              <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Tape T Is In The System</h3>
+              <p className="text-sm text-white/60">./spiral · Fondazione Aversano</p>
+              <p className="text-sm text-white/50 mt-1">New York · September 3–10, 2026</p>
+            </div>
+          </Link>
           <div className="glassmorphism rounded-2xl overflow-hidden group cursor-pointer hover:border-primary/50 transition-colors">
             <div className="relative aspect-video">
               <Image src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bones-in-the-sky.png" alt="Bones In The Sky" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
