@@ -1,4 +1,5 @@
 ---
+startDate: "2023-03-02"
 title: 100% created by artificial intelligence – or not
 year: '2023'
 link: 'https://bardionson.com/not-an-artist/'

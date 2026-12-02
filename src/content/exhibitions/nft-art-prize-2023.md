@@ -1,4 +1,6 @@
 ---
+startDate: "2023-06-07"
+dateStr: "June 7–8, 2023"
 title: NFT Art Prize 2023
 year: '2023'
 image: >-

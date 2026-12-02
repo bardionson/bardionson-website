@@ -1,4 +1,5 @@
 ---
+startDate: "2025-10-18"
 title: Bones In The Sky Marfa
 year: '2025'
 image: >-

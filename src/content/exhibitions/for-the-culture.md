@@ -1,4 +1,5 @@
 ---
+startDate: "2023-07-05"
 title: For The Culture
 year: '2023'
 image: >-

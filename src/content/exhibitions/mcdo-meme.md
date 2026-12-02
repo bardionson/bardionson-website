@@ -1,4 +1,5 @@
 ---
+startDate: "2023-05-24"
 title: McDo Meme
 year: '2023'
 link: 'https://nftfactoryparis.com/expo-mcdomeme'

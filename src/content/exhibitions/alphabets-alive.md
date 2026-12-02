@@ -1,4 +1,5 @@
 ---
+startDate: "2023-07-18"
 title: Alphabets Alive!
 year: '2023'
 image: 'https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/wordpress/2023/07/image-6f1008488e9d.webp'

@@ -1,4 +1,5 @@
 ---
+startDate: "2023-01-20"
 title: IHAM Gallery MoCA Collection
 year: '2023'
 image: >-

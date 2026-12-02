@@ -1,4 +1,6 @@
 ---
+startDate: "2025-06-04"
+dateStr: "June 4–5, 2025"
 title: Arab Bank Switzerland Digital Art Prize 2025
 year: '2025'
 image: >-

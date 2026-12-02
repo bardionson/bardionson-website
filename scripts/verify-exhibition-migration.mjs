@@ -20,6 +20,27 @@ const $ = cheerio.load(await response.text());
 const visible = $("main").text();
 const leaked = visible.match(/!\[[^\]]*\]\(|\]\(https?:\/\/|(?:^|\n)#{1,6}\s|\*\*/);
 assert.ok(!leaked, `Markdown syntax leaked into the visible archive near ${leaked ? visible.slice(Math.max(0, leaked.index - 60), leaked.index + 120) : ""}`);
+// Check the published timeline order, including the formerly duplicated prize entries.
+const headings = $("main h2").map((i, element) => $(element).text().trim()).get();
+for (const year of [2023, 2025]) {
+    assert.equal(headings.filter(title => /(?:NFT Art Prize|Digital Art Prize)/.test(title) && title.includes(String(year))).length, 1, `Expected one prize entry for ${year}`);
+}
+const chronological = [
+    "Arab Bank Switzerland Digital Art Prize 2025",
+    "REIMAGINE TOMORROW — AI Biennale",
+    "Painting With Fire: A History in GANs",
+    "Alphabets Alive!",
+    "For The Culture",
+    "NFT Art Prize 2023",
+    "McDo Meme",
+    "The NFTs are invading Beaubourg",
+    "100% created by artificial intelligence – or not",
+];
+for (let index = 1; index < chronological.length; index++) {
+    const previous = headings.indexOf(chronological[index - 1]);
+    const current = headings.indexOf(chronological[index]);
+    assert.ok(previous >= 0 && current > previous, `${chronological[index]} is out of chronological order`);
+}
 const images = new Set();
 let videos = 0;
 for (const record of source) {

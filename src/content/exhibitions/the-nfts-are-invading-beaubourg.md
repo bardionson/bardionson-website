@@ -1,4 +1,5 @@
 ---
+startDate: "2023-04-05"
 title: The NFTs are invading Beaubourg
 year: '2023'
 image: 'https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/wordpress/2023/08/image-4126fb90afce.webp'

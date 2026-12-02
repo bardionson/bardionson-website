@@ -7,6 +7,7 @@ export default function ExhibitionsPage() {
     const modernExhibitions = [
         {
             title: "Future — OCCUPY 2 at NODE",
+            startDate: "2026-11-27",
             date: "November 27–29 and December 18–20, 2026",
             venue: "NODE, Palo Alto, California",
             description: "Future, a collaboration between Justin Aversano and Bård Ionson, is on view as part of OCCUPY 2 at NODE’s Palo Alto location over two weekends.",
@@ -15,6 +16,7 @@ export default function ExhibitionsPage() {
         },
         {
             title: "Future — Enter Through the Thrift Shop",
+            startDate: "2026-11-11",
             date: "November 11–26, 2026",
             venue: "60–62 East 11th Street, New York",
             description: "Future, a collaboration between Justin Aversano and Bård Ionson, was presented in Aversano’s artist-led exhibition across seven floors in Greenwich Village. Curated by Justin Aversano and Viktoria Nagibina.",
@@ -23,6 +25,7 @@ export default function ExhibitionsPage() {
         },
         {
             title: "./spiral",
+            startDate: "2026-09-03",
             date: "September 3–11, 2026",
             venue: "Fondazione Aversano, New York / SuperRare",
             description: "A SuperRare group exhibition curated by Atay Ilgun and Jonathan Carmel (jonooo). Eleven artists — including Bård Ionson — return to formative works and processes, treating the past as material for what comes next.",
@@ -31,6 +34,7 @@ export default function ExhibitionsPage() {
         },
         {
             title: "Balloons In The Sky — NFC Summit Lisbon",
+            startDate: "2026-05-27",
             date: "May 27–29, 2026",
             venue: "Unicorn Factory Lisbon, Lisbon, Portugal — presented by HASH Gallery",
             description: "The third and final act of The Simulation Trilogy. A custom StyleGAN model generates continuous balloon imagery on a 75\" screen — visitors press a button to freeze the stream, minting a 1/1 NFT on Ethereum mainnet and receiving an archival print. 171 NFTs minted live onsite.",
@@ -39,6 +43,7 @@ export default function ExhibitionsPage() {
         },
         {
             title: "Bones In The Sky — Marfa",
+            startDate: "2025-10-16",
             date: "October 16 – 19, 2025",
             venue: "Art Blocks Weekend, Marfa, Texas",
             description: "Introducing a new AI art experience exclusive to Marfa. An immersive exploration built at the intersection of generative art and the raw Texas landscape.",
@@ -46,15 +51,8 @@ export default function ExhibitionsPage() {
             image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bones-in-the-sky.png"
         },
         {
-            title: "ABS Digital Art Prize — Vanishing Of The Genuine: Bone Flag",
-            date: "June 4–5, 2025",
-            venue: "Arab Bank Switzerland, Lisbon",
-            description: "Ten art pieces were selected for the ABS Digital Art Prize. Vanishing Of The Genuine: Bone Flag is an exploration of reality and a culture moving into a simulated world. Inspired by Georgia O'Keeffe, Jean Baudrillard and Jasper Johns — we see bones in the sky as AI simulated fragments of film photography.",
-            link: "https://www.arabbank.ch/about-us/art/abs-prize/2025-edition/",
-            image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bone-flag.jpg"
-        },
-        {
             title: "REIMAGINE TOMORROW — AI Biennale",
+            startDate: "2024-11-17",
             date: "November 17–24, 2024",
             venue: "Heilig Geist, Zeche Zollverein, Essen, Germany",
             description: "EXPANDED.ART presents the international group exhibition curated by Anika Meier. Over 50 international artists reflect on the near future, in which humans and machines will come closer together. Featured: the California Collection — over 2,000 images feeding a StyleGAN2 model, capturing the vision and vibes of a California road trip.",
@@ -63,6 +61,7 @@ export default function ExhibitionsPage() {
         },
         {
             title: "NAKED FLAMES — The Path To The Present 1954–2024",
+            startDate: "2024-07-02",
             date: "July 2 – August 10, 2024",
             venue: "Expanded Art, Berlin",
             description: "\"The nude fire. Grasping at identity is like a flicker of fire. The flame goes out when held too tightly. In the age of artificial intelligence, we are learning to live with the anxiety of our naked uncertainty. The textures evoke the color and form of paintings from a distance and merge the human form with fire.\"",
@@ -71,6 +70,7 @@ export default function ExhibitionsPage() {
         },
         {
             title: "Painting With Fire: A History in GANs",
+            startDate: "2023-12-20",
             date: "December 20, 2023",
             venue: "Curated On Sovrn Art",
             description: "An odyssey of the GAN. Bård explores the nature of AI and GAN in the metaphor of fire.",
@@ -78,23 +78,18 @@ export default function ExhibitionsPage() {
         },
         {
             title: "Alphabets Alive! — Oxford University",
+            startDate: "2023-07-18",
             date: "July 18, 2023 – January 24, 2024",
             venue: "Weston Library, Oxford University",
             description: "Battledore (2019) was displayed and donated into the library's collection — the first NFT in the library's collection. Curated by Robert Bolick for Books on Books.",
             link: "https://books-on-books.com/2023/07/19/alphabets-alive/",
-        },
-        {
-            title: "NFT Art Prize 2023 — Short List",
-            date: "June 7–8, 2023",
-            venue: "Non Fungible Conference, Lisbon",
-            description: "\"Future Is Where East And West Touch\" — One of ten finalists sponsored by Arab Bank Switzerland. Time and technology changes the minds of humans. We can evolve and come together. There is a new reality that becomes possible that was once impossible.",
-            link: "https://artbyarabbank.ch/en/nft-art-prize/about-the-prize/",
         },
     ];
 
     type Exhibition = {
         title: string;
         date: string;
+        startDate?: string;
         venue?: string;
         description: string;
         link?: string;
@@ -108,13 +103,14 @@ export default function ExhibitionsPage() {
 
     const historicExhibitions = getAllExhibitions().filter(ex => !ex.mergedInto && !['node-occupy-2026', 'enter-through-the-thrift-shop-2026', 'spiral-superrare-2026', 'balloons-in-the-sky-lisbon-2026'].includes(ex.slug));
 
-    // Combine modern and historic
+    // Interleave recent selections and the restored archive in one newest-first timeline.
     const exhibitions: Exhibition[] = [
         ...modernExhibitions,
         ...historicExhibitions.map(ex => ({
             title: ex.title,
             date: ex.dateStr || ex.year,
             year: ex.year,
+            startDate: ex.startDate,
             venue: ex.venue || 'Historic Exhibition',
             description: '',
             content: ex.content,
@@ -125,6 +121,7 @@ export default function ExhibitionsPage() {
             slug: ex.slug
         }))
     ];
+    exhibitions.sort((a, b) => (b.startDate || b.year || "").localeCompare(a.startDate || a.year || ""));
 
     return (
         <div className="container mx-auto px-4 py-20 animate-in fade-in slide-in-from-bottom-8 duration-1000">

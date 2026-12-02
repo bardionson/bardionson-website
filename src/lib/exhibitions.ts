@@ -20,6 +20,8 @@ export interface ExhibitionData {
     content: string;
     venue?: string;
     dateStr?: string;
+    // ISO start date at the known precision (year, month, or day).
+    startDate?: string;
     videos: ExhibitionVideo[];
     mergedInto?: string;
 }
@@ -48,6 +50,7 @@ export function getAllExhibitions(): ExhibitionData[] {
                 link: data.link || '',
                 venue: data.venue || '',
                 dateStr: data.dateStr || '',
+                startDate: data.startDate ? String(data.startDate) : undefined,
                 videos: data.videos || [],
                 mergedInto: data.mergedInto || undefined,
                 content,
