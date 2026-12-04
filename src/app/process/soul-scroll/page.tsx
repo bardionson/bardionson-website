@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Building Soul Scroll from its 2017 wooden Twitter prayer machine to the 2022 Ethereum and metal installation: original construction photographs, development history, CADAF documentation, and on-chain prayer outputs.",
   alternates: { canonical: "https://www.bardionson.com/process/soul-scroll" },
 };
-const sections: [string, string][] = [["idea", "The idea"], ["wood", "The wooden machine"], ["blockchain", "Moving on-chain"], ["metal", "The metal version"], ["outputs", "The prayer documents"], ["timeline", "Build timeline"], ["archive", "The archive"]];
+const sections: [string, string][] = [["idea", "The idea"], ["wood", "The wooden machine"], ["blockchain", "Moving on-chain"], ["contract", "The contract as artwork"], ["metal", "The metal version"], ["outputs", "The prayer documents"], ["timeline", "Build timeline"], ["archive", "The archive"]];
 const milestones = [
   { date: "August 30, 2017", title: "A concept for the Holy Roller", text: "I shared a preview of the machine I was developing and began documenting its progress on Patreon. This is the earliest public concept post recovered in this archive.", href: "https://www.patreon.com/bardionson/posts/holy-roller-14120245" },
   { date: "September 2017", title: "Building the housing and writing the prayers", text: "Construction photographs show the wooden body taking shape. I drafted prayers in five categories—health, wealth, death, birth, and sin—drawing on Atwood’s fiction and my own experience of an evangelical community.", href: "https://www.patreon.com/bardionson/posts/draft-prayers-of-14585417" },
@@ -66,6 +66,18 @@ export default function SoulScrollProcessPage() {
         { title: "Read the record", text: "The physical system reads the NFT’s metadata through Alchemy." },
         { title: "Perform", text: "The machine prints the prayer and speaks it, bringing the digital request back into the room." },
       ]} />
+    </StudySection>
+
+    <StudySection id="contract" title="The contract as part of the work">
+      <div className={studyCopy}>
+        <h3 className="text-xl font-semibold text-white">The bureaucracy becomes executable</h3>
+        <p>The fictional institution has rules about who can write a prayer, who must pay, and who can be excluded. In the smart contract, those rules become instructions the system carries out. Functions named <code>addSonOfJacob</code>, <code>payInitiation</code>, <code>excommunicate</code>, and <code>orderPrayer</code> make the language of authority part of the machinery. The function names contribute to the work: membership, dues, exclusion, and supplication are written into its operation.</p>
+        <h3 className="text-xl font-semibold text-white">The buyer participates in the contradiction</h3>
+        <p>Ordering a prayer means paying an authorized machine to speak approved words. A visitor takes part in the arrangement the work questions. Choosing and paying for repetitions turns the relationship between belief, money, and institutional permission into an experience. The transaction becomes part of the performance, alongside the printed paper and the voice.</p>
+        <h3 className="text-xl font-semibold text-white">A permanent prayer, a permanent record</h3>
+        <p>The spoken prayer ends and its paper can be lost, but the on-chain text and transaction remain in Ethereum’s record. That persistence can be read as enduring spiritual testimony or as an enduring record of participation in the institution. It gives another edge to the question in my original technical notes: <em>Does God hear and see what is on the blockchain?</em> The same system that preserves the prayer also preserves evidence of the exchange.</p>
+        <p><a href="https://etherscan.io/address/0xd44e37d09243a008ee1ae7838459d7faad9d250c#code" className={studyLink}>Read the deployed contract and its interface on Etherscan</a>, alongside the <Link href="/projects/soul-scroll-tech" className={studyLink}>original technical description</Link>.</p>
+      </div>
     </StudySection>
 
     <StudySection id="metal" title="A metal body for the gallery" eyebrow="CADAF Art Fair NYC · November 11–13, 2022">
