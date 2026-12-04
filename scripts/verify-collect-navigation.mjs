@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import * as cheerio from 'cheerio';
 const base=(process.argv[2]||'http://127.0.0.1:3190').replace(/\/$/,'');
-const routes=['/','/collect','/primary-market','/secondary-market','/portfolio','/about','/news','/licensing','/print-at-home'];
+const routes=['/','/process','/collect','/primary-market','/secondary-market','/portfolio','/about','/news','/licensing','/print-at-home'];
 const pages=new Map();
 for(const route of routes){
  const response=await fetch(base+route);assert.equal(response.status,200,route);
  const $=cheerio.load(await response.text());pages.set(route,$);
  const labels=$('body > header nav[aria-label="Main navigation"], body header nav.hidden[aria-label="Main navigation"]').first().find('a').map((i,e)=>$(e).text().trim()).get();
- assert.deepEqual(labels,['Portfolio','Collect','Exhibitions','About','News & Press'],route+' main navigation');
+ assert.deepEqual(labels,['Portfolio','Process','Collect','Exhibitions','About','News & Press'],route+' main navigation');
  assert.ok($('footer a[href^="mailto:"]').toArray().some(e=>$(e).text().trim()==='Studio inquiries'),route+' studio contact');
 }
 const home=pages.get('/');assert.equal(home('a').filter((i,e)=>home(e).text().trim()==='Collect Works').attr('href'),'/collect');
@@ -24,4 +24,4 @@ for(const old of ['/press','/press/']){
  if(destination.pathname==='/press') {response=await fetch(destination,{redirect:'manual'});assert.equal(response.status,308);destination=new URL(response.headers.get('location'),base);}
  assert.equal(destination.pathname,'/news');assert.equal(destination.hash,'#press');
 }
-console.log('Verified five-item navigation, Collect destinations, Tape T feature, studio contact, combined News & Press, and both permanent legacy redirects.');
+console.log('Verified six-item navigation, Collect destinations, Tape T feature, studio contact, combined News & Press, and both permanent legacy redirects.');

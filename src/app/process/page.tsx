@@ -1,0 +1,52 @@
+import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Process | Bård Ionson",
+  description: "How the work gets made: photographs, experiments, generative models, electronic instruments, and the choices that connect them.",
+  alternates: { canonical: "https://www.bardionson.com/process" },
+};
+
+const studies = [
+  {
+    title: "Balloons In The Sky", href: "/balloons-in-the-sky", credit: "With Jennifer Ionson",
+    image: "/balloons-case-study/jennifer-img_4587.webp", alt: "Balloons illuminated by their burners, photographed by Jennifer Ionson",
+    methods: "Photography · Curation · StyleGAN · Interactive installation",
+    text: "Before dawn at the Balloon Fiesta, a flight over New Mexico, and two photographic perspectives. Follow the original photographs, the 15,000-image training set, Latent Drift tests, and the visitor’s choice of a moment.",
+  },
+  {
+    title: "Bones In The Sky", href: "/projects/sky-bones", credit: "Bård Ionson",
+    image: "/collect-art/bones-process.jpg", alt: "Bård Ionson photographing bones against the sky",
+    methods: "Film photography · Generative models · Image capture · Physical prints",
+    text: "An idea inspired by Georgia O’Keeffe becomes a backyard photographic experiment. Explore the source photographs, film grain, generative imagery, and the installation that lets visitors capture an image.",
+  },
+];
+const archive = [
+  { title: "Scanning the Scanner", href: "/projects/scan", text: "Light, feedback, and the image-making device turned toward itself." },
+  { title: "Tape T Is In The System", href: "/news/spiral-exhibition", text: "Studio and exhibition notes on conversation, The Entity, and a physical display scope." },
+  { title: "We Are Anarchy On Chain", href: "/projects/we-are-anarchy-on-chains", text: "Code, noise, and generative artwork that lives on the blockchain." },
+];
+
+export default function ProcessPage() {
+  return <div className="container mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+    <header className="max-w-3xl mb-12">
+      <h1 className="text-5xl sm:text-6xl font-bold tracking-tighter mb-6">Process</h1>
+      <p className="text-xl leading-relaxed text-white/75">How the work gets made: the photographs, experiments, tools, and decisions that lead from an experience to an artwork.</p>
+      <p className="mt-5 text-lg leading-relaxed text-white/60">These case studies open the studio archive. Source images sit beside the systems they helped shape, with the changes, tests, and human choices along the way.</p>
+    </header>
+    <section aria-labelledby="case-studies-title" className="mb-16">
+      <h2 id="case-studies-title" className="text-3xl font-serif mb-7">Case studies</h2>
+      <div className="grid md:grid-cols-2 gap-8">
+        {studies.map(study => <Link key={study.href} href={study.href} className="group block glassmorphism rounded-2xl overflow-hidden hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+          <div className="relative aspect-[4/3] bg-black/40"><Image src={study.image} alt={study.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain" /></div>
+          <div className="p-6 sm:p-8"><p className="text-sm text-primary mb-3">{study.credit}</p><h3 className="text-3xl font-serif mb-4 group-hover:text-primary">{study.title}</h3><p className="text-base leading-relaxed text-white/75 mb-5">{study.text}</p><p className="text-sm leading-relaxed text-white/55 mb-5">{study.methods}</p><span className="text-base text-primary underline underline-offset-4">Read the case study</span></div>
+        </Link>)}
+      </div>
+    </section>
+    <section aria-labelledby="studio-archive-title" className="border-t border-white/15 pt-10">
+      <h2 id="studio-archive-title" className="text-3xl font-serif mb-6">Further studio histories</h2>
+      <div className="divide-y divide-white/15">{archive.map(entry => <Link key={entry.href} href={entry.href} className="block py-6 group"><h3 className="text-xl font-semibold mb-2 group-hover:text-primary">{entry.title}</h3><p className="text-base text-white/65 leading-relaxed">{entry.text}</p></Link>)}</div>
+    </section>
+  </div>;
+}
