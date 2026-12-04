@@ -19,9 +19,9 @@ export default function PortfolioPage() {
         },
         {
             title: "Fire and Bone",
-            description: "Double Take #1 with Hash Gallery. Extending my interest in elemental materials, transformation, and the slow grammar of the moving image.",
-            link: "https://www.hashgallery.digital/double-take-1",
-            platform: "Hash Gallery",
+            description: "Released as part of Double Take #1 with Hash Gallery. A video work exploring elemental materials, transformation, and the moving image. The primary release has ended; future purchases are through collector resales.",
+            link: "/secondary-market#fire-and-bone",
+            platform: "Hash Gallery / Secondary market only",
             image: "",
             video: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/projects/Bard_Ionson-FireAndBone-sm.mp4"
         },
@@ -167,7 +167,7 @@ export default function PortfolioPage() {
                                 <span className="inline-block text-xs bg-primary/20 text-primary border border-primary/30 rounded-full px-3 py-1 mb-4">{work.platform}</span>
                                 <p className="text-white/60 mb-6 leading-relaxed">{work.description}</p>
                                 <a href={work.link} target={work.link.startsWith("/") ? undefined : "_blank"} rel={work.link.startsWith("/") ? undefined : "noreferrer"} className="inline-flex items-center text-primary hover:text-white font-medium pb-1 border-b border-primary/30 hover:border-primary transition-all">
-                                    {work.link === "/projects/future" ? "Explore Future" : work.link === "/california" ? "Explore California" : work.link === "/projects/we-are-anarchy-on-chains" ? "Explore We Are Anarchy" : "View Collection →"}
+                                    {work.link === "/secondary-market#fire-and-bone" ? "View collector resales" : work.link === "/projects/future" ? "Explore Future" : work.link === "/california" ? "Explore California" : work.link === "/projects/we-are-anarchy-on-chains" ? "Explore We Are Anarchy" : "View Collection →"}
                                 </a>
                             </div>
                         </div>
