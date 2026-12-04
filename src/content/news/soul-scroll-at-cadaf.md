@@ -7,6 +7,9 @@ excerpt: >-
 image: >-
   https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/articles/soul-scroll-at-cadaf/briziPrayer-947x2048.png
 ---
+
+[Follow the complete Soul Scroll build history, from the wooden Twitter machine to the metal blockchain installation →](/process/soul-scroll)
+
 [Order Prayer](https://soul-scroll.bardionson.com)
 
 [Technical Specs Below](#tech)

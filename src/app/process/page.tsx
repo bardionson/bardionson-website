@@ -33,6 +33,12 @@ const studies = [
     methods: "ESP32 · Voice and touch · Art clocks · Wi-Fi-responsive experiments",
     text: "A gallery encounter becomes an object to take home. Explore the device’s development, the art arriving in collectors’ wallets, working clocks, and experiments that let a room affect the image.",
   },
+  {
+    title: "Soul Scroll / Holy Roller", href: "/process/soul-scroll", credit: "Bård Ionson · Begun in 2017",
+    image: "/soul-scroll-process/metal-at-cadaf.webp", alt: "The metal Soul Scroll prayer machine at CADAF Art Fair NYC",
+    methods: "Wood and metal · Twitter · Speech and printing · On-chain prayer documents",
+    text: "From the wooden Twitter prayer machine to a metal blockchain installation. Follow the original build posts, photographs, testing, gallery presentation, and prayer outputs.",
+  },
 ];
 const archive = [
   { title: "Scanning the Scanner", href: "/projects/scan", text: "Light, feedback, and the image-making device turned toward itself." },

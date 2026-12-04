@@ -3,6 +3,8 @@ title: Soul Scroll Testing
 date: '2022-05-29'
 ---
 
+[Follow the complete Soul Scroll build history, from the wooden Twitter machine to the metal blockchain installation →](/process/soul-scroll)
+
 It is on Rinkeby so don't send it real eth.
 
 ![](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/articles/soul-scroll-testing/IMG_5078sm.jpg)
