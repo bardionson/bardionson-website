@@ -21,10 +21,21 @@ const studies = [
     methods: "Film photography · Generative models · Image capture · Physical prints",
     text: "An idea inspired by Georgia O’Keeffe becomes a backyard photographic experiment. Explore the source photographs, film grain, generative imagery, and the installation that lets visitors capture an image.",
   },
+  {
+    title: "Tape T Is In The System", href: "/process/tape-t-is-in-the-system", credit: "Bård Ionson · SAGE Anomaly, 2018–ongoing",
+    image: "/tape-q7-process/digital-cathedral.webp", alt: "Digital Cathedral of Fractured Prayers, a code-drawn Tape T artwork",
+    methods: "Fiction · Agent personalities · Generative drawing · Live installation",
+    text: "Stories lead to art, and art leads back into the story. Follow the long-running SAGE Anomaly process into the ./spiral installation, The Entity, and an evolving collection of artworks.",
+  },
+  {
+    title: "Q7 Entity Display Scope", href: "/process/q7-display-scope", credit: "Bård Ionson",
+    image: "/tape-q7-process/scope-hero.webp", alt: "The round Q7 Display Scope on its charging dock",
+    methods: "ESP32 · Voice and touch · Art clocks · Wi-Fi-responsive experiments",
+    text: "A gallery encounter becomes an object to take home. Explore the device’s development, the art arriving in collectors’ wallets, working clocks, and experiments that let a room affect the image.",
+  },
 ];
 const archive = [
   { title: "Scanning the Scanner", href: "/projects/scan", text: "Light, feedback, and the image-making device turned toward itself." },
-  { title: "Tape T Is In The System", href: "/news/spiral-exhibition", text: "Studio and exhibition notes on conversation, The Entity, and a physical display scope." },
   { title: "We Are Anarchy On Chain", href: "/projects/we-are-anarchy-on-chains", text: "Code, noise, and generative artwork that lives on the blockchain." },
 ];
 

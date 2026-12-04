@@ -51,3 +51,8 @@ export const filmVariants = [
   preview("training-leg-wide", "000050420028.jpeg", 720, 720, "An orange leg bone with room around it in a square field of sky", "Leg. Wider framing.", trainingCredit, "film-variants"),
   preview("training-leg-close", "000050420028 copy 2.jpeg", 720, 720, "The same orange leg bone in a closer square framing", "Leg. Tighter framing.", trainingCredit, "film-variants"),
 ];
+
+export const vanishingWorks = [
+  preview("vanishing-holy-skull-of-god", "display-9d075cfeb4c3d16656e5688f1fcd0bdb.jpeg", 500, 500, "A generated skull suspended against a blue sky with clouds", "Vanishing Of The Genuine: Holy Skull Of God. Artist-selected still made with a Stable Diffusion LoRA model.", "Artwork © Bård Ionson", "vanishing"),
+  preview("vanishing-bone-flag-video-preview", "display-3d6eb2e1f7a9c1bbac016c46ba46a6e7.gif", 500, 432, "Orange and white bands in a still preview from Bone Flag", "Vanishing Of The Genuine: Bone Flag. Still preview of a finished StyleGAN 2 video work.", "Artwork © Bård Ionson", "vanishing"),
+];

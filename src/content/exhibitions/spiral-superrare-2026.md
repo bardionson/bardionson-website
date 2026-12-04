@@ -33,3 +33,7 @@ Public hours: Friday–Thursday, 12–6pm, by appointment.
 ### Sale
 
 Selected works may be available at fixed price during the physical viewing period. The full online release opens through SuperRare on Sept 11, 2026, including digital 1/1s and editions, generative or interactive systems, and works with physical components.
+
+### Inside the process
+
+Follow the continuing story and art cycle in [Tape T Is In The System](/process/tape-t-is-in-the-system), then explore how the gallery encounter became a take-home object in [Q7 Entity Display Scope](/process/q7-display-scope).

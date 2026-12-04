@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { CaseStudyImage } from "./media";
 
-type Props = { images: CaseStudyImage[]; label: string; initialCount?: number; columns?: 2 | 3; frameAspect?: "4/3" | "3/4" };
+type Props = { images: CaseStudyImage[]; label: string; initialCount?: number; columns?: 2 | 3; frameAspect?: "4/3" | "3/4"; itemLabel?: "photograph" | "image" };
 
-export function CaseStudyGallery({ images, label, initialCount = 4, columns = 2, frameAspect = "4/3" }: Props) {
+export function CaseStudyGallery({ images, label, initialCount = 4, columns = 2, frameAspect = "4/3", itemLabel = "photograph" }: Props) {
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -44,7 +44,7 @@ export function CaseStudyGallery({ images, label, initialCount = 4, columns = 2,
       </figure>)}
     </div>
     {images.length > initialCount && <button type="button" onClick={() => setExpanded(value => !value)} aria-expanded={expanded} className="mt-6 rounded-full border border-white/25 px-6 py-3 text-base hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-      {expanded ? "Show fewer photographs" : `View all ${images.length} photographs`}
+      {expanded ? `Show fewer ${itemLabel}s` : `View all ${images.length} ${itemLabel}s`}
     </button>}
     <dialog ref={dialog} onClose={() => { setActive(null); opener.current?.focus({ preventScroll: true }); }} onClick={event => {
       if (event.target !== event.currentTarget) return;
@@ -59,8 +59,8 @@ export function CaseStudyGallery({ images, label, initialCount = 4, columns = 2,
         <img src={selected.src} alt={selected.alt} width={selected.width} height={selected.height} className="mx-auto max-h-[68dvh] max-w-full w-auto h-auto object-contain" />
         <p className="mt-4 text-base leading-relaxed">{selected.caption}<span className="block mt-1 text-sm text-white/60">{selected.credit}</span></p>
         {images.length > 1 && <div className="mt-4 flex flex-wrap justify-between gap-4">
-          <button type="button" onClick={() => setActive(current => current === null ? null : (current - 1 + images.length) % images.length)} className="rounded border border-white/30 px-4 py-2 hover:bg-white/10">Previous photograph</button>
-          <button type="button" onClick={() => setActive(current => current === null ? null : (current + 1) % images.length)} className="rounded border border-white/30 px-4 py-2 hover:bg-white/10">Next photograph</button>
+          <button type="button" onClick={() => setActive(current => current === null ? null : (current - 1 + images.length) % images.length)} className="rounded border border-white/30 px-4 py-2 hover:bg-white/10">Previous {itemLabel}</button>
+          <button type="button" onClick={() => setActive(current => current === null ? null : (current + 1) % images.length)} className="rounded border border-white/30 px-4 py-2 hover:bg-white/10">Next {itemLabel}</button>
         </div>}
       </>}
     </dialog>

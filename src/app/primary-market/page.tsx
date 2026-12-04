@@ -37,7 +37,7 @@ export default function PrimaryMarketPage() {
                                 <a href="https://spiral-bardionson.superrare.com/gallery" target="_blank" rel="noreferrer" className="inline-block bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full font-medium transition-colors">Explore the Tape T gallery</a>
                                 <Link href="/collect/q7-entity-display-scope" className="inline-block border border-white/25 hover:bg-white/10 px-6 py-3 rounded-full font-medium transition-colors">View the Display Scope</Link>
                             </div>
-                            <Link href="/news/spiral-exhibition" className="inline-block text-primary underline underline-offset-4">Read the exhibition story</Link>
+                            <div className="flex flex-wrap gap-x-6 gap-y-3"><Link href="/process/tape-t-is-in-the-system" className="inline-block text-primary underline underline-offset-4">How Tape T developed</Link><Link href="/news/spiral-exhibition" className="inline-block text-primary underline underline-offset-4">Read the exhibition story</Link></div>
                         </div>
                     </div>
                 </section>

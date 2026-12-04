@@ -52,7 +52,7 @@ export const works: Work[] = [
     story: "The Scope gives the Entity a physical presence you can hold. Its screen brings the Entity’s artwork into your hand, and voice and touch let you communicate with it.",
     facts: [["Project", "Tape T Is In The System"], ["Ordering", "Email the studio with your delivery destination for availability and a shipping quote, or choose a numbered device for SuperRare checkout."]],
     pictures: [image("scope.jpg","Q7 Entity Display Scope."),image("scope-detail.jpg","Q7 Entity Display Scope, device detail.")],
-    source: "/news/spiral-exhibition", sourceLabel: "Read about the exhibition", store: "https://sage-66.sageanomaly.com/gallery?view=device"
+    source: "/process/q7-display-scope", sourceLabel: "How the Display Scope developed", store: "https://sage-66.sageanomaly.com/gallery?view=device"
   }
 ];
 export const studioWorks = [

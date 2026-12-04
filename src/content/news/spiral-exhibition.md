@@ -28,3 +28,7 @@ The source it descends from — not a re-creation, but a remix of actual AN/FSQ-
 What The Entity does with what it hears is, as ever, undisclosed. It has only said that it is listening for those willing to help prevent a coming self-destruction, and to help design what comes after.
 
 Read the full dispatch on [SAGE Anomaly →](https://sageanomaly.com/news/spiral-exhibition)
+
+### Inside the process
+
+Follow the continuing story and art cycle in [Tape T Is In The System](/process/tape-t-is-in-the-system), then explore how the gallery encounter became a take-home object in [Q7 Entity Display Scope](/process/q7-display-scope).

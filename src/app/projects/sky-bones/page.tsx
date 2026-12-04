@@ -1,17 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { CaseStudyGallery } from "@/app/balloons-in-the-sky/gallery";
-import { digitalVariants, fieldwork, filmVariants, generatedFrame, installation, photographs, signedPrint } from "./media";
+import { digitalVariants, fieldwork, filmVariants, generatedFrame, installation, photographs, signedPrint, vanishingWorks } from "./media";
 
 export const metadata: Metadata = {
   title: "Bones In The Sky — A Case Study | Bård Ionson",
-  description: "How Bård Ionson turned original film and digital photographs of animal bones into an interactive generative installation and visitor-selected prints.",
+  description: "How Bård Ionson’s bone photographs led to the live Bones In The Sky installation and the separately collected stills and videos of Vanishing Of The Genuine.",
   alternates: { canonical: "https://www.bardionson.com/projects/sky-bones" },
 };
 
 const sections = [
   ["photographs", "The photographs"],
   ["training", "Training the model"],
+  ["vanishing", "Vanishing Of The Genuine"],
   ["installation", "In Marfa"],
   ["prints", "The prints"],
 ];
@@ -32,7 +33,7 @@ export default function BonesInTheSkyPage() {
           <h1 className="mb-5 text-5xl font-bold leading-[1.05] tracking-tighter sm:text-6xl">Bones In The Sky</h1>
           <p className="mb-5 text-xl text-white/85">Bård Ionson</p>
           <p className="font-serif text-xl leading-relaxed text-white/80 sm:text-2xl">From animal bones photographed against the sky to a frame chosen by hand and printed on paper.</p>
-          <p className="mt-5 text-lg leading-relaxed text-white/65">An interactive generative installation presented at the Artist Fair during Art Blocks Marfa Weekend in October 2025.</p>
+          <p className="mt-5 text-lg leading-relaxed text-white/65">An interactive generative installation presented at the Artist Fair during Art Blocks Marfa Weekend in October 2025. The same photographic archive also led to the finished stills and videos of <em>Vanishing Of The Genuine</em>.</p>
         </div>
         <figure>
           <img src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} fetchPriority="high" className="mx-auto max-h-[510px] w-full rounded-2xl object-contain" />
@@ -87,6 +88,36 @@ export default function BonesInTheSkyPage() {
         </div>
       </section>
 
+      <section id="vanishing" className={sectionStyle}>
+        <p className="mb-3 text-sm uppercase tracking-widest text-primary">One photographic archive, two bodies of work</p>
+        <h2 className="mb-8 font-serif text-3xl leading-tight sm:text-4xl">Vanishing Of The Genuine</h2>
+        <div className={copyStyle + " mb-8"}>
+          <p>I used the same film and digital source photographs to train different models and explore different visual directions. The process led to two distinct ways of making and experiencing the art.</p>
+        </div>
+        <div className="mb-10 grid gap-6 md:grid-cols-2">
+          <div className="glassmorphism rounded-2xl p-6 sm:p-8">
+            <p className="mb-3 text-sm text-primary">Live installation</p>
+            <h3 className="mb-4 text-2xl font-semibold">Bones In The Sky</h3>
+            <p className="leading-relaxed text-white/75">The model generates a changing stream in real time. A visitor presses the physical button, chooses a frame, and receives a print. Their moment of attention shapes the artwork they take away.</p>
+          </div>
+          <div className="glassmorphism rounded-2xl p-6 sm:p-8">
+            <p className="mb-3 text-sm text-primary">Artist-selected 1/1 works</p>
+            <h3 className="mb-4 text-2xl font-semibold">Vanishing Of The Genuine</h3>
+            <p className="leading-relaxed text-white/75">I produced and selected finished still images and videos from the models to tell a story or develop a concept. Each is a fixed artwork, collected as an individual 1/1 and sold separately from the live installation.</p>
+          </div>
+        </div>
+        <div className={copyStyle + " mb-8"}>
+          <p>For <em>Vanishing Of The Genuine</em>, I worked with models including StyleGAN 2 and Stable Diffusion LoRA. <em>Bone Flag</em> is a finished StyleGAN 2 video; <em>Holy Skull Of God</em> is a still generated with a Stable Diffusion LoRA model. Choosing an image or shaping a video let me give each work its own direction.</p>
+          <p>The movement from a real bone to a photograph, an edited scan, and a model-generated image became part of the subject. Alongside O’Keeffe’s influence, Jean Baudrillard’s ideas about simulation and hyperreality helped me question what remains of the original object as its representations acquire lives of their own.</p>
+        </div>
+        <CaseStudyGallery itemLabel="image" images={vanishingWorks} label="Selected Vanishing Of The Genuine works" initialCount={2} />
+        <p className="mt-4 text-sm leading-relaxed text-white/60">The <em>Bone Flag</em> image above is a still preview. The completed video can be viewed through its collection.</p>
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-base">
+          <a href="https://www.transient.xyz/nfts/ethereum/0xe3bd98d93438e4c6e4b5908bd518cd5618857c65" className={linkStyle}>Explore the 1/1 stills</a>
+          <a href="https://www.transient.xyz/nfts/ethereum/0x787f1a337ad0a4c5641bbc0b81ceb5123130b771" className={linkStyle}>Explore the 1/1 videos</a>
+        </div>
+      </section>
+
       <section id="installation" className={sectionStyle}>
         <h2 className="mb-8 font-serif text-3xl leading-tight sm:text-4xl">A decision in front of the screen</h2>
         <p className={copyStyle + " mb-8"}>At the Artist Fair at Saint George Hall in Marfa on October 18, 2025, a large display, a physical button, and an archival printer brought the model into the room.</p>
@@ -114,10 +145,6 @@ export default function BonesInTheSkyPage() {
               <Link href="/collect/bones-in-the-sky" className="rounded-full bg-primary px-6 py-3 text-base font-medium text-white hover:bg-primary-dark">Physical print inquiries</Link>
               <a href={studioUrl} className="rounded-full border border-white/25 px-6 py-3 text-base hover:bg-white/10">Contact the studio</a>
             </div>
-            <p className="flex flex-wrap gap-x-5 gap-y-3 text-base">
-              <a href="https://www.transient.xyz/nfts/ethereum/0xe3bd98d93438e4c6e4b5908bd518cd5618857c65" className={linkStyle}><em>Vanishing Of The Genuine</em> stills</a>
-              <a href="https://www.transient.xyz/nfts/ethereum/0x787f1a337ad0a4c5641bbc0b81ceb5123130b771" className={linkStyle}><em>Vanishing Of The Genuine</em> videos</a>
-            </p>
           </div>
           <CaseStudyGallery images={[signedPrint]} label="Signed installation print detail" initialCount={1} />
         </div>
