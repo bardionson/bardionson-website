@@ -104,8 +104,9 @@ export default function PortfolioPage() {
         },
         {
             title: "Fountain Remix",
-            description: "A tribute to Duchamp's Fountain — remixed through the lens of crypto art and generative systems. Explore the signed large-format Polaroid of Fountain #405, now framed behind UV glass.",
+            description: "A tribute to Duchamp's Fountain — remixed through the lens of crypto art and generative systems. The larger Fountain collection contains 501 works. The signed large-format Polaroid of Fountain #405 is now framed behind UV glass.",
             link: "/collect/fountain-405",
+            collectionLink: "https://fountain-art.com/",
             platform: "Fountain",
             image: "/collect-art/fountain-framed.jpg"
         }
@@ -166,9 +167,12 @@ export default function PortfolioPage() {
                                 </div>
                                 <span className="inline-block text-xs bg-primary/20 text-primary border border-primary/30 rounded-full px-3 py-1 mb-4">{work.platform}</span>
                                 <p className="text-white/60 mb-6 leading-relaxed">{work.description}</p>
-                                <a href={work.link} target={work.link.startsWith("/") ? undefined : "_blank"} rel={work.link.startsWith("/") ? undefined : "noreferrer"} className="inline-flex items-center text-primary hover:text-white font-medium pb-1 border-b border-primary/30 hover:border-primary transition-all">
-                                    {work.link === "/balloons-in-the-sky" ? "Read the case study" : work.link === "/secondary-market#fire-and-bone" ? "View collector resales" : work.link === "/projects/future" ? "Explore Future" : work.link === "/california" ? "Explore California" : work.link === "/projects/we-are-anarchy-on-chains" ? "Explore We Are Anarchy" : "View Collection →"}
-                                </a>
+                                <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
+                                    <a href={work.link} target={work.link.startsWith("/") ? undefined : "_blank"} rel={work.link.startsWith("/") ? undefined : "noreferrer"} className="inline-flex items-center text-primary hover:text-white font-medium pb-1 border-b border-primary/30 hover:border-primary transition-all">
+                                        {work.link === "/balloons-in-the-sky" ? "Read the case study" : work.link === "/secondary-market#fire-and-bone" ? "View collector resales" : work.link === "/projects/future" ? "Explore Future" : work.link === "/california" ? "Explore California" : work.link === "/collect/fountain-405" ? "View the framed Polaroid →" : work.link === "/projects/we-are-anarchy-on-chains" ? "Explore We Are Anarchy" : "View Collection →"}
+                                    </a>
+                                    {work.collectionLink && <a href={work.collectionLink} target="_blank" rel="noreferrer" className="inline-flex items-center text-primary hover:text-white font-medium pb-1 border-b border-primary/30 hover:border-primary transition-all">Explore all 501 Fountain works →</a>}
+                                </div>
                             </div>
                         </div>
                     ))}
