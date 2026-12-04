@@ -2,19 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { mainNavigation } from "@/lib/navigation";
 
-const LINKS = [
-    { href: "/about", label: "About" },
-    { href: "/portfolio", label: "Portfolio" },
-    { href: "/collect", label: "Collect", accent: true },
-    { href: "/exhibitions", label: "Exhibitions" },
-    { href: "/news", label: "News" },
-    { href: "/press", label: "Press" },
-    { href: "/primary-market", label: "Primary" },
-    { href: "/secondary-market", label: "Secondary" },
-    { href: "/balloons-in-the-sky", label: "Balloons In The Sky" },
-    { href: "/collectors", label: "Collectors Vault", accent: true },
-];
+
 
 export default function MobileNav() {
     const [open, setOpen] = useState(false);
@@ -35,7 +25,7 @@ export default function MobileNav() {
     }, [open]);
 
     return (
-        <div className="xl:hidden">
+        <div className="lg:hidden">
             <button
                 onClick={() => setOpen((v) => !v)}
                 aria-label={open ? "Close menu" : "Open menu"}
@@ -65,12 +55,12 @@ export default function MobileNav() {
                         className="bg-slate-100 text-slate-900 border-t border-slate-200 shadow-2xl flex flex-col divide-y divide-slate-200 max-h-[calc(100dvh-4rem)] overflow-y-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {LINKS.map((link) => (
+                        {mainNavigation.map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
                                 onClick={() => setOpen(false)}
-                                className={`px-6 py-4 text-base font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-indigo-700 ${link.accent ? "text-indigo-700" : "text-slate-900"
+                                className={`px-6 py-4 text-base font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-indigo-700 ${link.href === "/collect" ? "text-indigo-700" : "text-slate-900"
                                     } hover:bg-white focus-visible:bg-white`}
                             >
                                 {link.label}

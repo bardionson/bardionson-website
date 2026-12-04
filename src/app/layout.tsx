@@ -6,6 +6,7 @@ import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
 import SearchModal from "@/components/SearchModal";
 import MobileNav from "@/components/MobileNav";
+import { mainNavigation, studioInquiry } from "@/lib/navigation";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -42,17 +43,10 @@ export default function RootLayout({
               <Link href="/" className="text-2xl font-serif font-bold tracking-tighter hover:text-primary transition-colors">
                 Bård Ionson
               </Link>
-              <nav className="hidden xl:flex items-center space-x-5 text-sm font-medium text-white/70">
-                <Link href="/about" className="hover:text-white transition-colors">About</Link>
-                <Link href="/portfolio" className="hover:text-white transition-colors">Portfolio</Link>
-                <Link href="/collect" className="hover:text-white transition-colors text-primary">Collect</Link>
-                <Link href="/exhibitions" className="hover:text-white transition-colors">Exhibitions</Link>
-                <Link href="/news" className="hover:text-white transition-colors">News</Link>
-                <Link href="/press" className="hover:text-white transition-colors">Press</Link>
-                <Link href="/primary-market" className="hover:text-white transition-colors">Primary</Link>
-                <Link href="/secondary-market" className="hover:text-white transition-colors">Secondary</Link>
-                <Link href="/balloons-in-the-sky" className="hover:text-white transition-colors">Balloons In The Sky</Link>
-                <Link href="/collectors" className="hover:text-white transition-colors text-primary">Collectors Vault</Link>
+              <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-6 text-base font-medium text-white/70">
+                {mainNavigation.map(link => (
+                  <Link key={link.href} href={link.href} className={`hover:text-white transition-colors ${link.href === "/collect" ? "text-primary" : ""}`}>{link.label}</Link>
+                ))}
               </nav>
               <div className="flex items-center gap-3">
                 <SearchModal />
@@ -66,13 +60,15 @@ export default function RootLayout({
           </main>
 
           <footer className="border-t border-white/10 glassmorphism mt-20">
-            <div className="container mx-auto px-4 py-8 flex items-center justify-between text-white/50 text-sm">
+            <div className="container mx-auto px-4 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-white/60 text-sm">
               <p>© {new Date().getFullYear()} Bård Ionson Studio. All rights reserved.</p>
-              <div className="flex gap-4">
+              <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-3">
                 <Link href="/cv" className="hover:text-white transition-colors">CV</Link>
-                <Link href="/press" className="hover:text-white transition-colors">Press</Link>
+                <Link href="/news" className="hover:text-white transition-colors">News &amp; Press</Link>
+                <Link href="/collectors" className="hover:text-white transition-colors">Collectors Vault</Link>
+                <a href={studioInquiry} className="hover:text-white transition-colors">Studio inquiries</a>
                 <a href="https://twitter.com/bardionson" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Twitter (X)</a>
-              </div>
+              </nav>
             </div>
           </footer>
         </AuthProvider>

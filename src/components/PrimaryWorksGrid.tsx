@@ -1,11 +1,9 @@
-import React from 'react';
 import primaryWorks from '@/data/primary-works.json';
-import Image from 'next/image';
 
 export default function PrimaryWorksGrid() {
   return (
     <div className="space-y-8">
-      <h3 className="text-2xl font-bold text-white mb-6 border-b border-white/10 pb-4">Other Available Primary Works</h3>
+      <h3 className="text-2xl font-bold text-white mb-6 border-b border-white/10 pb-4">More Digital Art</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {primaryWorks.map((work, index) => (
           <div key={index} className="glassmorphism rounded-2xl overflow-hidden flex flex-col hover:border-primary/50 transition-all border border-white/5 relative group bg-black/20">

@@ -41,7 +41,7 @@ export default function Home() {
               Explore Portfolio
             </Link>
             <Link
-              href="/primary-market"
+              href="/collect"
               className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-full font-medium transition-all hover:scale-105 active:scale-95"
             >
               Collect Works

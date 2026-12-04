@@ -16,6 +16,9 @@ export default function AboutPage() {
                 <h1 className="text-5xl md:text-6xl font-bold tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-white">
                     Bård Ionson
                 </h1>
+                <nav aria-label="Artist information" className="flex flex-wrap gap-6 mb-10 text-primary underline underline-offset-4">
+                    <a href="#bio">Bio</a><a href="#statement">Artist statement</a><Link href="/cv">CV</Link>
+                </nav>
                 <ArtistBio />
 
                 <ArtistStatement />

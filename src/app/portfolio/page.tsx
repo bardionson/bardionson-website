@@ -4,6 +4,13 @@ import Image from "next/image";
 export default function PortfolioPage() {
     const works = [
         {
+            title: "Balloons In The Sky",
+            description: "Created with Jennifer Ionson. A continuously changing generative landscape becomes an individual artwork when a visitor chooses a moment to capture, connecting a digital work with a physical print.",
+            link: "/balloons-in-the-sky",
+            platform: "With Jennifer Ionson",
+            image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/1778794988036-Digital-Anomaly.jpg"
+        },
+        {
             title: "Future — Moments Of The Unknown",
             description: "A collaboration with Justin Aversano. 366 Polaroids meet more than 10,000 AI-generated portraits in a StyleGAN moving image that blends real people and imagined identities. Installation photography, an exhibition film, and the project’s exhibition history.",
             link: "/projects/future",

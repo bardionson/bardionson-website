@@ -76,6 +76,7 @@ const nextConfig = {
         });
 
         const legacyPages = [
+            { source: '/press', destination: '/news#press' },
             // Reunite photo-only migration records with their original exhibitions.
             { source: '/exhibitions/exhibition-2024-95', destination: '/exhibitions/vienna-contemporary-art-fair-2022' },
             { source: '/exhibitions/exhibition-2024-103', destination: '/exhibitions/next-world-forum-2022' },
