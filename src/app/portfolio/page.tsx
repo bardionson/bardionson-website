@@ -5,7 +5,7 @@ export default function PortfolioPage() {
     const works = [
         {
             title: "Balloons In The Sky",
-            description: "Created with Jennifer Ionson. A continuously changing generative landscape becomes an individual artwork when a visitor chooses a moment to capture, connecting a digital work with a physical print.",
+            description: "Created with Jennifer Ionson. Follow the source photographs, curated training images, Latent Drift tests, and the visitor’s choice of a moment in this illustrated case study.",
             link: "/balloons-in-the-sky",
             platform: "With Jennifer Ionson",
             image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/1778794988036-Digital-Anomaly.jpg"
@@ -167,7 +167,7 @@ export default function PortfolioPage() {
                                 <span className="inline-block text-xs bg-primary/20 text-primary border border-primary/30 rounded-full px-3 py-1 mb-4">{work.platform}</span>
                                 <p className="text-white/60 mb-6 leading-relaxed">{work.description}</p>
                                 <a href={work.link} target={work.link.startsWith("/") ? undefined : "_blank"} rel={work.link.startsWith("/") ? undefined : "noreferrer"} className="inline-flex items-center text-primary hover:text-white font-medium pb-1 border-b border-primary/30 hover:border-primary transition-all">
-                                    {work.link === "/secondary-market#fire-and-bone" ? "View collector resales" : work.link === "/projects/future" ? "Explore Future" : work.link === "/california" ? "Explore California" : work.link === "/projects/we-are-anarchy-on-chains" ? "Explore We Are Anarchy" : "View Collection →"}
+                                    {work.link === "/balloons-in-the-sky" ? "Read the case study" : work.link === "/secondary-market#fire-and-bone" ? "View collector resales" : work.link === "/projects/future" ? "Explore Future" : work.link === "/california" ? "Explore California" : work.link === "/projects/we-are-anarchy-on-chains" ? "Explore We Are Anarchy" : "View Collection →"}
                                 </a>
                             </div>
                         </div>

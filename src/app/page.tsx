@@ -71,6 +71,9 @@ export default function Home() {
               <Link href="/news/art-award-2026-finalists" className="glassmorphism hover:bg-white/10 text-white px-6 py-3 rounded-full font-medium transition-colors text-center border border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
                 Read the finalist announcement
               </Link>
+              <Link href="/balloons-in-the-sky" className="glassmorphism hover:bg-white/10 text-white px-6 py-3 rounded-full font-medium transition-colors text-center border border-white/20">
+                How Balloons In The Sky was made
+              </Link>
             </div>
           </div>
         </div>

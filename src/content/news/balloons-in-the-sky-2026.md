@@ -9,4 +9,4 @@ image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/IMG_5111%20copy.
 
 **Balloons In The Sky** is the third and final part of The Simulation Trilogy, following *Painting With Fire* and *Bones In The Sky*. It's a self-contained, autonomous art-delivery system — a custom StyleGAN architecture navigates a multi-dimensional map of original digital and analog source images, and each capture simultaneously mints a 1/1 NFT on Ethereum mainnet and prints a physical artifact via an integrated dye-sublimation printer.
 
-[Visit the Balloons In The Sky page →](/balloons-in-the-sky)
+[Read the Balloons In The Sky case study](/balloons-in-the-sky) — source photographs, the curated balloon training set, Latent Drift tests, and the finished installation.
