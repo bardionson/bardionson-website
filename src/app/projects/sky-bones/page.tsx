@@ -50,7 +50,7 @@ export default function BonesInTheSkyPage() {
         <h2 className="mb-8 font-serif text-3xl leading-tight sm:text-4xl">Photographing bones against the sky</h2>
         <div className="mb-10 grid items-start gap-8 md:grid-cols-[1.4fr_1fr]">
           <div className={copyStyle}>
-            <p>I first imagined <em>Bones In The Sky</em> in 2019, thinking about Georgia O’Keeffe’s paintings of bones against the New Mexico sky. One reason for my trip to New Mexico was to see her house. I imagined taking my own bone photographs at Ghost Ranch.</p>
+            <p>I began developing <em>Bones In The Sky</em> in early 2021, building on ideas from my earlier <Link href="/projects/soul-scroll-tech" className={linkStyle}>Soul Scroll</Link> project and thinking about Georgia O’Keeffe’s paintings of bones against the New Mexico sky. One reason for my trip to New Mexico was to see her house. I imagined taking my own bone photographs at Ghost Ranch.</p>
             <p>When a possible gallery show gave me a reason to make the photographs sooner, I gathered animal bones and began photographing them against the sky in my own backyard. The show fell through, and I kept making the work.</p>
             <p>I made most of the photographs on film. On my phone, I used Dehancer to give digital photographs the look of different film stocks, including Kodak Gold. I wanted to see what would happen when StyleGAN encountered film grain as part of the material it learned from.</p>
             <p>After developing the film, I scanned the frames and used Photoshop to remove the filament that held the bones in place. That removal let the photographed objects appear suspended in the sky.</p>
@@ -107,7 +107,8 @@ export default function BonesInTheSkyPage() {
           <div className={copyStyle}>
             <p>The visitor makes a decision much like a photographer releasing the shutter. Many images pass on the screen, and the print records the one they chose. The signed sheet carried a key the visitor could use to mint that particular image as a digital artwork.</p>
             <p>I had imagined the installation itself as an NFT that could generate NFTs. What took shape in Marfa was a work that generated images, invited visitors to choose one, and made that choice printable and mintable. The larger idea of an installation embodied in an NFT was still taking form.</p>
-            <p className="text-base"><a href="https://mintgolddust.podbean.com/e/episode-5-genesis-artist-bard-ionson/" className={linkStyle}>An earlier conversation with MintGoldDust, 2021</a></p>
+            <p>In my Mint Gold Dust interview published on August 4, 2021, I described the planned visitor capture, the installation itself as an NFT, and revenue sharing to support its owner and host venue. Later in the conversation, I explained the idea of photographing bones at Ghost Ranch. It was a proposal still to be built. <Link href="/balloons-in-the-sky#origins" className={linkStyle}>Follow the idea into Balloons In The Sky</Link>.</p>
+            <p className="text-base"><a href="https://mintgolddust.podbean.com/e/episode-5-genesis-artist-bard-ionson/" className={linkStyle}>Listen to the August 4, 2021 Mint Gold Dust interview</a><span className="block mt-2 text-white/60">Installation proposal around 16:15; bones and Ghost Ranch around 19:02.</span></p>
             <p>For inquiries about individual photographs or generated prints, see the studio collection page or contact the studio directly.</p>
             <div className="flex flex-wrap gap-4">
               <Link href="/collect/bones-in-the-sky" className="rounded-full bg-primary px-6 py-3 text-base font-medium text-white hover:bg-primary-dark">Physical print inquiries</Link>

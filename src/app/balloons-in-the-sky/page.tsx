@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const sections = [
-  ["fieldwork", "Before the simulation"], ["photographs", "The photographs"],
+  ["origins", "Where the idea began"], ["fieldwork", "Before the simulation"], ["photographs", "The photographs"],
   ["training", "Making the model"], ["latent-drift", "Latent Drift"],
   ["installation", "The installation"], ["artists", "The artists"],
 ];
@@ -67,6 +67,16 @@ export default function BalloonsInTheSkyPage() {
     <nav aria-label="Case study sections" className="flex flex-wrap gap-x-6 gap-y-3 border-y border-white/15 py-5 mb-16 text-base text-white/75">
       {sections.map(([id, label]) => <a key={id} href={"#" + id} className="hover:text-primary underline-offset-4 hover:underline">{label}</a>)}
     </nav>
+
+    <section id="origins" className="scroll-mt-24 mb-20">
+      <SectionHeading eyebrow="An idea carried forward · early 2021">Where the idea began</SectionHeading>
+      <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-white/75">
+        <p>I began developing the idea for an artwork that could generate more art in early 2021, building on ideas from my earlier <Link href="/projects/soul-scroll-tech" className="text-primary underline underline-offset-4">Soul Scroll</Link> project. Soul Scroll explored the relationship between a physical machine, payment, and a performed response. I wanted to carry that relationship between a system and its audience into an installation that kept making new images.</p>
+        <p>In a Mint Gold Dust interview published on August 4, 2021, I described a public installation running a model trained on my own photographs. Visitors would watch its changing images, press a button to choose a moment, and collect that image as an NFT. I also proposed making the model and installation itself an NFT, with revenue shared between its owner and the host venue to help support its operation.</p>
+        <p>At that stage, I imagined photographing animal bones against the sky at Ghost Ranch as an homage to Georgia O’Keeffe. That proposal became a thread connecting <Link href="/projects/sky-bones" className="text-primary underline underline-offset-4">Bones In The Sky</Link> and, later, <em>Balloons In The Sky</em>, made with Jennifer. The imagery changed, while the central idea remained: a living stream of possibilities becomes a particular artwork through someone’s choice.</p>
+        <p className="text-base"><a href="https://mintgolddust.podbean.com/e/episode-5-genesis-artist-bard-ionson/" className="text-primary underline underline-offset-4">Listen to the August 4, 2021 Mint Gold Dust interview</a><span className="block mt-2 text-white/60">The installation, visitor capture, and revenue-sharing proposal begins around 16:15; the bones and Ghost Ranch idea follows around 19:02.</span></p>
+      </div>
+    </section>
 
     <section id="fieldwork" className="scroll-mt-24 mb-20">
       <SectionHeading eyebrow="Albuquerque International Balloon Fiesta · October 2025">Before the simulation</SectionHeading>

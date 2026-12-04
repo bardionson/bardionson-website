@@ -125,7 +125,7 @@ const images: CaseStudyImage[] = [
     "width": 1128,
     "height": 1600,
     "alt": "A burner fires beneath an orange balloon.",
-    "caption": "A burner fires beneath an orange balloon.",
+    "caption": "A burner fires beneath the orange balloon that carried us over New Mexico on October 8, 2025.",
     "credit": "Photograph © Bård Ionson · 35mm half-frame film",
     "group": "film",
     "sourceFile": "000162010039.jpg"
