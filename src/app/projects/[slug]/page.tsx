@@ -6,9 +6,11 @@ import rehypeRaw from "rehype-raw";
 
 export async function generateStaticParams() {
     const slugs = getProjectSlugs();
-    return slugs.map((slug) => ({
-        slug: slug.replace(/\.md$/, ""),
-    }));
+    // Dedicated project pages must not also be generated from the archive.
+    const dedicatedProjects = new Set(["future", "we-are-anarchy-on-chains", "sky-bones"]);
+    return slugs
+        .map((slug) => ({ slug: slug.replace(/\.md$/, "") }))
+        .filter(({ slug }) => !dedicatedProjects.has(slug));
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
