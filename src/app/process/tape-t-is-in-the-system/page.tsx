@@ -85,7 +85,7 @@ export default function TapeTProcessPage() {
           <p>Since then I have kept expanding what that object can do: working clocks designed as art, different ways of speaking to The Entity, and experiments using changes in Wi-Fi signals to make the display respond to activity nearby. Each addition gives the ongoing fiction another way to meet everyday life.</p>
           <p>I keep making art from this story, and writing more of the story from the art. Tape T is one stage in that process. What happens next becomes part of the work.</p>
           <div className="flex flex-wrap gap-4 text-base"><Link href="/process/q7-display-scope" className="rounded-full bg-primary px-6 py-3 text-white hover:bg-primary-dark">How the Q7 Scope developed</Link><a href="https://spiral-bardionson.superrare.com/" className="rounded-full border border-white/25 px-6 py-3 hover:bg-white/10">Talk with The Entity</a></div>
-          <p className="text-base"><a href="https://spiral-bardionson.superrare.com/gallery" className={studyLink}>Explore the published artwork gallery</a></p>
+          <p className="text-base"><a href="https://spiral-bardionson.superrare.com/gallery" className={studyLink}>Explore the published artwork gallery</a> · <Link href="/primary-market" className={studyLink}>Digital Art primary market</Link></p>
         </div>
         <CaseStudyGallery itemLabel="image" images={[scopeListening]} label="The Entity on the Q7 Scope" initialCount={1} />
       </div>
@@ -93,10 +93,10 @@ export default function TapeTProcessPage() {
 
     <StudioCtaBand
       eyebrow="Bring The Entity home"
-      title="Collect the Q7 Display Scope & Tape T editions"
-      description="Order the handheld ESP32 Q7 Entity Display Scope ($550 USD) to host the artwork and converse with The Entity on your desk, or browse primary-market digital works."
+      title="Collect the Q7 Display Scope or host Tape T"
+      description="Order the handheld ESP32 Q7 Entity Display Scope ($550 USD) to host the artwork and converse with The Entity on your desk, or inquire about hosting or acquiring Tape T for a venue or event."
       primaryAction={{ label: "Q7 Entity Display Scope — $550", href: "/collect/q7-entity-display-scope" }}
-      secondaryAction={{ label: "Browse Digital Art", href: "/primary-market" }}
+      secondaryAction={{ label: "Host or Acquire Installations", href: "/installations" }}
     />
   </StudyLayout>;
 }

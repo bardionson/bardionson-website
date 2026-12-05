@@ -137,9 +137,19 @@ export default function ExhibitionsPage() {
                 <h1 className="text-5xl md:text-6xl font-bold tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-white">
                     Exhibitions
                 </h1>
-                <p className="text-xl text-white/60 mb-16 font-light">
+                <p className="text-xl text-white/60 mb-8 font-light">
                     Selected exhibitions, prizes, and curatorial projects.
                 </p>
+
+                <div className="glassmorphism rounded-2xl p-5 sm:p-6 mb-14 border border-primary/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <p className="text-sm font-semibold text-white">Bring an interactive installation to your venue or event</p>
+                        <p className="text-sm text-white/60 mt-1">Balloons In The Sky, Bones In The Sky, and Tape T are available for event rentals, placements, and acquisition.</p>
+                    </div>
+                    <Link href="/installations" className="shrink-0 rounded-full bg-primary hover:bg-primary-dark px-5 py-2.5 text-sm font-semibold text-white transition-colors text-center">
+                        Host or Acquire an Installation →
+                    </Link>
+                </div>
 
                 <div className="relative">
                     {/* Timeline line */}

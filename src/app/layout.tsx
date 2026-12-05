@@ -154,6 +154,7 @@ export default function RootLayout({
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-white/60 text-sm">
                 <p>© {new Date().getFullYear()} Bård Ionson Studio. All rights reserved.</p>
                 <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-3">
+                  <Link href="/installations" className="hover:text-white transition-colors">Installations</Link>
                   <Link href="/cv" className="hover:text-white transition-colors">CV</Link>
                   <Link href="/news" className="hover:text-white transition-colors">News &amp; Press</Link>
                   <a href={studioInquiry} className="hover:text-white transition-colors">Studio inquiries</a>

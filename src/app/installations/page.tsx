@@ -45,7 +45,7 @@ const installations = [
     image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bones-in-the-sky.png",
     alt: "Bones In The Sky generative imagery",
     description:
-      "Trained on Bård’s analog 35mm film and digital photographs of desert bones against the New Mexico sky. Visitors watch the slowly evolving latent stream and trigger a frame capture onto archival paper.",
+      "Trained on Bård’s analog 35mm film and digital photographs of desert bones against the New Mexico sky. Visitors watch the slowly evolving latent stream and trigger a frame capture—configurable on the same compact DNP dye-sublimation printer hardware as Balloons In The Sky (or archival print setups) for stand-alone event printing.",
     connectivity: "Offline print-only OR full online mode",
     connectivityNote:
       "Can run 100% locally with no internet connection when NFT minting, customer email, and online digital copy delivery are disabled.",
@@ -235,6 +235,9 @@ export default function InstallationsPage() {
             </p>
             <p>
               <strong className="text-white">Standard power &amp; quick setup:</strong> Runs on a standard 120V venue circuit within a ~6 × 6 ft guest footprint. Setup and calibration take roughly 30 minutes.
+            </p>
+            <p>
+              <strong className="text-white">Shared hardware / dual-program option:</strong> Because <em>Balloons In The Sky</em> and <em>Bones In The Sky</em> can both run on the same Terra workstation, USB capture button, and DNP dye-sublimation printer kit, an event center or multi-day festival can switch between installations on one compact system.
             </p>
           </div>
           <div className="space-y-4">

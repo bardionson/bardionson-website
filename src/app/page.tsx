@@ -197,6 +197,9 @@ export default function Home() {
             <Link href="/process/q7-display-scope" className="text-sm font-semibold text-primary underline underline-offset-4 hover:text-white">
               Meet the Q7 Display Scope →
             </Link>
+            <Link href="/installations" className="text-sm font-semibold text-white/80 underline underline-offset-4 hover:text-white">
+              Host an installation →
+            </Link>
           </div>
         </div>
         <figure>
@@ -221,9 +224,14 @@ export default function Home() {
             <p className="mt-3 text-base leading-relaxed text-white/75">
               Photographs by Bård and Jennifer Ionson at the Albuquerque Balloon Fiesta became the starting point for a changing stream of images. Visitors in Lisbon pressed a button to choose a moment and took it home as a print and an NFT.
             </p>
-            <Link href="/balloons-in-the-sky" className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4 hover:text-white">
-              How Balloons In The Sky was made →
-            </Link>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+              <Link href="/balloons-in-the-sky" className="text-primary underline underline-offset-4 hover:text-white">
+                How Balloons In The Sky was made →
+              </Link>
+              <Link href="/installations" className="text-white/80 underline underline-offset-4 hover:text-white">
+                Rent or acquire this installation →
+              </Link>
+            </div>
           </div>
           <div className="relative aspect-[16/9] bg-black md:order-1 md:aspect-auto md:min-h-64 md:self-stretch">
             <Image

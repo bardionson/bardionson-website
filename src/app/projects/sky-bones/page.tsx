@@ -150,6 +150,7 @@ export default function BonesInTheSkyPage() {
             <p>For inquiries about individual photographs or generated prints, see the studio collection page or contact the studio directly.</p>
             <div className="flex flex-wrap gap-4">
               <Link href="/collect/bones-in-the-sky" className="rounded-full bg-primary px-6 py-3 text-base font-medium text-white hover:bg-primary-dark">Physical print inquiries</Link>
+              <Link href="/installations" className="rounded-full border border-white/25 px-6 py-3 text-base hover:bg-white/10">Rent or acquire this installation</Link>
               <a href={studioUrl} className="rounded-full border border-white/25 px-6 py-3 text-base hover:bg-white/10">Contact the studio</a>
             </div>
           </div>
