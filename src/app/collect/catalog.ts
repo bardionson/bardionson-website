@@ -1,9 +1,12 @@
 export type Picture = { src: string; caption: string };
+export type CheckoutVariant = { label: string; price: string; checkoutUrl: string };
 type WorkStatus = "Purchase through the studio" | "By inquiry" | "Framing in progress" | "Print inquiries" | "Studio or SuperRare" | "Reserved" | "Sold";
 export type Work = {
   slug: string; title: string; medium: string; dimensions?: string; status: WorkStatus;
   story: string; facts: [string, string][]; pictures: Picture[];
   source: string; sourceLabel: string; store?: string; price?: string;
+  checkoutUrl?: string;
+  variants?: CheckoutVariant[];
 };
 function image(file: string, caption: string): Picture {
   return { src: "/collect-art/" + file, caption };
@@ -19,7 +22,7 @@ export const works: Work[] = [
       ["Condition", "Premium condition, as described by the artist."],
       ["Exhibited", "ARTificial, Manassas, Virginia, 2019"]
     ],
-    pictures: [image("faces-exhibition.png", "Faces In The Cloud, installed at the 2019 ARTificial exhibition."), image("faces.webp", "Angled outdoor view of the painting, with light catching the paint surface.")],
+    pictures: [image("faces_in_the_cloud-bard_ionson.jpg", "Faces In The Cloud, installed at the 2019 ARTificial exhibition."), image("faces.webp", "Angled outdoor view of the painting, with light catching the paint surface.")],
     source: "/news/artificiallibrary-html", sourceLabel: "Explore the 2019 exhibition"
   },{
     slug: "fountain-405", title: "Fountain #405", medium: "Signed large-format Polaroid",

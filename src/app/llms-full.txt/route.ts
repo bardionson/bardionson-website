@@ -40,6 +40,7 @@ export async function GET() {
     "",
     "## Available Works to Collect",
     `- Collection Overview: ${absoluteUrl("/collect")}`,
+    `- Press Kit & Jury Dossier (bios, provenance, honors, press visuals, PDFs): ${absoluteUrl("/press-kit")}`,
     ...works.map((w) => {
       const details = [w.medium, w.dimensions, w.price, w.status].filter(Boolean).join(" · ");
       return `- **${w.title}** (${details}): ${absoluteUrl(`/collect/${w.slug}`)} — ${w.story}`;

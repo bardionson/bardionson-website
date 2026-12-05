@@ -29,6 +29,7 @@ const staticRoutes: Array<{
   { path: "/news", changeFrequency: "weekly", priority: 0.85 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/cv", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/press-kit", changeFrequency: "monthly", priority: 0.85 },
   { path: "/projects/future", changeFrequency: "monthly", priority: 0.8 },
   { path: "/projects/sky-bones", changeFrequency: "monthly", priority: 0.85 },
   { path: "/projects/we-are-anarchy-on-chains", changeFrequency: "monthly", priority: 0.8 },

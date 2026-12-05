@@ -63,7 +63,40 @@ export default function WorkPage({ params }: Props) {
         <dl>{work.price && <div><dt>Price</dt><dd>{work.price}</dd></div>}{work.dimensions && <div><dt>Artwork dimensions</dt><dd>{work.dimensions}</dd></div>}
           {work.facts.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         {work.slug === "fountain-405" && <a className="token-link" href="https://opensea.io/assets/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/405">View original token ↗</a>}
-        {work.status !== "Sold" && work.status !== "Reserved" && <div className="flex flex-wrap items-center gap-4"><a className="cta" href={email}>{work.store ? "Order by email from the studio ↗" : work.slug === "fountain-405" ? "Email the studio to purchase ↗" : "Email the studio to inquire ↗"}</a>{work.store && <a className="underline underline-offset-4" href={work.store}>Choose a scope for SuperRare checkout ↗</a>}</div>}
+        {work.status !== "Sold" && work.status !== "Reserved" && (
+          <div className="space-y-4">
+            {work.variants && work.variants.length > 0 && (
+              <div className="space-y-2.5 border-t border-white/10 pt-4">
+                <p className="text-xs uppercase tracking-wider text-white/60">Available options</p>
+                <div className="space-y-2">
+                  {work.variants.map((variant) => (
+                    <a
+                      key={variant.checkoutUrl}
+                      href={variant.checkoutUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center justify-between gap-4 rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-sm hover:border-primary transition-colors"
+                    >
+                      <span className="font-medium text-white">{variant.label}</span>
+                      <span className="font-semibold text-primary shrink-0">{variant.price} · Buy Now ↗</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-4">
+              {work.checkoutUrl && (
+                <a className="cta" href={work.checkoutUrl} target="_blank" rel="noreferrer">
+                  Buy Now (Card / Apple Pay) ↗
+                </a>
+              )}
+              <a className={work.checkoutUrl ? "underline underline-offset-4" : "cta"} href={email}>
+                {work.store ? "Order by email from the studio ↗" : work.slug === "fountain-405" ? "Email the studio to purchase ↗" : "Email the studio to inquire ↗"}
+              </a>
+              {work.store && <a className="underline underline-offset-4" href={work.store}>Choose a scope for SuperRare checkout ↗</a>}
+            </div>
+          </div>
+        )}
       </div></div>
     <section className="story"><h2>Studio notes</h2><div><p>{work.story}</p><Link href={work.source}>{work.sourceLabel} →</Link></div></section>
     {work.status !== "Sold" && work.status !== "Reserved" && (

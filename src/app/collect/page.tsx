@@ -1,4 +1,5 @@
 import { ArtistBio, ArtistStatement } from "@/components/ArtistProfile";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { works, studioWorks } from "./catalog";
@@ -28,13 +29,13 @@ export default function CollectPage() {
     </nav>
     <section id="physical"><h2>Physical Art</h2>
       <div className="work-grid">{works.map(work => <Link key={work.slug} href={`/collect/${work.slug}`} className="work-card">
-        <div className="art-mat"><img src={work.pictures[0].src} alt={work.pictures[0].caption} /></div>
+        <div className="art-mat"><Image src={work.pictures[0].src} alt={work.pictures[0].caption} width={900} height={675} sizes="(max-width: 700px) 100vw, 50vw" /></div>
         <div className="work-line"><h3>{work.title}</h3></div>
         <p>{[work.medium, work.dimensions].filter(Boolean).join(" · ")}</p><small>{[work.price, work.status].filter(Boolean).join(" · ")}</small>
       </Link>)}</div>
     </section>
     <section id="downloads"><h2>Print at Home</h2>
-      <Link href="/print-at-home" className="download-card"><img src="/print-previews/nudes-at-the-beach-2.jpg" alt="Square composition of Nudes At The Beach 2" />
+      <Link href="/print-at-home" className="download-card"><Image src="/print-previews/nudes-at-the-beach-2.jpg" alt="Square composition of Nudes At The Beach 2" width={1000} height={1000} sizes="(max-width: 700px) 100vw, 360px" />
       <div><small>Personal-use digital download · $25 USD</small><h3>Nudes At The Beach 2</h3>
       <p>Three compositions to print yourself or take to your preferred print shop.</p><b>View artwork and print options</b></div></Link>
     </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Playfair_Display } from "next/font/google";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
 import JsonLd from "@/components/JsonLd";
@@ -155,6 +156,7 @@ export default function RootLayout({
                 <p>© {new Date().getFullYear()} Bård Ionson Studio. All rights reserved.</p>
                 <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-3">
                   <Link href="/installations" className="hover:text-white transition-colors">Installations</Link>
+                  <Link href="/press-kit" className="hover:text-white transition-colors">Press Kit</Link>
                   <Link href="/cv" className="hover:text-white transition-colors">CV</Link>
                   <Link href="/news" className="hover:text-white transition-colors">News &amp; Press</Link>
                   <a href={studioInquiry} className="hover:text-white transition-colors">Studio inquiries</a>
@@ -165,6 +167,7 @@ export default function RootLayout({
           </footer>
           <JsonLd data={siteJsonLd} />
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   );

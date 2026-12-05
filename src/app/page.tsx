@@ -256,28 +256,83 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About the Artist */}
-      <section className="py-20 container mx-auto px-4 border-t border-white/5">
-        <div className="max-w-4xl mx-auto glassmorphism rounded-3xl p-8 md:p-12">
-          <h2 className="text-3xl font-bold mb-6">About the Artist</h2>
-          <p className="text-white/70 leading-relaxed text-lg">
-            <MuseumCollectionCredits />
-          </p>
-          <p className="text-white/70 leading-relaxed text-lg mt-4">
-            Bård Ionson is an artist who is exposing the distortions between realities that exist between worlds.
-            By combining technique and forces of the world he captures the temporary spaces between the physical,
-            electronic, digital and spiritual worlds. These strange visions come from an uncommon combination of
-            tools and techniques such as artificial intelligence, GANs, VCRs, CRTs, oscilloscopes, lasers, scanners,
-            photography, smart contracts, blockchains and sound.
-          </p>
-          <p className="text-white/70 leading-relaxed text-lg mt-4">
-            He has exhibited art in Valencia, Vienna, Brussels, Paris, Denver, Washington DC, Virgin Islands, Dubai,
-            Riyadh, San Francisco, London, Miami, Italy, Manchester, Essen, Berlin, Lisbon and Marfa.
-            His collectors have been able to enjoy his art online at SuperRare, Art Blocks, AsyncArt, and Expanded.art.
-          </p>
-          <Link href="/cv" className="inline-block mt-6 text-primary hover:text-white underline underline-offset-4">
-            View full CV
-          </Link>
+      {/* Ways to Collect & Host */}
+      <section className="py-16 container mx-auto px-4 border-t border-white/5" aria-labelledby="ways-to-collect-title">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+            <div>
+              <h2 id="ways-to-collect-title" className="text-3xl md:text-4xl font-bold mb-2">Ways to Collect &amp; Host</h2>
+              <p className="text-white/55">From $25 digital print editions to handheld hardware, framed Polaroids, and event installations.</p>
+            </div>
+            <Link href="/collect" className="text-primary hover:text-white underline underline-offset-4 text-sm shrink-0">
+              Browse all collecting options →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <Link href="/print-at-home" className="glassmorphism rounded-2xl p-6 hover:border-primary/40 transition-colors group">
+              <p className="text-xs font-mono uppercase tracking-wider text-primary mb-2">$25 USD · Payhip</p>
+              <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors mb-2">Print at Home</h3>
+              <p className="text-sm text-white/65 leading-relaxed">Three high-resolution formats of <em>Nudes At The Beach 2</em> ready to print yourself.</p>
+            </Link>
+            <Link href="/collect/q7-entity-display-scope" className="glassmorphism rounded-2xl p-6 hover:border-primary/40 transition-colors group">
+              <p className="text-xs font-mono uppercase tracking-wider text-primary mb-2">$550 USD · Hardware</p>
+              <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors mb-2">Q7 Display Scope</h3>
+              <p className="text-sm text-white/65 leading-relaxed">Handheld ESP32 art object with voice, touch, art clocks, and The Entity.</p>
+            </Link>
+            <Link href="/collect#physical" className="glassmorphism rounded-2xl p-6 hover:border-primary/40 transition-colors group">
+              <p className="text-xs font-mono uppercase tracking-wider text-primary mb-2">$2,400 – $4,000+</p>
+              <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors mb-2">Framed Originals</h3>
+              <p className="text-sm text-white/65 leading-relaxed">Oil on canvas, UV-framed 20×24 Polaroids, and signed archival prints.</p>
+            </Link>
+            <Link href="/installations" className="glassmorphism rounded-2xl p-6 hover:border-primary/40 transition-colors group">
+              <p className="text-xs font-mono uppercase tracking-wider text-primary mb-2">Events &amp; Venues</p>
+              <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors mb-2">Host an Installation</h3>
+              <p className="text-sm text-white/65 leading-relaxed">Rent or acquire <em>Balloons</em>, <em>Bones</em> (offline-ready), or <em>Tape T</em>.</p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Critical & Collector Voices */}
+      <section className="py-16 container mx-auto px-4 border-t border-white/5" aria-labelledby="voices-title">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+            <h2 id="voices-title" className="text-2xl md:text-3xl font-bold">Critical &amp; Collector Voices</h2>
+            <div className="flex flex-wrap gap-5 text-sm">
+              <Link href="/about" className="text-primary underline underline-offset-4 hover:text-white">About the Artist →</Link>
+              <Link href="/press-kit" className="text-primary underline underline-offset-4 hover:text-white">Press Kit &amp; Jury Dossier →</Link>
+              <Link href="/cv" className="text-white/70 underline underline-offset-4 hover:text-white">Full CV →</Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <blockquote className="glassmorphism rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <p className="text-sm text-white/80 leading-relaxed italic">
+                &ldquo;…he builds images that turn some of the annoying variability infecting traditional GANs into powerful visions that demand attention and introspection and won’t let go.&rdquo;
+              </p>
+              <footer className="text-xs text-white/55">
+                <strong className="text-white not-italic block">Lawrence Lee</strong>
+                Artist &amp; collector
+              </footer>
+            </blockquote>
+            <blockquote className="glassmorphism rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <p className="text-sm text-white/80 leading-relaxed italic">
+                &ldquo;Bard is a pioneer in his field, a master of his technique and a talented artist.&rdquo;
+              </p>
+              <footer className="text-xs text-white/55">
+                <strong className="text-white not-italic block">Benoit Couty</strong>
+                Founder, Museum of Crypto Art (MoCA)
+              </footer>
+            </blockquote>
+            <blockquote className="glassmorphism rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <p className="text-sm text-white/80 leading-relaxed italic">
+                &ldquo;His production is extensive, and this latest series perfectly reflects his systematic approach to the art practice.&rdquo;
+              </p>
+              <footer className="text-xs text-white/55">
+                <strong className="text-white not-italic block">Mattia Cuttini</strong>
+                Artist &amp; collector
+              </footer>
+            </blockquote>
+          </div>
         </div>
       </section>
 

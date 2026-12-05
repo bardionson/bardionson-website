@@ -49,7 +49,7 @@ export default function NewsPage() {
                 </p>
 
                 <nav aria-label="News and press sections" className="flex flex-wrap gap-6 mb-12 text-primary underline underline-offset-4">
-                    <a href="#studio-news">Studio news</a><a href="#press">Press releases</a>
+                    <a href="#studio-news">Studio news</a><a href="#press">Press releases</a><Link href="/press-kit">Press Kit &amp; Jury Dossier →</Link>
                 </nav>
                 <section id="press" aria-labelledby="press-releases-title" className="scroll-mt-24 mb-16">
                     <h2 id="press-releases-title" className="text-3xl font-bold mb-8">Press releases</h2>

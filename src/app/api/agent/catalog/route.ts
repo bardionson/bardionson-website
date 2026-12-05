@@ -139,6 +139,7 @@ export async function GET() {
     })),
     agentEndpoints: {
       catalog: absoluteUrl("/api/agent/catalog"),
+      pressKit: absoluteUrl("/press-kit"),
       x402Manifest: absoluteUrl("/.well-known/x402.json"),
       llmsTxt: absoluteUrl("/llms.txt"),
       llmsFullTxt: absoluteUrl("/llms-full.txt"),

@@ -110,6 +110,14 @@ const curatedPages: SearchItem[] = [
         date: '2026',
         url: '/installations',
     },
+    {
+        type: 'news',
+        slug: 'press-kit',
+        title: 'Press Kit & Jury Dossier',
+        excerpt: 'Approved bios, museum collections, honors, press quotes, CV PDFs, and press-ready visuals for curators and juries.',
+        date: '2026',
+        url: '/press-kit',
+    },
 ];
 
 export async function GET() {
