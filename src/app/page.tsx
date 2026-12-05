@@ -5,76 +5,81 @@ import { MuseumCollectionCredits } from "@/components/ArtistProfile";
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Hero Section with Background Art */}
-      <section className="relative min-h-[90svh] flex flex-col items-center justify-center gap-12 py-16 md:gap-16 md:py-20 overflow-hidden">
-        {/* Hero background image */}
-        <Image
-          src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/1778794988036-Digital-Anomaly.jpg"
-          alt="Balloons In The Sky by Bård and Jennifer Ionson"
-          fill
-          className="object-cover opacity-90"
-          sizes="100vw"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050510]/20 via-[#050510]/20 to-[#050510]/80 z-10" />
-
-        <div className="container relative z-20 px-4 flex flex-col items-center text-center [text-shadow:0_2px_4px_rgba(0,0,0,0.8)]">
-          <div className="mb-6 font-serif text-3xl md:text-4xl text-indigo-200 font-medium tracking-wide">
-            Bård Ionson
-          </div>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-6 text-white">
-            Art in the Age of <br />
-            <span className="text-indigo-200">Simulated Reality</span>
-          </h1>
-          <p className="text-lg md:text-xl text-white/90 max-w-2xl mb-10 font-normal">
-            <MuseumCollectionCredits includeWorks={false} />{' '}
-            Creating art since 2012. Entered the NFT space in 2018 with SuperRare.
-            Creator of Color Magic Planets, The 8, and Naked Flames.
-            Exposing the distortions between realities through AI, GANs, and human perception.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link
-              href="/portfolio"
-              className="glassmorphism hover:bg-white/10 text-white px-8 py-4 rounded-full font-medium transition-all hover:scale-105 active:scale-95"
-            >
-              Explore Portfolio
-            </Link>
-            <Link
-              href="/collect"
-              className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-full font-medium transition-all hover:scale-105 active:scale-95"
-            >
-              Collect Works
+      <aside className="border-b border-white/10 bg-white/[0.035]" aria-labelledby="site-award-title">
+        <div className="container mx-auto flex max-w-6xl items-center gap-4 px-4 py-4 sm:gap-5 sm:px-6">
+          <Image
+            src="/awards/art-award-2026-finalist-red.svg"
+            alt=""
+            width={64}
+            height={64}
+            unoptimized
+            className="h-14 w-14 shrink-0 sm:h-16 sm:w-16"
+          />
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+            <div>
+              <p id="site-award-title" className="text-sm font-semibold text-white sm:text-base">2026 .ART Award finalists</p>
+              <p className="mt-1 text-sm leading-relaxed text-white/65">Bård and Jennifer Ionson were named finalists for the work and creative process documented at bardionson.art.</p>
+            </div>
+            <Link href="/news/art-award-2026-finalists" className="shrink-0 text-sm font-medium text-primary underline underline-offset-4 hover:text-white">
+              Finalist announcement →
             </Link>
           </div>
         </div>
+      </aside>
 
-        {/* Featured Award Recognition */}
-        <div className="relative z-30 container mx-auto px-4 max-w-6xl">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 glassmorphism p-6 md:p-8 rounded-2xl border-2 border-primary/40 relative overflow-hidden shadow-2xl bg-black/40 backdrop-blur-xl" aria-labelledby="balloons-award-title">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent pointer-events-none" />
-            <Link href="/news/art-award-2026-finalists" className="relative z-10 shrink-0 self-start lg:self-center" aria-label="Read the .ART Award finalist announcement">
-              <Image src="/awards/art-award-2026-finalist-white.svg" alt=".ART Award 2026 finalist badge" width={128} height={128} unoptimized className="h-24 w-24 md:h-28 md:w-28" />
+      <section className="container mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:py-16" aria-labelledby="tape-title">
+        <div>
+          <p className="mb-4 text-sm font-medium text-primary">Bård Ionson · ./spiral, New York</p>
+          <h1 id="tape-title" className="max-w-xl font-serif text-5xl leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            Tape T Is In The System
+          </h1>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">
+            At <em>./spiral</em>, visitors talked with The Entity, an AI that makes and mints art on SuperRare. The handheld <strong className="font-semibold text-white">Q7 Entity Display Scope</strong> brings that encounter beyond the gallery.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">
+            <Link href="/process/tape-t-is-in-the-system" className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+              Explore Tape T
             </Link>
-            <div className="relative z-10 flex-1">
-              <p className="text-primary font-bold tracking-wider text-sm uppercase mb-2">.ART Award 2026 · Finalists</p>
-              <h2 id="balloons-award-title" className="text-3xl md:text-4xl font-bold text-white mb-3">Balloons In The Sky</h2>
-              <p className="text-base text-white/80 max-w-2xl leading-relaxed">
-                Bård and Jennifer Ionson are among 25 finalists for the inaugural .ART Award.
-                Discover their generative installation, where a moment in flight becomes a one-of-a-kind artwork.
-              </p>
-            </div>
-            <div className="relative z-10 shrink-0 w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col gap-3">
-              <a href="https://inthesky.art/about" target="_blank" rel="noreferrer" className="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full font-medium transition-colors text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                Explore Balloons In The Sky
-              </a>
-              <Link href="/news/art-award-2026-finalists" className="glassmorphism hover:bg-white/10 text-white px-6 py-3 rounded-full font-medium transition-colors text-center border border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                Read the finalist announcement
-              </Link>
-              <Link href="/balloons-in-the-sky" className="glassmorphism hover:bg-white/10 text-white px-6 py-3 rounded-full font-medium transition-colors text-center border border-white/20">
-                How Balloons In The Sky was made
-              </Link>
-            </div>
+            <Link href="/process/q7-display-scope" className="text-sm font-semibold text-primary underline underline-offset-4 hover:text-white">
+              Meet the Q7 Display Scope →
+            </Link>
+          </div>
+        </div>
+        <figure>
+          <div className="relative mx-auto aspect-square w-full max-w-[460px] overflow-hidden rounded-2xl border border-white/10 bg-black lg:ml-auto lg:mr-0">
+            <Image
+              src="/tape-q7-process/scope-hero.webp"
+              alt="Round Q7 Entity Display Scope on its dock, showing a geometric artwork"
+              fill
+              priority
+              className="object-contain"
+              sizes="(min-width: 1024px) 460px, (min-width: 540px) 460px, calc(100vw - 32px)"
+            />
+          </div>
+          <figcaption className="mx-auto mt-3 max-w-[460px] text-sm text-white/60 lg:ml-auto lg:mr-0">Q7 Entity Display Scope</figcaption>
+        </figure>
+      </section>
+
+      <section className="container mx-auto max-w-6xl px-4 pb-8 sm:px-6 sm:pb-12" aria-labelledby="balloons-title">
+        <div className="grid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] md:grid-cols-[0.9fr_1.1fr] md:items-center">
+          <div className="px-5 py-6 sm:p-8 md:order-2 md:px-10">
+            <p className="mb-2 text-sm font-medium text-primary">Bård and Jennifer Ionson · NFC Summit, Lisbon</p>
+            <h2 id="balloons-title" className="font-serif text-3xl tracking-tight text-white sm:text-4xl">Balloons In The Sky</h2>
+            <p className="mt-3 text-base leading-relaxed text-white/75">
+              Photographs by Bård and Jennifer Ionson at the Albuquerque Balloon Fiesta became the starting point for a changing stream of images. Visitors in Lisbon pressed a button to choose a moment and took it home as a print and an NFT.
+            </p>
+            <Link href="/balloons-in-the-sky" className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4 hover:text-white">
+              How Balloons In The Sky was made →
+            </Link>
+          </div>
+          <div className="relative aspect-[16/9] bg-black md:order-1 md:aspect-auto md:min-h-64 md:self-stretch">
+            <Image
+              src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/IMG_5111%20copy.jpg"
+              alt="The Balloons In The Sky display and its red button at NFC Summit in Lisbon"
+              fill
+              className="object-cover"
+              sizes="(min-width: 1152px) 498px, (min-width: 768px) 44vw, calc(100vw - 32px)"
+            />
           </div>
         </div>
       </section>
@@ -167,34 +172,9 @@ export default function Home() {
             <p className="text-white/50">A three-part series exploring elevation, memory, and simulated reality.</p>
           </div>
           <Link href="/balloons-in-the-sky" className="text-primary hover:text-primary-dark hover:underline underline-offset-4 mt-4 md:mt-0 transition-colors">
-            View Latest →
+            Part III: Balloons In The Sky →
           </Link>
         </div>
-
-        {/* Featured: Balloons In The Sky */}
-        <Link href="/balloons-in-the-sky" className="group block glassmorphism rounded-3xl overflow-hidden hover:border-primary/40 transition-all mb-8">
-          <div className="relative aspect-[16/7]">
-            <Image
-              src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/1778794988036-Digital-Anomaly.jpg"
-              alt="Balloons In The Sky"
-              fill
-              priority
-              className="object-cover group-hover:scale-105 transition-transform duration-700"
-              sizes="(max-width: 768px) 100vw, 80vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/40 to-transparent" />
-            <div className="absolute inset-0 flex flex-col justify-center p-8 md:p-12">
-              <span className="inline-block px-3 py-1 rounded-full bg-primary/30 text-primary border border-primary/40 mb-4 text-xs font-medium w-fit">
-                Part III — New
-              </span>
-              <h3 className="text-3xl md:text-5xl font-bold text-white mb-3">Balloons In The Sky</h3>
-              <p className="text-white/60 max-w-lg text-base md:text-lg">
-                A generative AI installation. Press a button, mint a 1/1 NFT, take home a physical print.
-              </p>
-              <span className="mt-4 text-primary text-sm font-medium group-hover:underline">Explore →</span>
-            </div>
-          </div>
-        </Link>
 
         {/* Part I and Part II */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
