@@ -3,11 +3,18 @@ import type { Metadata } from "next";
 import { CaseStudyGallery } from "@/app/balloons-in-the-sky/gallery";
 import { StudyLayout, StudySection, StudySteps, studyCopy, studyLink } from "../study";
 import { metalInstallation, earlyBuild, blockchainPrototype, prayerOutputs, prayerLinks } from "./media";
+import StudioCtaBand from "@/components/StudioCtaBand";
 
 export const metadata: Metadata = {
   title: "Soul Scroll / Holy Roller — Process | Bård Ionson",
   description: "Building Soul Scroll from its 2017 wooden Twitter prayer machine to the 2022 Ethereum and metal installation: original construction photographs, development history, CADAF documentation, and on-chain prayer outputs.",
-  alternates: { canonical: "https://www.bardionson.com/process/soul-scroll" },
+  alternates: { canonical: "/process/soul-scroll" },
+  openGraph: {
+    title: "Soul Scroll / Holy Roller — Process | Bård Ionson",
+    description: "Building Soul Scroll from its 2017 wooden Twitter prayer machine to the 2022 Ethereum and metal installation.",
+    url: "/process/soul-scroll",
+    images: [{ url: "/soul-scroll-process/metal-at-cadaf.webp", alt: "The metal Soul Scroll prayer machine at CADAF Art Fair NYC" }],
+  },
 };
 const sections: [string, string][] = [["idea", "The idea"], ["wood", "The wooden machine"], ["blockchain", "Moving on-chain"], ["contract", "The contract as artwork"], ["metal", "The metal version"], ["outputs", "The prayer documents"], ["timeline", "Build timeline"], ["archive", "The archive"]];
 const milestones = [
@@ -17,9 +24,9 @@ const milestones = [
   { date: "November–December 2017", title: "Twitter becomes the ordering interface", text: "I worked through paper-width and print-darkness problems, then published instructions for ordering prayers through @SoulScroll1. The December 2 description records the wooden version’s materials, software, and working Twitter connection.", href: "https://www.patreon.com/bardionson/posts/soul-scroll-holy-15674474" },
   { date: "January 2018", title: "A question about very small payments", text: "The Twitter version was free. Looking for a way to accept tiny payments for prayers led me to cryptocurrency and experiments with Steem and SBD. I did not yet know about Ethereum.", href: "https://hive.blog/steemit/@bardionson/why-i-am-on-steemit-and-using-steem" },
   { date: "2018–2019", title: "Ethereum and SuperRare take the work in another direction", text: "I encountered Ethereum through SuperRare. Making and selling NFT artworks drew my attention away from further development of the installation while my crypto art practice developed." },
-  { date: "May–June 2022", title: "A prayer becomes an on-chain object", text: "I returned to the project with Rinkeby tests, a minting interface, prepared prayers, reading counts, and payment rules. The public development history records the Solidity contract being added in June.", href: "https://www.bardionson.com/news/soul-scroll-testing" },
+  { date: "May–June 2022", title: "A prayer becomes an on-chain object", text: "I returned to the project with Rinkeby tests, a minting interface, prepared prayers, reading counts, and payment rules. The public development history records the Solidity contract being added in June.", href: "/news/soul-scroll-testing" },
   { date: "October–November 2022", title: "Designing, cutting, and bending the metal body", text: "I designed a template and uploaded it to an online metal fabricator. The parts arrived flat. A friend with a workshop helped me bend them into the housing for the exhibition version." },
-  { date: "November 2022", title: "The blockchain version enters the gallery", text: "The production contract, gallery live feeds, and metal apparatus came together for CADAF Art Fair NYC, November 11–13, at Web3 NYC Gallery. Visitors could encounter the prayer as a digital token, printed strip, and spoken performance.", href: "https://www.bardionson.com/news/soul-scroll-at-cadaf" },
+  { date: "November 2022", title: "The blockchain version enters the gallery", text: "The production contract, gallery live feeds, and metal apparatus came together for CADAF Art Fair NYC, November 11–13, at Web3 NYC Gallery. Visitors could encounter the prayer as a digital token, printed strip, and spoken performance.", href: "/news/soul-scroll-at-cadaf" },
   { date: "Late November–December 2022", title: "Continuing after the exhibition", text: "Home live feeds followed the gallery presentation. Development continued on prayer composition and reading limits, while the machine’s reader used NFT metadata to connect the chain back to print and sound.", href: "https://github.com/bardionson/soul-scroll" },
 ];
 
@@ -122,5 +129,13 @@ export default function SoulScrollProcessPage() {
         <li><a href="https://etherscan.io/address/0xd44e37d09243a008ee1ae7838459d7faad9d250c" className={studyLink}>Ethereum contract record</a></li>
       </ul>
     </StudySection>
+
+    <StudioCtaBand
+      eyebrow="Interactive & on-chain"
+      title="Experience Soul Scroll or explore studio works"
+      description="Open the interactive Soul Scroll prayer interface or browse physical artworks and electronic objects available through the studio."
+      primaryAction={{ label: "Try Soul Scroll", href: "/soul-scroll" }}
+      secondaryAction={{ label: "Explore Collect", href: "/collect" }}
+    />
   </StudyLayout>;
 }

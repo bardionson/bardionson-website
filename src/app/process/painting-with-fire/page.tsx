@@ -4,11 +4,18 @@ import { CaseStudyGallery } from "@/app/balloons-in-the-sky/gallery";
 import { StudyLayout, StudySection, studyCopy, studyLink } from "../study";
 import { alternateFires, dcganTraining, hero, styleganTraining, trainingSources } from "./media";
 import { GanHistory, HistoricEventExamples } from "./history";
+import StudioCtaBand from "@/components/StudioCtaBand";
 
 export const metadata: Metadata = {
   title: "Painting With Fire: A History in GANs — Process | Bård Ionson",
   description: "How Bård Ionson brought vintage GAN models back into use, followed their changing images of fire during training, and pushed DCGAN to larger image sizes.",
-  alternates: { canonical: "https://www.bardionson.com/process/painting-with-fire" },
+  alternates: { canonical: "/process/painting-with-fire" },
+  openGraph: {
+    title: "Painting With Fire: A History in GANs — Process | Bård Ionson",
+    description: "How Bård Ionson brought vintage GAN models back into use and pushed DCGAN to larger image sizes.",
+    url: "/process/painting-with-fire",
+    images: [{ url: "/painting-with-fire-process/dcgan512-grid.webp", alt: "Grid of generated fire studies from the DCGAN 512 archive" }],
+  },
 };
 
 const sections: [string, string][] = [
@@ -127,6 +134,13 @@ export default function PaintingWithFireProcessPage() {
           </ul>
         </div>
       </StudySection>
+
+      <StudioCtaBand
+        title="Collect or license works from Painting With Fire"
+        description="Explore physical studio offerings, signed print inquiries, and commercial print licensing for the Fire series."
+        primaryAction={{ label: "Explore Collect", href: "/collect" }}
+        secondaryAction={{ label: "Print Licensing (#fire)", href: "/licensing#fire" }}
+      />
     </StudyLayout>
   );
 }

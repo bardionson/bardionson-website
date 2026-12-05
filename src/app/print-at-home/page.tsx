@@ -3,10 +3,58 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowDownToLine, Printer, Frame } from "lucide-react";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Print at Home | Bård Ionson",
   description: "Nudes At The Beach 2 by Bård Ionson. A $25 digital download with square, 16:9, and 4:3 versions to print yourself. Preview the release on Payhip.",
+  alternates: { canonical: "/print-at-home" },
+  openGraph: {
+    title: "Print at Home — Nudes At The Beach 2 | Bård Ionson",
+    description: "Download three high-resolution digital print formats of Nudes At The Beach 2 for $25 USD and print at home or with your preferred print shop.",
+    url: "/print-at-home",
+    images: [{ url: "/print-previews/nudes-at-the-beach-2.jpg", width: 1000, height: 1000, alt: "Nudes At The Beach 2 by Bård Ionson" }],
+  },
+};
+
+const faqs: [string, string][] = [
+  ["Is a physical print included?", "This is a digital file purchase. You arrange and pay for any printing, framing, and shipping directly with your chosen provider."],
+  ["What does open edition mean?", "There is no fixed quantity available during the sale window. These downloads are not numbered editions. This is a limited-time offer; check the Payhip listing for release details."],
+  ["Can I use a professional print shop?", "Yes. You may have the files printed by a professional print shop for your own personal enjoyment."],
+  ["Can I share or resell the file?", "Files are for personal use. Resale, commercial reproduction, and sharing or redistributing the digital files are not permitted."],
+  ["Which sizes can I print?", "The three upscaled JPEGs support prints approximately 20 inches wide at 300 PPI. Choose the matching aspect ratio and ask your printer to retain the entire image, including its textured edges."],
+];
+
+const printAtHomeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VisualArtwork",
+      name: "Nudes At The Beach 2",
+      artMedium: "Digital download (high-resolution JPEG in Square, 16:9, and 4:3 formats)",
+      artform: "Digital print edition",
+      description: "Jackson Pollock drip painting meets cubism meets Tiffany in the artificial latent space of a remixed Robbie Barrat nude model. Three high-resolution compositions for personal printing.",
+      url: absoluteUrl("/print-at-home"),
+      image: absoluteUrl("/print-previews/nudes-at-the-beach-2.jpg"),
+      creator: { "@type": "Person", "@id": `${SITE_URL}/#artist`, name: "Bård Ionson" },
+      offers: {
+        "@type": "Offer",
+        price: "25",
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url: "https://payhip.com/b/D43zs",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ],
 };
 
 const steps = [
@@ -84,13 +132,7 @@ export default function PrintAtHome() {
 
       <section className="border-t border-white/10 pt-12 max-w-3xl" aria-labelledby="questions-title">
         <h2 id="questions-title" className="text-3xl font-bold mb-8">Before you print</h2>
-        {[
-          ["Is a physical print included?", "This is a digital file purchase. You arrange and pay for any printing, framing, and shipping directly with your chosen provider."],
-          ["What does open edition mean?", "There is no fixed quantity available during the sale window. These downloads are not numbered editions. This is a limited-time offer; check the Payhip listing for release details."],
-          ["Can I use a professional print shop?", "Yes. You may have the files printed by a professional print shop for your own personal enjoyment."],
-          ["Can I share or resell the file?", "Files are for personal use. Resale, commercial reproduction, and sharing or redistributing the digital files are not permitted."],
-          ["Which sizes can I print?", "The three upscaled JPEGs support prints approximately 20 inches wide at 300 PPI. Choose the matching aspect ratio and ask your printer to retain the entire image, including its textured edges."],
-        ].map(([question, answer]) => (
+        {faqs.map(([question, answer]) => (
           <details key={question} className="border-b border-white/10 py-5">
             <summary className="cursor-pointer font-medium text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4">{question}</summary>
             <p className="text-white/60 leading-relaxed mt-4">{answer}</p>
@@ -103,6 +145,7 @@ export default function PrintAtHome() {
         <p className="text-sm text-white/60 leading-relaxed mb-6">Join the studio email list for new work and future releases. You can unsubscribe at any time.</p>
         <NewsletterForm />
       </section>}
+      <JsonLd data={printAtHomeJsonLd} />
     </div>
   );
 }

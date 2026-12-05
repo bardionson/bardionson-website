@@ -1,6 +1,9 @@
+import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getExhibitionBySlug, getAllExhibitions } from '@/lib/exhibitions';
 import { ExhibitionContent, ExhibitionVideos } from '@/components/ExhibitionContent';
+import JsonLd from '@/components/JsonLd';
+import { SITE_URL, absoluteUrl } from '@/lib/site';
 import Link from 'next/link';
 
 export async function generateStaticParams() {
@@ -8,6 +11,36 @@ export async function generateStaticParams() {
     return exhibitions.map((ex) => ({
         slug: ex.slug,
     }));
+}
+
+function summarizeExhibition(content: string, venue?: string, year?: string): string {
+    const clean = content
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/[#*_`>-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    if (clean) return clean.slice(0, 160);
+    return [venue, year].filter(Boolean).join(' · ') || 'Exhibition by Bård Ionson.';
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+    const exhibition = getExhibitionBySlug(params.slug);
+    if (!exhibition) return {};
+    const description = summarizeExhibition(exhibition.content, exhibition.venue, exhibition.year);
+    const canonicalPath = `/exhibitions/${exhibition.mergedInto || exhibition.slug}`;
+    return {
+        title: `${exhibition.title} | Exhibitions | Bård Ionson`,
+        description,
+        alternates: { canonical: canonicalPath },
+        openGraph: {
+            title: `${exhibition.title} | Bård Ionson`,
+            description,
+            url: canonicalPath,
+            ...(exhibition.image ? { images: [{ url: exhibition.image, alt: exhibition.title }] } : {}),
+        },
+    };
 }
 
 export default function ExhibitionPage({ params }: { params: { slug: string } }) {
@@ -19,8 +52,23 @@ export default function ExhibitionPage({ params }: { params: { slug: string } })
 
     if (exhibition.mergedInto) permanentRedirect(`/exhibitions/${exhibition.mergedInto}`);
 
+    const exhibitionUrl = absoluteUrl(`/exhibitions/${exhibition.slug}`);
+    const description = summarizeExhibition(exhibition.content, exhibition.venue, exhibition.year);
+    const jsonLd: Record<string, unknown> = {
+        "@context": "https://schema.org",
+        "@type": "ExhibitionEvent",
+        name: exhibition.title,
+        url: exhibitionUrl,
+        description,
+        ...(exhibition.startDate || exhibition.year ? { startDate: exhibition.startDate || exhibition.year } : {}),
+        ...(exhibition.venue ? { location: { "@type": "Place", name: exhibition.venue } } : {}),
+        ...(exhibition.image ? { image: absoluteUrl(exhibition.image) } : {}),
+        performer: { "@type": "Person", "@id": `${SITE_URL}/#artist`, name: "Bård Ionson" },
+    };
+
     return (
         <div className="container mx-auto px-4 py-12 max-w-4xl pt-32 min-h-screen">
+            <JsonLd data={jsonLd} />
             <Link href="/exhibitions" className="inline-block mb-8 text-neutral-400 hover:text-white transition-colors">
                 ← Back to Exhibitions
             </Link>

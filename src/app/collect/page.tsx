@@ -1,11 +1,16 @@
 import { ArtistBio, ArtistStatement } from "@/components/ArtistProfile";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { studioWorks, works } from "./catalog";
+import { works, studioWorks } from "./catalog";
 import "./collect.css";
 import { studioInquiry } from "@/lib/navigation";
+import { StudioInquiryForm } from "@/components/forms/StudioInquiryForm";
 
-export const metadata: Metadata = { title: "Collect | Bård Ionson", description: "Collect physical art, digital works, print-at-home editions, and explore print licensing by Bård Ionson." };
+export const metadata: Metadata = {
+  title: "Collect | Bård Ionson",
+  description: "Collect physical art, digital works, print-at-home editions, and explore print licensing by Bård Ionson.",
+  alternates: { canonical: "/collect" },
+};
 
 export default function CollectPage() {
   return <div className="collect">
@@ -19,6 +24,7 @@ export default function CollectPage() {
       <Link href="/print-at-home" className="collect-option"><h2>Print at Home</h2><p>Download artwork to print yourself or with your preferred print shop.</p></Link>
       <Link href="/secondary-market" className="collect-option"><h2>Collector Resales</h2><p>Explore works held by collectors and check marketplace listings.</p></Link>
       <Link href="/licensing" className="collect-option"><h2>Print Licensing</h2><p>Discuss reproducing selected works for a business or publishing project.</p></Link>
+      <Link href="/installations" className="collect-option"><h2>Host or Acquire Installations</h2><p>Rent interactive installations for events or acquire a permanent system for your venue.</p></Link>
     </nav>
     <section id="physical"><h2>Physical Art</h2>
       <div className="work-grid">{works.map(work => <Link key={work.slug} href={`/collect/${work.slug}`} className="work-card">
@@ -34,6 +40,20 @@ export default function CollectPage() {
     </section>
     <section id="studio"><h2>In the studio</h2><p className="intro">Display objects and video sculptures in development.</p>
       <dl className="studio-list">{studioWorks.map(([title, description]) => <div key={title}><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
+      <div className="mt-8">
+        <StudioInquiryForm
+          heading="Join the waitlist & studio edition interest"
+          description="Interested in the upcoming Color E-Ink ESP32 frame, signed photo-paper prints, or Instax/Polaroid studio proof packs? Tell the studio what you’d like to collect."
+          topicOptions={[
+            "Color E-Ink ESP32 Art Frame (Waitlist)",
+            "Signed Photo-Paper Prints (Balloons / Bones / Fire / Smoke)",
+            "Instax / Polaroid Studio Proof Pack",
+            "Commission / Installation Rental",
+            "General Studio Inquiry",
+          ]}
+          submitLabel="Join waitlist / inquire"
+        />
+      </div>
     </section>
     <section className="collect-contact" aria-labelledby="studio-inquiries"><h2 id="studio-inquiries">Studio inquiries</h2>
       <p>For artwork availability, shipping, or help starting a collection, <a href={studioInquiry}>contact the studio</a>.</p>

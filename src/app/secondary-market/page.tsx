@@ -5,7 +5,11 @@ import { getBardIonsonArt } from '@/lib/data-source';
 import { enrichAndSortCollections } from '@/lib/collection-utils';
 import Gallery from '@/components/Gallery';
 
-export const metadata: Metadata = { title: "Collector Resales | Bård Ionson", description: "Explore Bård Ionson artworks held by collectors and follow marketplace links for current resale listings." };
+export const metadata: Metadata = {
+  title: "Collector Resales | Bård Ionson",
+  description: "Explore Bård Ionson artworks held by collectors and follow marketplace links for current resale listings.",
+  alternates: { canonical: "/secondary-market" },
+};
 
 // Use ISR (Incremental Static Regeneration) to revalidate the cache exactly once per hour.
 // This prevents hitting OpenSea/Alchemy API limits on every request while keeping data fresh.

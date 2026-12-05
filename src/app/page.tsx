@@ -1,6 +1,99 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { MuseumCollectionCredits } from "@/components/ArtistProfile";
+
+export const metadata: Metadata = {
+  title: "Bård Ionson — Fine Digital Art",
+  description:
+    "Bård Ionson — Generative AI, GAN, blockchain, and electronic installation artist. Held in the permanent collections of the Bodleian Libraries at Oxford and Francisco Carolinum Museum; 2026 .ART Award finalist.",
+  alternates: { canonical: "/" },
+};
+
+const featuredWorks = [
+  {
+    src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bone-flag.jpg",
+    title: "Vanishing Of The Genuine: Bone Flag",
+    year: "2024",
+    width: 2048,
+    height: 1152,
+    href: "/projects/sky-bones",
+    action: "Explore series →",
+  },
+  {
+    src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/color-magic-planets.png",
+    title: "Color Magic Planets",
+    year: "2022",
+    width: 1536,
+    height: 1536,
+    href: "/projects/color-magic",
+    action: "Explore project →",
+  },
+  {
+    src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/desolation-of-empire.jpg",
+    title: "Desolation Of Empire",
+    year: "2024",
+    width: 1024,
+    height: 1024,
+    href: "/portfolio",
+    action: "View in portfolio →",
+  },
+  {
+    src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/naked-flames.jpg",
+    title: "Naked Flames",
+    year: "2024",
+    width: 600,
+    height: 338,
+    href: "/news/why-fire-and-nakedness",
+    action: "Read studio notes →",
+  },
+  {
+    src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/nudes-at-the-beach.jpg",
+    title: "Nudes At The Beach",
+    year: "2019",
+    width: 1000,
+    height: 1000,
+    href: "/print-at-home",
+    action: "Print at Home · $25 →",
+    badge: "Print at Home · $25",
+  },
+  {
+    src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/redwood-forest.jpg",
+    title: "From The Redwood Forest",
+    year: "2022",
+    width: 576,
+    height: 1024,
+    href: "/california",
+    action: "Explore California →",
+  },
+  {
+    src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/sg3-seed.png",
+    title: "Painting With Fire",
+    year: "2023",
+    width: 1024,
+    height: 1024,
+    href: "/process/painting-with-fire",
+    action: "Read case study →",
+  },
+  {
+    src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bones-in-the-sky.png",
+    title: "Bones In The Sky",
+    year: "2025",
+    width: 930,
+    height: 620,
+    href: "/projects/sky-bones",
+    action: "Read case study →",
+  },
+  {
+    src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/signed.jpg",
+    title: "Signed Edition",
+    year: "2025",
+    width: 1024,
+    height: 1024,
+    href: "/collect",
+    action: "Collect works →",
+  },
+];
 
 export default function Home() {
   return (
@@ -63,7 +156,7 @@ export default function Home() {
           <div className="flex min-w-0 flex-1 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
             <div>
               <p id="site-award-title" className="text-sm font-semibold text-white sm:text-base">2026 .ART Award finalists</p>
-              <p className="mt-1 text-sm leading-relaxed text-white/65">Bård and Jennifer Ionson were named finalists for the work and creative process documented at bardionson.art.</p>
+              <p className="mt-1 text-sm leading-relaxed text-white/65">Bård and Jennifer Ionson were named among 25 finalists from ~2,000 submissions for the work and creative process documented at bardionson.art.</p>
             </div>
             <Link href="/news/art-award-2026-finalists" className="shrink-0 text-sm font-medium text-primary underline underline-offset-4 hover:text-white">
               Finalist announcement →
@@ -71,6 +164,19 @@ export default function Home() {
           </div>
         </div>
       </aside>
+
+      {/* Recognition & Provenance Strip */}
+      <section className="border-b border-white/10 bg-white/[0.02]" aria-label="Recognition and museum provenance">
+        <div className="container mx-auto max-w-6xl px-4 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-white/65">
+          <p className="leading-relaxed">
+            <span className="text-white/90 font-medium">Collections &amp; Honors:</span>{" "}
+            Bodleian Libraries (Oxford) · Francisco Carolinum Museum (Linz) · 2026 .ART Award Finalist · 2024 Optimism AI Art Prize Winner · Arab Bank Switzerland Finalist (2023 &amp; 2025)
+          </p>
+          <Link href="/cv#honors" className="shrink-0 text-primary underline underline-offset-4 hover:text-white">
+            Full recognition →
+          </Link>
+        </div>
+      </section>
 
       <section className="container mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:py-16" aria-labelledby="tape-title">
         <div>
@@ -142,7 +248,6 @@ export default function Home() {
         </div>
       </section>
 
-
       {/* About the Artist */}
       <section className="py-20 container mx-auto px-4 border-t border-white/5">
         <div className="max-w-4xl mx-auto glassmorphism rounded-3xl p-8 md:p-12">
@@ -181,18 +286,12 @@ export default function Home() {
         </div>
 
         <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
-          {[
-            { src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bone-flag.jpg", title: "Vanishing Of The Genuine: Bone Flag", year: "2024", width: 2048, height: 1152 },
-            { src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/color-magic-planets.png", title: "Color Magic Planets", year: "2022", width: 1536, height: 1536 },
-            { src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/desolation-of-empire.jpg", title: "Desolation Of Empire", year: "2024", width: 1024, height: 1024 },
-            { src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/naked-flames.jpg", title: "Naked Flames", year: "2024", width: 600, height: 338 },
-            { src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/nudes-at-the-beach.jpg", title: "Nudes At The Beach", year: "2019", width: 1000, height: 1000 },
-            { src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/redwood-forest.jpg", title: "From The Redwood Forest", year: "2022", width: 576, height: 1024 },
-            { src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/sg3-seed.png", title: "Painting With Fire", year: "2023", width: 1024, height: 1024 },
-            { src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bones-in-the-sky.png", title: "Bones In The Sky", year: "2025", width: 930, height: 620 },
-            { src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/signed.jpg", title: "Signed Edition", year: "2025", width: 1024, height: 1024 },
-          ].map((work, i) => (
-            <div key={i} className="group relative overflow-hidden rounded-2xl glassmorphism hover:border-primary/30 transition-all break-inside-avoid">
+          {featuredWorks.map((work) => (
+            <Link
+              key={work.title}
+              href={work.href}
+              className="group relative block overflow-hidden rounded-2xl glassmorphism hover:border-primary/40 transition-all break-inside-avoid focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4"
+            >
               <Image
                 src={work.src}
                 alt={work.title}
@@ -201,12 +300,20 @@ export default function Home() {
                 className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700 block"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              {work.badge && (
+                <span className="absolute top-3 right-3 rounded-full bg-black/75 border border-primary/40 px-3 py-1 text-xs font-medium text-primary backdrop-blur-sm">
+                  {work.badge}
+                </span>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                 <h3 className="font-bold text-white text-lg">{work.title}</h3>
-                <p className="text-white/60 text-sm">{work.year}</p>
+                <div className="mt-1 flex items-center justify-between gap-2">
+                  <p className="text-white/65 text-sm">{work.year}</p>
+                  <span className="text-xs font-medium text-primary">{work.action}</span>
+                </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
@@ -218,21 +325,20 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-bold mb-4">The Simulation Trilogy</h2>
             <p className="text-white/50">A three-part series exploring elevation, memory, and simulated reality.</p>
           </div>
-          <Link href="/balloons-in-the-sky" className="text-primary hover:text-primary-dark hover:underline underline-offset-4 mt-4 md:mt-0 transition-colors">
-            Part III: Balloons In The Sky →
+          <Link href="/process" className="text-primary hover:text-primary-dark hover:underline underline-offset-4 mt-4 md:mt-0 transition-colors">
+            Explore Process Studies →
           </Link>
         </div>
 
-        {/* Part I and Part II */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Link href="/projects/painting-with-fire" className="group glassmorphism rounded-2xl overflow-hidden hover:border-primary/30 transition-all">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Link href="/process/painting-with-fire" className="group glassmorphism rounded-2xl overflow-hidden hover:border-primary/30 transition-all">
             <div className="relative aspect-video">
               <Image
                 src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/sg3-seed.png"
                 alt="Painting With Fire"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 33vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
             </div>
@@ -248,13 +354,29 @@ export default function Home() {
                 alt="Bones In The Sky"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 33vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
             </div>
             <div className="p-6">
               <p className="text-xs text-white/40 mb-1">Part II</p>
               <h3 className="text-xl font-bold group-hover:text-primary transition-colors">Bones In The Sky</h3>
+            </div>
+          </Link>
+          <Link href="/balloons-in-the-sky" className="group glassmorphism rounded-2xl overflow-hidden hover:border-primary/30 transition-all">
+            <div className="relative aspect-video">
+              <Image
+                src="/balloons-case-study/jennifer-img_4587.webp"
+                alt="Balloons In The Sky"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+            </div>
+            <div className="p-6">
+              <p className="text-xs text-white/40 mb-1">Part III</p>
+              <h3 className="text-xl font-bold group-hover:text-primary transition-colors">Balloons In The Sky</h3>
             </div>
           </Link>
         </div>
@@ -283,36 +405,36 @@ export default function Home() {
               <p className="text-sm text-white/50 mt-1">New York · September 3–10, 2026</p>
             </div>
           </Link>
-          <div className="glassmorphism rounded-2xl overflow-hidden group cursor-pointer hover:border-primary/50 transition-colors">
+          <Link href="/exhibitions/bones-in-the-sky-marfa" className="glassmorphism rounded-2xl overflow-hidden group hover:border-primary/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4">
             <div className="relative aspect-video">
-              <Image src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bones-in-the-sky.png" alt="Bones In The Sky" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+              <Image src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bones-in-the-sky.png" alt="Bones In The Sky" fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>
             <div className="p-6">
               <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Bones In The Sky — Marfa</h3>
               <p className="text-sm text-white/50">Oct 16 – 19, 2025</p>
               <p className="text-xs text-white/40 mt-1">Art Blocks Weekend</p>
             </div>
-          </div>
-          <div className="glassmorphism rounded-2xl overflow-hidden group cursor-pointer hover:border-primary/50 transition-colors">
+          </Link>
+          <Link href="/exhibitions/arab-bank-switzerland-digital-art-prize-2025" className="glassmorphism rounded-2xl overflow-hidden group hover:border-primary/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4">
             <div className="relative aspect-video">
-              <Image src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bone-flag.jpg" alt="ABS Digital Art Prize" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+              <Image src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bone-flag.jpg" alt="ABS Digital Art Prize" fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>
             <div className="p-6">
               <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">ABS Digital Art Prize</h3>
               <p className="text-sm text-white/50">Arab Bank Switzerland • Lisbon</p>
               <p className="text-xs text-white/40 mt-1">June 4–5, 2025</p>
             </div>
-          </div>
-          <div className="glassmorphism rounded-2xl overflow-hidden group cursor-pointer hover:border-primary/50 transition-colors">
+          </Link>
+          <a href="https://www.expanded.art/exhibitions/reimagine-tomorrow-ai-biennale" target="_blank" rel="noreferrer" className="glassmorphism rounded-2xl overflow-hidden group hover:border-primary/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4">
             <div className="relative aspect-video">
-              <Image src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/naked-flames.jpg" alt="REIMAGINE TOMORROW" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+              <Image src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/naked-flames.jpg" alt="REIMAGINE TOMORROW" fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>
             <div className="p-6">
               <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">REIMAGINE TOMORROW</h3>
               <p className="text-sm text-white/50">AI Biennale, Essen</p>
               <p className="text-xs text-white/40 mt-1">Nov 17–24, 2024</p>
             </div>
-          </div>
+          </a>
         </div>
       </section>
 
@@ -320,11 +442,11 @@ export default function Home() {
       <section className="py-20 container mx-auto px-4 border-t border-white/5">
         <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Permanent Museum Collections</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
-          <a href="https://bardionson.com/oxford-university-nft/" target="_blank" rel="noreferrer" className="glassmorphism rounded-2xl p-6 text-center hover:border-primary/50 transition-colors group">
+          <Link href="/news/oxford-university-nft" className="glassmorphism rounded-2xl p-6 text-center hover:border-primary/50 transition-colors group">
             <h3 className="font-bold group-hover:text-primary transition-colors">Bodleian Library</h3>
             <p className="text-sm text-white/50 mt-1">Oxford University</p>
             <p className="text-xs text-white/30 mt-1 italic">Battledore</p>
-          </a>
+          </Link>
           <a href="https://x.com/ooeculture/status/2000913855791149466" target="_blank" rel="noreferrer" className="glassmorphism rounded-2xl p-6 text-center hover:border-primary/50 transition-colors group">
             <h3 className="font-bold group-hover:text-primary transition-colors">Francisco Carolinum Museum</h3>
             <p className="text-sm text-white/50 mt-1">Museum, Linz</p>

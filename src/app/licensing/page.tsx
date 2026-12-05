@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { LicensingGallery } from "./gallery";
 import { selection } from "./selection";
+import { StudioInquiryForm } from "@/components/forms/StudioInquiryForm";
 
 export const metadata: Metadata = {
   title: "Print Licensing | Bård Ionson",
   description: "Selected works by Bård Ionson for print licensing inquiries, with artwork previews, artist information and a selected CV.",
+  alternates: { canonical: "/licensing" },
 };
 
 const inquiry = "mailto:Bard@bardIonson.com?subject=" + encodeURIComponent("Print licensing inquiry") +
@@ -42,7 +44,13 @@ export default function LicensingPage() {
       <section id="inquiries" aria-labelledby="licensing-contact" className="glassmorphism mt-14 scroll-mt-24 rounded-3xl p-6 sm:p-10">
         <h2 id="licensing-contact" className="text-3xl font-serif">Print licensing inquiries</h2>
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/75">Licensing terms are agreed individually for each artwork and use. Please include the artwork titles, intended use, print sizes, quantities, territories and proposed term in your inquiry. Print-ready files can be supplied once terms are agreed.</p>
-        <a href={inquiry} className="mt-6 inline-block break-all text-lg text-primary underline underline-offset-4 hover:text-white">Bard@bardIonson.com</a>
+        <a href={inquiry} className="mt-6 mb-8 inline-block break-all text-lg text-primary underline underline-offset-4 hover:text-white">Bard@bardIonson.com</a>
+        <StudioInquiryForm
+          defaultTopic="Print licensing inquiry"
+          heading="Submit a licensing brief"
+          description="List artwork titles, intended use, print sizes, quantities, and territories."
+          submitLabel="Send licensing inquiry"
+        />
       </section>
     </div>
   );

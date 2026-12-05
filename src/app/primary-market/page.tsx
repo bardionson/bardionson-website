@@ -7,6 +7,7 @@ import { studioInquiry } from "@/lib/navigation";
 export const metadata: Metadata = {
     title: "Digital Art | Bård Ionson",
     description: "Explore digital artworks and editions by Bård Ionson, featuring Tape T Is In The System.",
+    alternates: { canonical: "/primary-market" },
 };
 
 export default function PrimaryMarketPage() {

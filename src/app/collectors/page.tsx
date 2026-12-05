@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/auth";
-import Image from "next/image";
 import Link from "next/link";
 import { SignInForm } from "@/app/collectors/signin-form";
+import { studioInquiry } from "@/lib/navigation";
+
+export const metadata: Metadata = {
+    title: "Collectors Vault | Bård Ionson",
+    description: "Private studio notes for collectors of Bård Ionson.",
+    alternates: { canonical: "/collectors" },
+    robots: { index: false, follow: false },
+};
 
 export default async function CollectorsVaultPage() {
     const session = await getServerSession(authOptions);
@@ -47,47 +55,29 @@ export default async function CollectorsVaultPage() {
                         </h1>
                         <p className="text-white/60">Welcome back, Collector.</p>
                     </div>
-                    <form
-                        action={async () => {
-                            "use server";
-                            // We'd import signOut from next-auth here in a real server action
-                            // For demo purposes, we usually rely on client-side sign out
-                        }}
-                    >
-                        {/* Client side signout hooked up below */}
-                        <div className="text-sm px-4 py-2 border border-white/10 rounded-full hover:bg-white/5 cursor-pointer transition-colors">
-                            Sign Out
-                        </div>
-                    </form>
+                    <Link href="/collect" className="text-sm px-4 py-2 border border-white/10 rounded-full hover:bg-white/5 transition-colors">
+                        Back to Collect
+                    </Link>
                 </header>
 
                 <div className="grid gap-8">
                     <section className="glassmorphism rounded-2xl p-8">
                         <div className="flex justify-between items-start mb-6">
-                            <h2 className="text-2xl font-bold">Field Note: Marfa Site Visit</h2>
-                            <span className="text-sm text-white/40">Oct 2, 2025</span>
+                            <h2 className="text-2xl font-bold">Collector Studio Access</h2>
+                            <span className="text-sm text-white/40">Studio Archive</span>
                         </div>
                         <p className="text-white/70 mb-6 leading-relaxed">
-                            The light here is unlike anywhere else. The way it interacts with the dust creates almost algorithmic patterns in the air. I've been experimenting with using these natural atmospheric gradients as direct inputs for the GAN models. The results are startlingly organic.
+                            Private previews, early print releases, and hardware updates from the studio are shared directly with collectors.
+                            If you hold a work by Bård Ionson and would like current private availability or edition proofs, reach out to the studio directly.
                         </p>
-                        <div className="aspect-video bg-black/50 rounded-xl border border-white/5 flex items-center justify-center">
-                            <span className="text-white/20 text-sm">Image: Studio_sketch_marfa_v2.png (Locked)</span>
+                        <div className="flex flex-wrap gap-4">
+                            <a href={studioInquiry} className="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-full font-medium transition-colors">
+                                Contact the studio →
+                            </a>
+                            <Link href="/collect" className="border border-white/15 hover:bg-white/10 text-white px-6 py-2.5 rounded-full font-medium transition-colors">
+                                Browse public collection
+                            </Link>
                         </div>
-                    </section>
-
-                    <section className="glassmorphism rounded-2xl p-8 border-primary/30 shadow-[0_0_30px_rgba(129,140,248,0.1)]">
-                        <div className="flex justify-between items-start mb-6">
-                            <h2 className="text-2xl font-bold text-white group">
-                                <span className="text-primary mr-2">✦</span> Early Access: Abstract 09
-                            </h2>
-                            <span className="text-sm text-white/40">Today</span>
-                        </div>
-                        <p className="text-white/70 mb-6">
-                            As a vault member, you get 24-hour early access to mint the next piece in the series before it hits the primary market.
-                        </p>
-                        <button className="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-full font-medium transition-colors">
-                            Mint Now (0.5 ETH)
-                        </button>
                     </section>
                 </div>
             </div>

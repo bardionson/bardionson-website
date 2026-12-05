@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { MuseumCollectionCredits } from "@/components/ArtistProfile";
+
+export const metadata: Metadata = {
+    title: "Curriculum Vitae | Bård Ionson",
+    description: "Curriculum Vitae of Bård Ionson: permanent museum collections, solo and international group exhibitions, honors, publications, and generative AI engineering practice.",
+    alternates: { canonical: "/cv" },
+};
 
 const mailingAddress = "10302 Bristow Center Dr Unit #1011, Bristow, VA 20136, United States";
 
@@ -186,7 +193,7 @@ export default function CVPage() {
                     </div>
                 </section>
 
-                <section className="mb-12">
+                <section id="honors" className="mb-12 scroll-mt-24">
                     <h2 className="text-2xl font-bold mb-6 border-b border-white/10 pb-4">Selected Honors</h2>
                     <div className="space-y-4">
                         {honors.map((honor) => (

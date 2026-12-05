@@ -1,7 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { getAllExhibitions, type ExhibitionVideo } from "@/lib/exhibitions";
 import { ExhibitionContent, ExhibitionVideos } from "@/components/ExhibitionContent";
+import { BONES_EXPERIENCE_URL } from "@/lib/microsites";
+
+export const metadata: Metadata = {
+    title: "Exhibitions | Bård Ionson",
+    description: "Selected international exhibitions, museum shows, art prizes, and curatorial projects by Bård Ionson.",
+    alternates: { canonical: "/exhibitions" },
+};
 
 export default function ExhibitionsPage() {
     const modernExhibitions = [
@@ -47,7 +55,7 @@ export default function ExhibitionsPage() {
             date: "October 16 – 19, 2025",
             venue: "Art Blocks Weekend, Marfa, Texas",
             description: "Introducing a new AI art experience exclusive to Marfa. An immersive exploration built at the intersection of generative art and the raw Texas landscape.",
-            link: "https://sky-bones.bardionson.com",
+            link: BONES_EXPERIENCE_URL,
             image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/bones-in-the-sky.png"
         },
         {

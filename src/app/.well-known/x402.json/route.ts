@@ -2,6 +2,7 @@ import { getDefaultAsset } from "@x402/evm";
 import { x402Version } from "@x402/core";
 import { NETWORK, PAY_TO } from "@/lib/x402";
 import { AGENT_RESOURCES } from "@/lib/agent-resources";
+import { SITE_URL } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -38,7 +39,7 @@ export async function GET() {
       { status: 500, headers: { "Content-Type": "application/json" } },
     );
   }
-  const origin = "https://www.bardionson.com";
+  const origin = SITE_URL;
 
   const resources = AGENT_RESOURCES.map((r) => ({
     resource: `${origin}${r.path}`,

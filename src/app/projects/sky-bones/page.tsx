@@ -2,11 +2,18 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { CaseStudyGallery } from "@/app/balloons-in-the-sky/gallery";
 import { digitalVariants, fieldwork, filmVariants, generatedFrame, installation, photographs, signedPrint, vanishingWorks } from "./media";
+import { BONES_EXPERIENCE_URL } from "@/lib/microsites";
 
 export const metadata: Metadata = {
   title: "Bones In The Sky — A Case Study | Bård Ionson",
   description: "How Bård Ionson’s bone photographs led to the live Bones In The Sky installation and the separately collected stills and videos of Vanishing Of The Genuine.",
-  alternates: { canonical: "https://www.bardionson.com/projects/sky-bones" },
+  alternates: { canonical: "/projects/sky-bones" },
+  openGraph: {
+    title: "Bones In The Sky — A Case Study | Bård Ionson",
+    description: "How Bård Ionson’s bone photographs led to the live Bones In The Sky installation and Vanishing Of The Genuine.",
+    url: "/projects/sky-bones",
+    images: [{ url: "/collect-art/bones-process.jpg", alt: "Bård Ionson photographing bones against the sky" }],
+  },
 };
 
 const sections = [
@@ -17,7 +24,7 @@ const sections = [
   ["prints", "The prints"],
 ];
 
-const experienceUrl = "https://sky-bones.bardionson.com";
+const experienceUrl = BONES_EXPERIENCE_URL;
 const studioUrl = "mailto:Bard@bardIonson.com?subject=Bones%20In%20The%20Sky%20inquiry";
 const linkStyle = "text-primary underline underline-offset-4";
 const copyStyle = "max-w-3xl space-y-5 text-lg leading-relaxed text-white/75";

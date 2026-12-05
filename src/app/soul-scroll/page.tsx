@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Soul Scroll — Order a Prayer',
+  title: 'Soul Scroll — Order a Prayer | Bård Ionson',
   description: 'Soul Scroll: an on-chain NFT prayer machine by Bård Ionson.',
+  alternates: { canonical: '/soul-scroll' },
 };
 
 export default function SoulScrollPage() {

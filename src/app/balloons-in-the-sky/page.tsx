@@ -3,11 +3,18 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { CaseStudyGallery } from "./gallery";
 import { imagesFor } from "./media";
+import StudioCtaBand from "@/components/StudioCtaBand";
 
 export const metadata: Metadata = {
   title: "Balloons In The Sky — A Case Study | Bård & Jennifer Ionson",
   description: "From photographs at the Albuquerque Balloon Fiesta to 15,000 curated balloon images, Latent Drift contract tests, and an interactive generative installation by Bård and Jennifer Ionson.",
-  alternates: { canonical: "https://www.bardionson.com/balloons-in-the-sky" },
+  alternates: { canonical: "/balloons-in-the-sky" },
+  openGraph: {
+    title: "Balloons In The Sky — A Case Study | Bård & Jennifer Ionson",
+    description: "From photographs at the Albuquerque Balloon Fiesta to 15,000 curated balloon images and an interactive generative installation.",
+    url: "/balloons-in-the-sky",
+    images: [{ url: "/balloons-case-study/jennifer-img_4587.webp", width: 1600, height: 1067, alt: "Balloons illuminated by their burners before dawn at the Albuquerque International Balloon Fiesta" }],
+  },
 };
 
 const sections = [
@@ -216,6 +223,14 @@ export default function BalloonsInTheSkyPage() {
       <h2 id="trilogy-title" className="text-2xl font-bold mb-6">The Simulation Trilogy</h2>
       <div className="grid sm:grid-cols-3 gap-5">{trilogy.map(item => <Link key={item.href} href={item.href} className="glassmorphism rounded-xl p-6 hover:border-primary"><p className="text-sm text-white/55 mb-2">{item.part}</p><h3 className="text-xl font-semibold">{item.title}</h3></Link>)}</div>
     </section>
+
+    <StudioCtaBand
+      eyebrow="Collect or exhibit Balloons In The Sky"
+      title="Host or acquire Balloons In The Sky for your venue or event"
+      description="Available for single-event rentals, monthly venue placements, rent-to-own pilots, outright acquisition (including offline print-only configuration), or commercial print licensing."
+      primaryAction={{ label: "Rent or Acquire This Installation", href: "/installations" }}
+      secondaryAction={{ label: "Explore Print Licensing", href: "/licensing#balloons" }}
+    />
     <div className="flex flex-wrap gap-4">
       <a href="https://www.inthesky.art/about" target="_blank" rel="noreferrer" className="rounded-full bg-primary hover:bg-primary-dark px-6 py-3 font-medium">Explore the project at inthesky.art</a>
       <a href="mailto:Bard@bardIonson.com?subject=Balloons%20In%20The%20Sky%20inquiry" className="rounded-full border border-white/25 px-6 py-3 hover:bg-white/10">Studio &amp; exhibition inquiries</a>

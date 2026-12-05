@@ -20,6 +20,18 @@ const nextConfig = {
                 port: '',
                 pathname: '/**',
             },
+            {
+                protocol: 'https',
+                hostname: 'bardionson.art',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'www.bardionson.art',
+                port: '',
+                pathname: '/**',
+            },
         ],
     },
     async rewrites() {

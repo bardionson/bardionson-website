@@ -3,11 +3,18 @@ import type { Metadata } from "next";
 import { CaseStudyGallery } from "@/app/balloons-in-the-sky/gallery";
 import { scopeHero, scopeDetail, scopeControls, scopeReplies } from "../tape-q7-media";
 import { StudyLayout, StudySection, StudySteps, StudyTimeline, studyCopy, studyLink } from "../study";
+import StudioCtaBand from "@/components/StudioCtaBand";
 
 export const metadata: Metadata = {
   title: "Q7 Entity Display Scope — Process | Bård Ionson",
   description: "How a gallery encounter with The Entity became a handheld ESP32 art object: conversation, allocated NFT editions, working art clocks, and experiments with Wi-Fi-responsive imagery.",
-  alternates: { canonical: "https://www.bardionson.com/process/q7-display-scope" },
+  alternates: { canonical: "/process/q7-display-scope" },
+  openGraph: {
+    title: "Q7 Entity Display Scope — Process | Bård Ionson",
+    description: "How a gallery encounter with The Entity became a handheld ESP32 art object.",
+    url: "/process/q7-display-scope",
+    images: [{ url: "/tape-q7-process/scope-hero.webp", alt: "The round Q7 Display Scope on its charging dock" }],
+  },
 };
 const sections: [string, string][] = [["object", "An object to take home"], ["conversation", "The small screen"], ["collection", "Art arriving over time"], ["clocks", "Art that keeps time"], ["activity", "Responding to a room"], ["iterations", "Iterations"]];
 const events = [
@@ -104,5 +111,13 @@ export default function Q7ProcessPage() {
         <CaseStudyGallery itemLabel="image" images={[scopeDetail]} label="The round Scope and charging dock" initialCount={1} />
       </div>
     </StudySection>
+
+    <StudioCtaBand
+      eyebrow="Electronic art object · $550 USD"
+      title="Order the Q7 Display Scope or join the Color E-Ink waitlist"
+      description="Order a Q7 Entity Display Scope directly from the studio or via SuperRare checkout, or leave your email on the upcoming Color E-Ink ESP32 Art Frame waitlist."
+      primaryAction={{ label: "Order the Q7 Display Scope — $550", href: "/collect/q7-entity-display-scope" }}
+      secondaryAction={{ label: "Color E-Ink Frame Waitlist", href: "/collect#studio" }}
+    />
   </StudyLayout>;
 }

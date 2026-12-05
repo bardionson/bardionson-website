@@ -4,17 +4,19 @@ import Image from "next/image";
 import works from "@/data/california.json";
 import VimeoPlayer from "./vimeo-player";
 
+import { absoluteUrl } from "@/lib/site";
+
 const collectionUrl = "https://superrare.com/bardionson?series=1-0x0faa59d8455bdbad52945d15ed2a5531d00efbad";
 
 export const metadata: Metadata = {
     title: "California | Bård Ionson",
     description: "A California family road trip transformed through photography, StyleGAN2, and moving images. Eight works by Bård Ionson with original descriptions and videos.",
-    alternates: { canonical: "https://www.bardionson.com/california" },
+    alternates: { canonical: "/california" },
     openGraph: {
         title: "California | Bård Ionson",
         description: "The roads, the ocean, the vineyards, and the great redwoods. A series born from a family journey through California.",
-        url: "https://www.bardionson.com/california",
-        images: [{ url: "https://www.bardionson.com/california/3.webp", width: 1200, height: 1200, alt: "Vineyard Mountain by Bård Ionson" }],
+        url: absoluteUrl("/california"),
+        images: [{ url: absoluteUrl("/california/3.webp"), width: 1200, height: 1200, alt: "Vineyard Mountain by Bård Ionson" }],
     },
 };
 

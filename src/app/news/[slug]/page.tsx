@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { getArticleBySlug, getArticleSlugs } from "@/lib/markdown";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import Image from "next/image";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
 
 export async function generateStaticParams() {
     return getArticleSlugs().map((slug) => ({
@@ -11,12 +14,22 @@ export async function generateStaticParams() {
     }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
     const article = getArticleBySlug(params.slug);
     if (!article) return {};
+    const canonicalPath = `/news/${article.slug}`;
     return {
         title: `${article.title} | Bård Ionson`,
         description: article.excerpt,
+        alternates: { canonical: canonicalPath },
+        openGraph: {
+            type: "article",
+            title: `${article.title} | Bård Ionson`,
+            description: article.excerpt,
+            url: canonicalPath,
+            publishedTime: article.date,
+            ...(article.image ? { images: [{ url: article.image, alt: article.title }] } : {}),
+        },
     };
 }
 
@@ -27,8 +40,23 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         notFound();
     }
 
+    const articleUrl = absoluteUrl(`/news/${article.slug}`);
+    const jsonLd: Record<string, unknown> = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: article.title,
+        description: article.excerpt,
+        datePublished: article.date,
+        mainEntityOfPage: articleUrl,
+        url: articleUrl,
+        author: { "@type": "Person", "@id": `${SITE_URL}/#artist`, name: "Bård Ionson" },
+        publisher: { "@type": "Person", "@id": `${SITE_URL}/#artist`, name: "Bård Ionson" },
+        ...(article.image ? { image: absoluteUrl(article.image) } : {}),
+    };
+
     return (
         <div className="container mx-auto px-4 py-20 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+            <JsonLd data={jsonLd} />
             <div className="max-w-3xl mx-auto">
                 <Link
                     href="/news"

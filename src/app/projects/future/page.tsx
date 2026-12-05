@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ExhibitionVideo from "./exhibition-video";
+import { absoluteUrl } from "@/lib/site";
 
 const originalArtwork = "https://ipfs.transientusercontent.xyz/ipfs/bafybeigirqbajl44kvarsbfppt4ynnrzt2fm3xzvusttsakorctw26p2ri/media";
 const artworkRecord = "https://www.transient.xyz/nfts/ethereum/0x3c19c89855d32f80698415ca32ae0915fa8dea95/4";
@@ -9,12 +10,12 @@ const artworkRecord = "https://www.transient.xyz/nfts/ethereum/0x3c19c89855d32f8
 export const metadata: Metadata = {
     title: "Future — Moments Of The Unknown | Bård Ionson",
     description: "Future, a collaboration between Justin Aversano and Bård Ionson. Polaroid portraits and imagined identities meet in a generative moving image, with exhibition film and installation photography.",
-    alternates: { canonical: "https://www.bardionson.com/projects/future" },
+    alternates: { canonical: "/projects/future" },
     openGraph: {
         title: "Future — Moments Of The Unknown",
         description: "A collaboration between Justin Aversano and Bård Ionson, blending analog portraits with generated identities.",
-        url: "https://www.bardionson.com/projects/future",
-        images: [{ url: "https://www.bardionson.com/exhibition-art/node-occupy-future.webp", width: 1200, height: 1600, alt: "Installation view of Future" }],
+        url: absoluteUrl("/projects/future"),
+        images: [{ url: absoluteUrl("/exhibition-art/node-occupy-future.webp"), width: 1200, height: 1600, alt: "Installation view of Future" }],
     },
 };
 

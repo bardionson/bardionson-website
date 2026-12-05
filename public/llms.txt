@@ -1,0 +1,61 @@
+# Bård Ionson — Fine Digital & Generative Art
+
+> Bård Ionson is a generative artist and systems engineer based in Virginia creating art since 2012 and minting on-chain works since 2018. His practice spans custom AI/GAN models trained on proprietary photography, analog/film hybrids, on-chain Solidity/Bitcoin generative systems, and interactive electronic installations.
+
+- Canonical Site: https://bardionson.art
+- Studio Inquiries: Bard@bardIonson.com
+- Free Machine-Readable Catalog (JSON): https://bardionson.art/api/agent/catalog
+- Complete Markdown Index (llms-full): https://bardionson.art/llms-full.txt
+- x402 Paid Archive Manifest: https://bardionson.art/.well-known/x402.json
+- RSS Feed: https://bardionson.art/feed.xml
+- Sitemap: https://bardionson.art/sitemap.xml
+
+## Permanent Museum Collections
+- **Bodleian Libraries, University of Oxford**: *Battledore* (2019), the first NFT entering the Weston Library collection (with physical artifact).
+- **Francisco Carolinum Museum, Linz, Austria**: *Alternate Fires* (from *Painting with Fire*).
+- **Museum of Crypto Art (MoCA)** & **MoCDA (Museum of Contemporary Digital Art)**: Selected works.
+
+## Honors & Recognition
+- **2026**: Finalist (Top 25 of ~2,000 international applications), Inaugural .ART Award — *Balloons In The Sky* (with Jennifer Ionson)
+- **2025**: Emerging Artist Finalist, Arab Bank Switzerland Digital Art Prize — *Vanishing Of The Genuine: Bone Flag*
+- **2024**: Prize Winner (AI Category), We Love the Art, Optimism — *Spirit Of Fire*
+- **2024**: Finalist with Distinction, CONTACT ATTEMPT, Herbert W. Franke Foundation — *Arecibo Return*
+- **2023**: Finalist, Arab Bank Switzerland NFT Art Prize — *Future Is Where East & West Touch*
+
+## Available Works & Purchasing
+- Overview: https://bardionson.art/collect
+- **Fountain #405** (Signed large-format Polaroid framed behind UV glass + original NFT): $4,000 USD + shipping — https://bardionson.art/collect/fountain-405
+- **Faces In The Cloud** (24 × 24 in oil on canvas + Codex NFT #1748): $2,400 USD + shipping — https://bardionson.art/collect/faces-in-the-cloud
+- **Q7 Entity Display Scope** (Handheld ESP32 voice/touch electronic art object): $550 USD + shipping — https://bardionson.art/collect/q7-entity-display-scope
+- **Bones In The Sky** (Photographs & AI prints, by studio inquiry): https://bardionson.art/collect/bones-in-the-sky
+- **Print at Home — Nudes At The Beach 2** (Open edition digital download, 3 high-res formats): $25 USD via Payhip — https://bardionson.art/print-at-home
+- **Print Licensing** (Commercial & publishing print licensing): https://bardionson.art/licensing
+- **Installation Rentals & Permanent Acquisition** (Event rentals, venue placements, rent-to-own, and outright purchase for *Balloons In The Sky*, *Bones In The Sky* [offline print-only or online], and *Tape T Is In The System* [requires internet]): https://bardionson.art/installations
+- **Digital Primary Market**: https://bardionson.art/primary-market
+- **Collector Resales (Secondary Market)**: https://bardionson.art/secondary-market
+
+## Process Case Studies & Flagship Projects
+- **Balloons In The Sky** (Simulation Trilogy Part III, with Jennifer Ionson): https://bardionson.art/balloons-in-the-sky
+- **Bones In The Sky** (Simulation Trilogy Part II): https://bardionson.art/projects/sky-bones
+- **Painting With Fire** (Simulation Trilogy Part I): https://bardionson.art/process/painting-with-fire
+- **Tape T Is In The System** (*SAGE Anomaly* / *./spiral* AI installation): https://bardionson.art/process/tape-t-is-in-the-system
+- **Q7 Entity Display Scope** (Hardware & firmware process): https://bardionson.art/process/q7-display-scope
+- **Soul Scroll / Holy Roller** (2017–2022 prayer machine): https://bardionson.art/process/soul-scroll
+- **Future — Moments Of The Unknown** (with Justin Aversano): https://bardionson.art/projects/future
+- **We Are Anarchy On Chain(s)** (Ethereum, Bitcoin, Polygon, Optimism): https://bardionson.art/projects/we-are-anarchy-on-chains
+- **California Collection**: https://bardionson.art/california
+
+## Interactive Project Microsites & Worlds
+- **In The Sky** (https://www.inthesky.art | https://balloons.inthesky.art | https://sky-bones.bardionson.com) — Interactive installations for *Balloons In The Sky* and *Bones In The Sky*. Hub page: https://bardionson.art/balloons-in-the-sky
+- **SAGE Anomaly** (https://www.sageanomaly.com) — Cold War AI story universe, live Tape T agent encounters, and Q7 Display Scope manual. Hub page: https://bardionson.art/process/tape-t-is-in-the-system
+- **Fountain Art** (https://fountain-art.com) — 501 GAN tributes to Duchamp’s *Fountain* under an open remix license (`/remixLicense1.html`). Hub page: https://bardionson.art/collect/fountain-405
+- **Bard’s Freaky Faces** (https://bardsfreakyfaces.com) — Generative AI portrait and face-parsing series. Hub page: https://bardionson.art/projects/freaky-faces
+- **Soul Scroll** (https://soul-scroll.bardionson.com) — On-chain prayer machine interface. Hub page: https://bardionson.art/process/soul-scroll
+
+## Reference Pages
+- Portfolio: https://bardionson.art/portfolio
+- Process Index: https://bardionson.art/process
+- Exhibitions Timeline: https://bardionson.art/exhibitions
+- News & Press: https://bardionson.art/news
+- About: https://bardionson.art/about
+- Curriculum Vitae: https://bardionson.art/cv

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const projectUrl = "https://www.bardionson.com/projects/we-are-anarchy-on-chains";
+import { absoluteUrl } from "@/lib/site";
+
+const projectUrl = absoluteUrl("/projects/we-are-anarchy-on-chains");
 const bitcoinRevealTransaction = "588848d6abbc2822e67e9a305f0294ad1572806c50292ae6d71d26d55af9df22";
 const bitcoinInscription = `${bitcoinRevealTransaction}i0`;
 const studioEmail = "mailto:Bard@bardIonson.com?subject=We%20Are%20Anarchy%20mint%20inquiry";
@@ -10,13 +12,13 @@ const textLink = "text-primary hover:text-white underline underline-offset-4 tra
 export const metadata: Metadata = {
     title: "We Are Anarchy On Chain(s) | Bård Ionson",
     description: "Bård Ionson’s on-chain generative art project across Ethereum, Bitcoin, Polygon, and Optimism. Explore the works, the code behind them, and studio-guided mint inquiries.",
-    alternates: { canonical: projectUrl },
+    alternates: { canonical: "/projects/we-are-anarchy-on-chains" },
     openGraph: {
         title: "We Are Anarchy On Chain(s)",
         description: "Noise, randomness, and entropy in generative art whose code lives on chain.",
         url: projectUrl,
         images: [{
-            url: "https://www.bardionson.com/anarchy/bitcoin-preview.webp",
+            url: absoluteUrl("/anarchy/bitcoin-preview.webp"),
             width: 1200,
             height: 632,
             alt: "A frame from Bård Ionson’s Bitcoin generative artwork preview",

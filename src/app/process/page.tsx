@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Process | Bård Ionson",
   description: "How the work gets made: photographs, experiments, generative models, electronic instruments, and the choices that connect them.",
-  alternates: { canonical: "https://www.bardionson.com/process" },
+  alternates: { canonical: "/process" },
 };
 
 const studies = [

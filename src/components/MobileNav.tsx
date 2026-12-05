@@ -52,7 +52,7 @@ export default function MobileNav() {
                     <nav
                         id="mobile-navigation"
                         aria-label="Main navigation"
-                        className="bg-slate-100 text-slate-900 border-t border-slate-200 shadow-2xl flex flex-col divide-y divide-slate-200 max-h-[calc(100dvh-4rem)] overflow-y-auto"
+                        className="bg-[#080814]/95 backdrop-blur-lg text-white border-t border-white/10 shadow-2xl flex flex-col divide-y divide-white/10 max-h-[calc(100dvh-4rem)] overflow-y-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {mainNavigation.map((link) => (
@@ -60,8 +60,8 @@ export default function MobileNav() {
                                 key={link.href}
                                 href={link.href}
                                 onClick={() => setOpen(false)}
-                                className={`px-6 py-4 text-base font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-indigo-700 ${link.href === "/collect" ? "text-indigo-700" : "text-slate-900"
-                                    } hover:bg-white focus-visible:bg-white`}
+                                className={`px-6 py-4 text-base font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${link.href === "/collect" ? "text-primary" : "text-white/90"
+                                    } hover:bg-white/5 focus-visible:bg-white/5`}
                             >
                                 {link.label}
                             </Link>

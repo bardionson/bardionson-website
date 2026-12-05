@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "About — Bård Ionson",
     description: "Bård Ionson’s work is held by the Bodleian Libraries at the University of Oxford and the Francisco Carolinum Museum. Read his bio and artist statement.",
+    alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

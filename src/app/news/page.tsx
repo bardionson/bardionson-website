@@ -5,7 +5,7 @@ import { getAllArticles } from "@/lib/markdown";
 export const metadata: Metadata = {
     title: "News & Press | Bård Ionson",
     description: "Studio news, exhibition announcements, artist writings, and press releases featuring Bård Ionson.",
-    alternates: { canonical: "https://www.bardionson.com/news" },
+    alternates: { canonical: "/news" },
 };
 
 const releases = [

@@ -25,11 +25,6 @@ export const AGENT_RESOURCES: AgentResourceDef[] = [
     description: "Structured exhibition history (title, year, venue, dates, links) as JSON",
   },
   {
-    path: "/api/agent/collectors",
-    price: "$0.05",
-    description: "Structured collector-vault notes and early-access drops as JSON",
-  },
-  {
     path: "/api/agent/news",
     price: NEWS_PRICE,
     description: "News article index (title, date, excerpt, slugs) as JSON",

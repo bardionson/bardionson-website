@@ -16,7 +16,7 @@ for(const [label,href] of [['Physical Art','#physical'],['Digital Art','/primary
 assert.ok(collect('a[href="/collectors"]').length);
 const digital=pages.get('/primary-market');assert.equal(digital('main h1').text(),'Digital Art');assert.ok(digital('h2').text().includes('Tape T Is In The System'));assert.doesNotMatch(digital('main').text(),/Fire and Bone|\$285/);assert.equal(digital('a').filter((i,e)=>digital(e).text().trim()==='Explore the Tape T gallery').attr('href'),'https://spiral-bardionson.superrare.com/gallery');
 const portfolio=pages.get('/portfolio');assert.ok(portfolio('main').text().includes('Fire and Bone'));assert.ok(portfolio('main a[href="/balloons-in-the-sky"]').length);
-const news=pages.get('/news');assert.equal(news('main h1').text().trim(),'News & Press');assert.equal(news('link[rel="canonical"]').attr('href'),'https://www.bardionson.com/news');assert.equal(news('#press article').length,2);assert.ok(news('#studio-news a[href^="/news/"]').length>2);
+const news=pages.get('/news');assert.equal(news('main h1').text().trim(),'News & Press');assert.equal(news('link[rel="canonical"]').attr('href'),'https://bardionson.art/news');assert.equal(news('#press article').length,2);assert.ok(news('#studio-news a[href^="/news/"]').length>2);
 for(const old of ['/press','/press/']){
  let response=await fetch(base+old,{redirect:'manual'});assert.equal(response.status,308);
  let destination=new URL(response.headers.get('location'),base);

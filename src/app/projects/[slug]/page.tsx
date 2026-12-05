@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getProjectBySlug, getProjectSlugs } from "@/lib/projects";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -13,9 +14,37 @@ export async function generateStaticParams() {
         .filter(({ slug }) => !dedicatedProjects.has(slug));
 }
 
-export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
-    const resolvedParams = await params;
-    const project = getProjectBySlug(resolvedParams.slug);
+function summarizeProject(content: string, title: string): string {
+    const clean = content
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/[#*_`>-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    return clean ? clean.slice(0, 160) : `${title} — artwork project by Bård Ionson.`;
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+    const project = getProjectBySlug(params.slug);
+    if (!project) return {};
+    const description = summarizeProject(project.content, project.title);
+    const canonicalPath = `/projects/${project.slug}`;
+    return {
+        title: `${project.title} | Projects | Bård Ionson`,
+        description,
+        alternates: { canonical: canonicalPath },
+        openGraph: {
+            title: `${project.title} | Bård Ionson`,
+            description,
+            url: canonicalPath,
+            ...(project.image ? { images: [{ url: project.image, alt: project.title }] } : {}),
+        },
+    };
+}
+
+export default function ProjectPage({ params }: { params: { slug: string } }) {
+    const project = getProjectBySlug(params.slug);
 
     if (!project) return notFound();
 

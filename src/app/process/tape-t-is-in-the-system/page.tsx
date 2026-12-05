@@ -3,11 +3,18 @@ import type { Metadata } from "next";
 import { CaseStudyGallery } from "@/app/balloons-in-the-sky/gallery";
 import { earlyStudies, publishedWorks, publishedWorkLinks, scopeDetail, scopeListening } from "../tape-q7-media";
 import { StudyLayout, StudySection, StudySteps, StudyTimeline, studyCopy, studyLink } from "../study";
+import StudioCtaBand from "@/components/StudioCtaBand";
 
 export const metadata: Metadata = {
   title: "Tape T Is In The System — Process | Bård Ionson",
   description: "A continuing exchange between story and art since 2018: how SAGE Anomaly grew into Tape T Is In The System, conversational agents, a live gallery installation, and the Q7 Display Scope.",
-  alternates: { canonical: "https://www.bardionson.com/process/tape-t-is-in-the-system" },
+  alternates: { canonical: "/process/tape-t-is-in-the-system" },
+  openGraph: {
+    title: "Tape T Is In The System — Process | Bård Ionson",
+    description: "How SAGE Anomaly grew into Tape T Is In The System, conversational agents, a live gallery installation, and the Q7 Display Scope.",
+    url: "/process/tape-t-is-in-the-system",
+    images: [{ url: "/tape-q7-process/digital-cathedral.webp", alt: "Digital Cathedral of Fractured Prayers, a code-drawn Tape T artwork" }],
+  },
 };
 const sections: [string, string][] = [["story", "Story and image"], ["spiral", "The spiral brief"], ["agents", "Giving the agents a voice"], ["iterations", "Iterations"], ["continuation", "Beyond the gallery"]];
 const events = [
@@ -83,5 +90,13 @@ export default function TapeTProcessPage() {
         <CaseStudyGallery itemLabel="image" images={[scopeListening]} label="The Entity on the Q7 Scope" initialCount={1} />
       </div>
     </StudySection>
+
+    <StudioCtaBand
+      eyebrow="Bring The Entity home"
+      title="Collect the Q7 Display Scope & Tape T editions"
+      description="Order the handheld ESP32 Q7 Entity Display Scope ($550 USD) to host the artwork and converse with The Entity on your desk, or browse primary-market digital works."
+      primaryAction={{ label: "Q7 Entity Display Scope — $550", href: "/collect/q7-entity-display-scope" }}
+      secondaryAction={{ label: "Browse Digital Art", href: "/primary-market" }}
+    />
   </StudyLayout>;
 }
