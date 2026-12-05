@@ -23,7 +23,7 @@ Sold as an [NFT on SuperRar](https://superrare.com/artwork/there-is-nothing-wron
 
 ### Artist notes:
 
-I used this same training material for [Stark Naked Fraud](http://bardionson.com/artist-portfolio/stark-naked-fraud/)
+I used this same training material for [Stark Naked Fraud](/projects/stark-naked-fraud)
 
 Anger is the word I started with to put context playing with these images. Is this a fake president or a real one? I really felt like I was living in a reality I could not understand. What was this babbling idiot talking about? Why is he doing these things that make no sense? Everyone around him acts like nothing is wrong but I see the world on fire.
 
@@ -37,13 +37,13 @@ Technical: art-dcgan a project forked from [DCGAN.torch](https://github.com/soum
 
 ## Other art pieces from the Trump Model
 
-![](https://ipfs.pixura.io/ipfs/QmUqHbpZU718qoNpfzgMPN3J9dq6JMuweV3zXWDhnZSb5Q/0x41a322b28d0ff354040e2cbc676f0320d8c8850d-2077.jpg)
+![США (#2077)](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-cdf63970d781517b611ea2315b065a70.jpeg)
 
-![](https://ipfs.pixura.io/ipfs/QmZPVPkT8hQBo7JLWtnh8vVsACeRXC64DnyLANngWgueCK/twofaced.jpg)
+![twoFaced](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-4e190e21ead19026b1d9b2a381a7def3.jpeg)
 
 ![](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/projects/there-is-nothing-wrong/StarkNakedFraudSm.jpg)
 
-![](https://ipfs.pixura.io/ipfs/QmNXHDDvZK6WioccaUp8DGAgv2kt7aXQWN6f78TSkXf9LU/artificial-john-barron.jpg)
+![Artificial John Barron](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-ec2d6d8600c416bb6113ee8d40ab0b7d.jpeg)
 
 ## Collector Bonus Material
 

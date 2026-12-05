@@ -5,7 +5,7 @@ excerpt: Group exhibition featuring URL-based digital artworks.
 image: >-
   https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/articles/url-group-exhibition/Qme8TFGCswZpnMFEUwf4tguGnVXNYQ1K8DHUFzKheXisJ7
 ---
-![](https://ostachowski.com/wp-content/uploads/2021/08/URL-Group-Exhibition-IRLart-Denver-Colorado.jpg)
+![U'R,L Group Exhibition at IRL Art Gallery Denver](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/image-10.png)
 
 Group exhibition  
 **September 3rd to 24th, 2021**  
@@ -21,10 +21,3 @@ Art on display is Representation of the Entity (v.4) and their 3D Spacecraft in 
 [![](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/articles/url-group-exhibition/Qme8TFGCswZpnMFEUwf4tguGnVXNYQ1K8DHUFzKheXisJ7)](https://superrare.com/artwork/representation-of-the-entity-\(v.4\)-1054)
 
 [https://superrare.com/artwork/representation-of-the-entity-(v.4)-1054](https://superrare.com/artwork/representation-of-the-entity-\(v.4\)-1054)
-
-### Share this:
-
-*   [Share on X (Opens in new window) X](https://bardionson.com/url-group-exhibition/?share=twitter)
-*   [Share on Facebook (Opens in new window) Facebook](https://bardionson.com/url-group-exhibition/?share=facebook)
-*   [Share on LinkedIn (Opens in new window) LinkedIn](https://bardionson.com/url-group-exhibition/?share=linkedin)
-*   [Share on Reddit (Opens in new window) Reddit](https://bardionson.com/url-group-exhibition/?share=reddit)

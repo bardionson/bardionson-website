@@ -69,15 +69,15 @@ export default function ExhibitionPage({ params }: { params: { slug: string } })
     return (
         <div className="container mx-auto px-4 py-12 max-w-4xl pt-32 min-h-screen">
             <JsonLd data={jsonLd} />
-            <Link href="/exhibitions" className="inline-block mb-8 text-neutral-400 hover:text-white transition-colors">
+            <Link href="/exhibitions" className="inline-block mb-8 text-white/60 hover:text-white transition-colors">
                 ← Back to Exhibitions
             </Link>
 
-            <article className="prose prose-invert lg:prose-xl mx-auto prose-img:rounded-xl prose-a:text-blue-400">
+            <article className="prose prose-invert lg:prose-xl mx-auto prose-img:rounded-xl prose-a:text-primary">
                 <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">{exhibition.title}</h1>
 
-                <div className="flex flex-wrap items-center gap-4 text-neutral-400 mb-8 border-b border-neutral-800 pb-8">
-                    <span className="bg-neutral-800 px-3 py-1 rounded-full text-sm">{exhibition.year}</span>
+                <div className="flex flex-wrap items-center gap-4 text-white/60 mb-8 border-b border-white/10 pb-8">
+                    <span className="bg-white/5 border border-white/10 text-white/80 px-3 py-1 rounded-full text-sm">{exhibition.year}</span>
                     {exhibition.link && (
                         <a href={exhibition.link} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
                             Visit Project Link

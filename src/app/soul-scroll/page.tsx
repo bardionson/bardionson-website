@@ -13,7 +13,7 @@ export default function SoulScrollPage() {
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        background: '#0f172a',
+        background: '#050510',
       }}
     >
       <iframe

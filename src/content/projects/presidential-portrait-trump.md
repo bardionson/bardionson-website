@@ -31,11 +31,11 @@ Sold as an [NFT on SuperRar](https://superrare.com/artwork-v2/presidential-portr
 
 ### Artist notes:
 
-I used this same training material for [Stark Naked Fraud](http://bardionson.com/artist-portfolio/stark-naked-fraud/) and [There Is Nothing Wrong](http://bardionson.com/artist-portfolio/there-is-nothing-wrong/). About 20,000 images of Trump were retrained into a model of historical portrait paintings at 128 x 128 px.  Robbie Barrat  provided the original model by posting it on Github he created with all of the portraits from [Wikiart.org](http://wikiart.org). Stark Naked was Trump merged with historic nude paintings but this one is Trump merged with historical portraits.
+I used this same training material for [Stark Naked Fraud](/projects/stark-naked-fraud) and [There Is Nothing Wrong](/projects/there-is-nothing-wrong). About 20,000 images of Trump were retrained into a model of historical portrait paintings at 128 x 128 px.  Robbie Barrat  provided the original model by posting it on Github he created with all of the portraits from [Wikiart.org](http://wikiart.org). Stark Naked was Trump merged with historic nude paintings but this one is Trump merged with historical portraits.
 
 In this work I am reflecting back on the years of 2016 to 2020. The years my art was fueled by confusion, anger and the need to let steam off on every single day. The Trump circus in the White House has ended. Now it is time for the Presidential Portrait. But how does that sum up the chaos of those years. This animated gif is my interpretation and feelings on what the presidential portrait should look like. What is real and what is fake? Is this the president we chose or were we manipulated by fakery?
 
-I found this series of images in my archives created while experimenting with art-DCGAN and trying to make a latent space walk with it. It is 12 images that I enhanced, enlarged and created a gif out of. I wanted it to look like my early work of 2018 like [Burning Off The Dross](https://ipfs.pixura.io/ipfs/QmVdB3ZgtLMbRaipp3egDnTLzSFdQTPCJVSrpC9z71G8UB/burning-off-the-dross.jpg) which came from this same model.
+I found this series of images in my archives created while experimenting with art-DCGAN and trying to make a latent space walk with it. It is 12 images that I enhanced, enlarged and created a gif out of. I wanted it to look like my early work of 2018 like [Burning Off The Dross](https://opensea.io/assets/ethereum/0x41a322b28d0ff354040e2cbc676f0320d8c8850d/1459) which came from this same model.
 
 Technical: art-dcgan a project forked from [DCGAN.torch](https://github.com/soumith/dcgan.torch) by [Soumith Chintala](https://github.com/soumith)  I trained my own model training it by feeding it 20,000 images of trump. The original size of the images is 128 x 128 px and the output of the model was the same size. I enlarged with Gigapixels. I also generated three variants of the art called melting glitch. They were produced by running the gif through SoX a program that converted the images to sound and then back to a gif file.
 
@@ -49,11 +49,11 @@ This Presidential Portrait will appear in Outside Forces 2021 at [Art Enables](h
 
 ![](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/projects/presidential-portrait-trump/ThereIsNothingWrong.jpg)
 
-![](https://ipfs.pixura.io/ipfs/QmVdB3ZgtLMbRaipp3egDnTLzSFdQTPCJVSrpC9z71G8UB/burning-off-the-dross.jpg)
+![Burning Off The Dross](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-26c3b27d9391f3942de5c237c5ef1b74.jpeg)
 
 ![](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/projects/presidential-portrait-trump/StarkNakedFraudSm.jpg)
 
-![](https://ipfs.pixura.io/ipfs/QmSwWuCs6oFiSWXH6Zjs93DoTgZZywdXw8YfztkuALLHpB/one-looks.jpg)
+![One Looks](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-e76476a95ed1b692dcc7d5fe30576519.jpeg)
 
 ## Collector Bonus Material
 

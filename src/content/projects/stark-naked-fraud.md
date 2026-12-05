@@ -3,7 +3,7 @@ title: Stark Naked Fraud
 date: '2022-01-01'
 ---
 
-# [Stark Naked Fraud](https://ipfs.pixura.io/ipfs/QmPiSQ57kFDHnrqUjxXXuTE4baLYxHrkj53EiEudJgZANP/stark-naked-fraud.png)
+# [Stark Naked Fraud](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/projects/stark-naked-fraud/StarkNakedFraudSm.jpg)
 
 Digital AI
 
@@ -43,11 +43,11 @@ This is an image from art-dcgan generated from a model trained by Robbie Barrat.
 
 ## Other art pieces from the Nudes / Trump Model
 
-![](https://ipfs.pixura.io/ipfs/QmP9zDnJvdh8cPMmsmSCe2nFPxibd2FexZbgPn1HVMLX6D/artificial-nude.jpg)
+![Artificial Nude](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-296347a04d896c2010ec73c8856a5d6a.jpeg)
 
-![](https://ipfs.pixura.io/ipfs/QmWQShKQM2ZghvjN3WN9tw8YkgSgsoimWUcqJQ5322RT1o/emperor--daughter-on-throne-in-fine-gold-and-silk.jpg)
+![Emperor & Daughter on Throne In Fine Gold And Silk](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-4708602382df1a284288b9c2cf188171.jpeg)
 
-![](https://ipfs.pixura.io/ipfs/QmTT3jqRuYgCAXw5riYnLi3UnXqyi6ohi5eooA9X9H5rd4/only-the-wise-see.jpg)
+![Only The Wise See](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/exhibitions/OnlyTheWiseSee-1024x1024.jpg)
 
 ![36 Proofs of Nude Trump (this proof panel contains the Stark Naked Fraud)](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/projects/stark-naked-fraud/nude_trump_1_1_2.jpg)
 
