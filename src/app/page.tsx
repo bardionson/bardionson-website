@@ -5,6 +5,51 @@ import { MuseumCollectionCredits } from "@/components/ArtistProfile";
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
+      {/* Hero Section with Background Art */}
+      <section className="relative min-h-[90svh] flex flex-col items-center justify-center gap-12 py-16 md:gap-16 md:py-20 overflow-hidden">
+        {/* Hero background image */}
+        <Image
+          src="https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/1778794988036-Digital-Anomaly.jpg"
+          alt="Balloons In The Sky by Bård and Jennifer Ionson"
+          fill
+          className="object-cover opacity-90"
+          sizes="100vw"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050510]/20 via-[#050510]/20 to-[#050510]/80 z-10" />
+
+        <div className="container relative z-20 px-4 flex flex-col items-center text-center [text-shadow:0_2px_4px_rgba(0,0,0,0.8)]">
+          <div className="mb-6 font-serif text-3xl md:text-4xl text-indigo-200 font-medium tracking-wide">
+            Bård Ionson
+          </div>
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-6 text-white">
+            Art in the Age of <br />
+            <span className="text-indigo-200">Simulated Reality</span>
+          </h1>
+          <p className="text-lg md:text-xl text-white/90 max-w-2xl mb-10 font-normal">
+            <MuseumCollectionCredits includeWorks={false} />{' '}
+            Creating art since 2012. Entered the NFT space in 2018 with SuperRare.
+            Creator of Color Magic Planets, The 8, and Naked Flames.
+            Exposing the distortions between realities through AI, GANs, and human perception.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Link
+              href="/portfolio"
+              className="glassmorphism hover:bg-white/10 text-white px-8 py-4 rounded-full font-medium transition-all hover:scale-105 active:scale-95"
+            >
+              Explore Portfolio
+            </Link>
+            <Link
+              href="/collect"
+              className="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-full font-medium transition-all hover:scale-105 active:scale-95"
+            >
+              Collect Works
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <aside className="border-b border-white/10 bg-white/[0.035]" aria-labelledby="site-award-title">
         <div className="container mx-auto flex max-w-6xl items-center gap-4 px-4 py-4 sm:gap-5 sm:px-6">
           <Image
@@ -30,9 +75,9 @@ export default function Home() {
       <section className="container mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:py-16" aria-labelledby="tape-title">
         <div>
           <p className="mb-4 text-sm font-medium text-primary">Bård Ionson · ./spiral, New York</p>
-          <h1 id="tape-title" className="max-w-xl font-serif text-5xl leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <h2 id="tape-title" className="max-w-xl font-serif text-4xl leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Tape T Is In The System
-          </h1>
+          </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">
             At <em>./spiral</em>, visitors talked with The Entity, an AI that makes and mints art on SuperRare. The handheld <strong className="font-semibold text-white">Q7 Entity Display Scope</strong> brings that encounter beyond the gallery.
           </p>
@@ -48,15 +93,14 @@ export default function Home() {
         <figure>
           <div className="relative mx-auto aspect-square w-full max-w-[460px] overflow-hidden rounded-2xl border border-white/10 bg-black lg:ml-auto lg:mr-0">
             <Image
-              src="/tape-q7-process/scope-hero.webp"
-              alt="Round Q7 Entity Display Scope on its dock, showing a geometric artwork"
+              src="/tape-q7-process/tape-t-gallery-visitor.webp"
+              alt="A gallery visitor leans toward the round Q7 Entity Display Scope beside a screen showing geometric artwork"
               fill
-              priority
-              className="object-contain"
+              className="object-cover object-[center_54%]"
               sizes="(min-width: 1024px) 460px, (min-width: 540px) 460px, calc(100vw - 32px)"
             />
           </div>
-          <figcaption className="mx-auto mt-3 max-w-[460px] text-sm text-white/60 lg:ml-auto lg:mr-0">Q7 Entity Display Scope</figcaption>
+          <figcaption className="mx-auto mt-3 max-w-[460px] text-sm text-white/60 lg:ml-auto lg:mr-0">A visitor meets The Entity at ./spiral, New York.</figcaption>
         </figure>
       </section>
 
