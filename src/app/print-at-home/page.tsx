@@ -64,7 +64,7 @@ const steps = [
 ];
 
 export default function PrintAtHome() {
-  const signupAvailable = Boolean(process.env.RESEND_API_KEY && process.env.RESEND_AUDIENCE_ID);
+  const signupAvailable = Boolean(process.env.RESEND_API_KEY);
   return (
     <div className="container mx-auto px-4 py-16 md:py-24 max-w-6xl">
       <Link href="/collect" className="text-sm text-white/60 hover:text-white transition-colors">← Back to Collect</Link>

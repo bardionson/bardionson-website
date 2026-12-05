@@ -47,16 +47,21 @@ export async function POST(request: Request) {
       "&body=" +
       encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
 
-    if (!process.env.RESEND_API_KEY) {
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    if (!apiKey) {
       return Response.json({ ok: true, delivered: false, fallbackMailto });
     }
 
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const from = process.env.RESEND_FROM_EMAIL || "Bård Ionson Studio <onboarding@resend.dev>";
+    const resend = new Resend(apiKey);
+    const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
+    const toEmail =
+      process.env.INQUIRY_TO_EMAIL?.trim() ||
+      (fromEmail ? STUDIO_EMAIL : "bardionson@gmail.com");
+    const from = fromEmail || "Bård Ionson Studio <onboarding@resend.dev>";
 
     const { error } = await resend.emails.send({
       from,
-      to: [STUDIO_EMAIL],
+      to: [toEmail],
       replyTo: email,
       subject: `[bardionson.art] ${topic} — ${name}`,
       text: `Topic: ${topic}\nName: ${name}\nEmail: ${email}\n\n${message}`,
