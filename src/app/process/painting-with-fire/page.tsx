@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { CaseStudyGallery } from "@/app/balloons-in-the-sky/gallery";
 import { StudyLayout, StudySection, studyCopy, studyLink } from "../study";
-import { dcganTraining, hero, styleganTraining, trainingSources } from "./media";
+import { alternateFires, dcganTraining, hero, styleganTraining, trainingSources } from "./media";
 import { GanHistory, HistoricEventExamples } from "./history";
 
 export const metadata: Metadata = {
@@ -16,6 +16,23 @@ const sections: [string, string][] = [
   ["training", "What the models saw as fire"],
   ["dcgan", "Pushing DCGAN to larger images"],
   ["timeline", "A history inside the artwork"],
+];
+
+const pix2pixWorks = [
+  {
+    title: "Kelly’s Fire",
+    src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-16323b9244166a7e127162a5e46a6aec.mp4",
+    poster: "/painting-with-fire-process/kellys-fire-poster.webp",
+    href: "https://www.raster.art/token/ethereum/0x695bce11abe0ec88e83ad67a0e7e64d21e26f71a/183",
+    caption: "Kelly LeValley’s campfire footage becomes a sequence of shifting flames and embers.",
+  },
+  {
+    title: "Render Fire",
+    src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-d4dcb49a17c7a5cb41e5ac3598574ff5.mp4",
+    poster: "/painting-with-fire-process/render-fire-poster.webp",
+    href: "https://www.raster.art/token/ethereum/0x695bce11abe0ec88e83ad67a0e7e64d21e26f71a/43",
+    caption: "Colored forms twist and break apart in a work made from training on Braulio Crespo’s PVDSHAPESHIFTER.",
+  },
 ];
 
 export default function PaintingWithFireProcessPage() {
@@ -39,7 +56,7 @@ export default function PaintingWithFireProcessPage() {
       <StudySection id="training" title="What the models saw as fire">
         <div className={studyCopy}>
           <p>I gathered fire from photographs and video, oscilloscope drawings, earlier artworks, public-domain images, and material people sent me. Then I watched what happened during training. In the early images, fire could appear as a patch of color, a texture, or a shape without a recognizable flame. A run could start to make convincing fire, lose it, and find a different kind of fire later.</p>
-          <p>I saved images along the way. Seen together, those images show what the finished flame leaves out. The Pix2Pix recordings capture several stages of one run. The DCGAN and StyleGAN3 grids below let you compare stages from two different training runs. The abstract images were part of what I was looking for.</p>
+          <p>I saved images along the way. Seen together, those images show what the finished flame leaves out. The DCGAN and StyleGAN3 grids below let you compare stages from two different training runs. The abstract images were part of what I was looking for.</p>
         </div>
         <div className="mt-8">
           <CaseStudyGallery images={trainingSources} label="Fire training sources" itemLabel="image" />
@@ -56,15 +73,22 @@ export default function PaintingWithFireProcessPage() {
           <CaseStudyGallery images={dcganTraining} label="DCGAN training samples" itemLabel="image" />
           <CaseStudyGallery images={styleganTraining} label="StyleGAN3 fire training samples" itemLabel="image" />
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {[1, 46].map(epoch => (
-            <figure key={epoch}>
-              <video controls playsInline preload="metadata" aria-label={"Pix2Pix fire experiment, epoch " + epoch} className="w-full rounded-xl bg-black">
-                <source src={"/painting-with-fire-process/pix2pix-epoch-" + epoch + ".mp4"} type="video/mp4" />
-              </video>
-              <figcaption className="mt-3 text-sm text-white/65">Pix2Pix fire experiment, an excerpt from epoch {epoch}.</figcaption>
-            </figure>
-          ))}
+        <div className="mt-12">
+          <h3 className="font-serif text-2xl">Finished Pix2Pix works</h3>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/75">With next-frame prediction, I gave Pix2Pix a starting image and fed each predicted frame back into the model. In <em>Kelly’s Fire</em>, you can watch the flame change as the predictions accumulate.</p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {pix2pixWorks.map(({ title, src, poster, href, caption }) => (
+              <figure key={title}>
+                <video controls playsInline preload="none" poster={poster} aria-label={title} className="aspect-[4/3] w-full rounded-xl bg-black object-contain">
+                  <source src={src} type="video/mp4" />
+                </video>
+                <figcaption className="mt-3 space-y-2 text-sm leading-relaxed text-white/75">
+                  <a href={href} className={studyLink + " font-semibold"}>{title}</a>
+                  <p>{caption}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </StudySection>
 
@@ -73,6 +97,18 @@ export default function PaintingWithFireProcessPage() {
           <p>I wanted to see how far I could push DCGAN beyond the image sizes people had worked with when GPU power was more limited. I modified both sides of DCGAN before training. I added an upsampling stage to the generator and a downsampling stage to the discriminator so the model could train on and generate larger images directly.</p>
           <p>The 128-pixel version shows the change from the 64-pixel version. The studio archive also includes saved results from experiments at 256 and 512 pixels.</p>
           <p>I also used a technique I called <em>Forced Oversize</em>. It brought multiple fires together in a larger image, where the forms could overlap and lose their alignment. A separate experiment with a bug in the generator changed how the image was sized and produced another kind of fire.</p>
+        </div>
+        <div id="alternate-fires" className="mt-10 grid scroll-mt-24 items-center gap-8 lg:grid-cols-2">
+          <CaseStudyGallery images={[alternateFires]} label="Alternate Fires, the work held by the Francisco Carolinum" itemLabel="image" />
+          <div className={studyCopy}>
+            <h3 className="font-serif text-2xl text-white">Alternate Fires at the Francisco Carolinum</h3>
+            <p>A generator sizing bug changed the image into a grid of 64 small fires. The finished piece comes from epoch 101 of the 128-pixel DCGAN run. Its <em>Historic Event</em> points to Linda Dounia’s <em>Dust Is Hard to Breathe</em> (2022).</p>
+            <p>The Francisco Carolinum in Linz, Austria, acquired <em>Alternate Fires</em> in December 2023 for its permanent collection of photography and media art. It appears in <em>3 Blockchains, One Collection</em> (September 2026 to February 2027).</p>
+            <ul className="space-y-2 text-base">
+              <li><a href="https://www.ooekultur.at/exhibition-detail/collection-francisco-carolinum" className={studyLink}>See the Francisco Carolinum exhibition</a></li>
+              <li><a href="https://www.sovrn.art/collections/fransisco-carolinum/" className={studyLink}>See the works acquired from Sovrn Art</a></li>
+            </ul>
+          </div>
         </div>
       </StudySection>
 

@@ -77,3 +77,14 @@ export const trainingSources = [
     "height": 1200
   }
 ];
+
+export const alternateFires = {
+  src: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/cdc70c58855a6ca2788ffba478ad7c03.png",
+  group: "finished-artwork",
+  sourceFile: "cdc70c58855a6ca2788ffba478ad7c03.png",
+  alt: "An eight-by-eight grid of glowing orange, white, blue, and green fires on a dark ground",
+  caption: "Alternate Fires, 2023 · Painting With Fire #166",
+  credit: "Bård Ionson · Collection Francisco Carolinum, Linz",
+  width: 500,
+  height: 500,
+};
