@@ -30,7 +30,7 @@ export default function ExhibitionsPage() {
             venue: "Fondazione Aversano, New York / SuperRare",
             description: "A SuperRare group exhibition curated by Atay Ilgun and Jonathan Carmel (jonooo). Eleven artists — including Bård Ionson — return to formative works and processes, treating the past as material for what comes next.",
             link: "/exhibitions/spiral-superrare-2026",
-            image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/exhibitions/spiral-superrare-2026/lattice-hero.jpg"
+            image: "/spiral-exhibition/gallery-wide.webp"
         },
         {
             title: "Balloons In The Sky — NFC Summit Lisbon",

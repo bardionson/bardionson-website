@@ -5,8 +5,13 @@ venue: Fondazione Aversano, New York
 dateStr: 'Sept 3–10, 2026 (online release via SuperRare, Sept 11, 2026)'
 link: 'https://superrare.com'
 image: >-
-  https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/exhibitions/spiral-superrare-2026/lattice-hero.jpg
+  /spiral-exhibition/gallery-wide.webp
 ---
+<figure>
+  <img src="/spiral-exhibition/gallery-wide.webp" alt="Visitors gather along the artwork-lined gallery at Fondazione Aversano, with Tape T visible on the right" />
+  <figcaption>Visitors at ./spiral, Fondazione Aversano, New York, September 2026.</figcaption>
+</figure>
+
 ## ./spiral
 
 **SuperRare · Fondazione Aversano, New York · September 2026**
@@ -19,7 +24,18 @@ Eleven artists return to formative works and processes, treating the past as mat
 
 Responding to the spiral brief, the artists revisit formative tools, methods and unresolved ideas through new digital and physical iterations, including interactive systems, ceramics and print-based works.
 
-![](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/exhibitions/spiral-superrare-2026/tv-spiral.jpg)
+### In the gallery
+
+<div class="grid gap-6 sm:grid-cols-2 [&_figure]:m-0 [&_img]:m-0 [&_img]:w-full">
+  <figure>
+    <img src="/spiral-exhibition/q7-installation.webp" alt="The lit round Q7 Entity Display Scope on a clear pedestal, in front of the Tape T conversation screen" />
+    <figcaption>The Q7 Entity Display Scope beside the Tape T conversation screen.</figcaption>
+  </figure>
+  <figure>
+    <img src="/spiral-exhibition/gallery-visitors.webp" alt="Visitors talk and look at works displayed along the walls of the ./spiral exhibition" />
+    <figcaption>Visitors among the works at ./spiral.</figcaption>
+  </figure>
+</div>
 
 ### Venue
 
