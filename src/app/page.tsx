@@ -82,8 +82,11 @@ export default function Home() {
             At <em>./spiral</em>, visitors talked with The Entity, an AI that makes and mints art on SuperRare. The handheld <strong className="font-semibold text-white">Q7 Entity Display Scope</strong> brings that encounter beyond the gallery.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">
-            <Link href="/process/tape-t-is-in-the-system" className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-              Explore Tape T
+            <a href="https://spiral-bardionson.superrare.com/" className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+              Talk with The Entity
+            </a>
+            <Link href="/process/tape-t-is-in-the-system" className="text-sm font-semibold text-primary underline underline-offset-4 hover:text-white">
+              Explore Tape T →
             </Link>
             <Link href="/process/q7-display-scope" className="text-sm font-semibold text-primary underline underline-offset-4 hover:text-white">
               Meet the Q7 Display Scope →

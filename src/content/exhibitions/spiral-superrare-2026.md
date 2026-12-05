@@ -7,6 +7,8 @@ link: 'https://superrare.com'
 image: >-
   /spiral-exhibition/gallery-wide.webp
 ---
+**[Talk with The Entity](https://spiral-bardionson.superrare.com/)** in the online Tape T installation.
+
 <figure>
   <img src="/spiral-exhibition/gallery-wide.webp" alt="Visitors gather along the artwork-lined gallery at Fondazione Aversano, with Tape T visible on the right" />
   <figcaption>Visitors at ./spiral, Fondazione Aversano, New York, September 2026.</figcaption>
