@@ -22,6 +22,12 @@ const studies = [
     text: "An idea inspired by Georgia O’Keeffe becomes a backyard photographic experiment. Explore the source photographs, film grain, generative imagery, and the installation that lets visitors capture an image.",
   },
   {
+    title: "Painting With Fire", href: "/process/painting-with-fire", credit: "Bård Ionson · The Simulation Trilogy, Part I",
+    image: "/painting-with-fire-process/dcgan512-grid.webp", alt: "A grid of generated fire studies from the DCGAN 512 archive",
+    methods: "Legacy GANs · Training studies · DCGAN resolution experiments",
+    text: "Old GAN models return to make fire. Follow the abstract forms that emerged during training, the push to larger DCGAN images, and how 200 works became a history of the medium.",
+  },
+  {
     title: "Tape T Is In The System", href: "/process/tape-t-is-in-the-system", credit: "Bård Ionson · SAGE Anomaly, 2018–ongoing",
     image: "/tape-q7-process/digital-cathedral.webp", alt: "Digital Cathedral of Fractured Prayers, a code-drawn Tape T artwork",
     methods: "Fiction · Agent personalities · Generative drawing · Live installation",
