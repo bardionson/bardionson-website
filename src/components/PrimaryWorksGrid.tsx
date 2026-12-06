@@ -7,9 +7,9 @@ export default function PrimaryWorksGrid() {
       <h3 className="text-2xl font-bold text-white mb-6 border-b border-white/10 pb-4">More Digital Art</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {primaryWorks.map((work, index) => {
-          const image = (work as { image?: string }).image;
+          const image = work.previewImage || work.image;
           return (
-            <div key={index} className="glassmorphism rounded-2xl overflow-hidden flex flex-col hover:border-primary/50 transition-all border border-white/5 relative group bg-black/20">
+            <div key={index} className="rounded-2xl overflow-hidden flex flex-col hover:border-primary/50 transition-colors border border-white/5 relative group bg-black/20 shadow-lg shadow-black/50">
               <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
               {/* Image Section */}
@@ -19,7 +19,7 @@ export default function PrimaryWorksGrid() {
                     src={image}
                     alt={work.title}
                     fill
-                    unoptimized={image.endsWith('.gif') || image.endsWith('.svg')}
+                    unoptimized={Boolean(work.previewImage) || image.endsWith('.gif') || image.endsWith('.svg')}
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrimaryMarketPage() {
     return (
-        <div className="container mx-auto px-4 py-20 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+        <div className="container mx-auto px-4 py-20">
             <div className="max-w-6xl mx-auto">
                 <div className="text-center mb-16">
                     <Link href="/collect" className="inline-block mb-6 text-primary underline underline-offset-4">Collect</Link>
