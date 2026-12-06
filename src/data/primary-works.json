@@ -121,7 +121,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x787f1a337ad0a4c5641bbc0b81ceb5123130b771/5"
+    "location": "https://www.raster.art/token/ethereum/0x787f1a337ad0a4c5641bbc0b81ceb5123130b771/5",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-2b0b3490dd6fed170785bb271b855d60.gif",
+    "previewImage": "/primary-market-posters/recovered-00a8f7554578fd72.webp"
   },
   {
     "market": "Transient",
@@ -170,7 +172,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://superrare.com/artwork/eth/0xb932a70A57673d89f4acfFBE830E8ed7f75Fb9e0/26507"
+    "location": "https://superrare.com/artwork/eth/0xb932a70A57673d89f4acfFBE830E8ed7f75Fb9e0/26507",
+    "image": "https://ipfs.pixura.io/ipfs/QmRuUbjQ8uvVL5AWvPsEpuMTYgZRdEwEfuTdC2W91dTppL/TheThroneOfGod.jpg",
+    "previewImage": "/primary-market-posters/recovered-4cecbef164fae6fd.webp"
   },
   {
     "market": "SuperRare",
@@ -181,7 +185,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://superrare.com/artwork/eth/0xb932a70A57673d89f4acfFBE830E8ed7f75Fb9e0/21862"
+    "location": "https://superrare.com/artwork/eth/0xb932a70A57673d89f4acfFBE830E8ed7f75Fb9e0/21862",
+    "image": "https://ipfs.pixura.io/ipfs/QmccCGQ59s8hFi1QxoSYhjADzScUuT2zrRQizUhk55UyZg/EternalFlame.gif",
+    "previewImage": "/primary-market-posters/recovered-774c3711ae7e9623.webp"
   },
   {
     "market": "SuperRare",
@@ -276,7 +282,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://superrare.com/artwork/eth/0xa5cE42118CA6a926e3808154105518D05bCd1166/23"
+    "location": "https://superrare.com/artwork/eth/0xa5cE42118CA6a926e3808154105518D05bCd1166/23",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-e8a6216aef26ebf4bc7b3b4ff656351a.jpeg",
+    "previewImage": "/primary-market-posters/recovered-973f61a2a1af9eaf.webp"
   },
   {
     "market": "SuperRare",
@@ -372,7 +380,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://superrare.com/artwork/eth/0x62e63b40AE0f1618FC8e422B8ceA28a69Ccd5D41/3"
+    "location": "https://superrare.com/artwork/eth/0x62e63b40AE0f1618FC8e422B8ceA28a69Ccd5D41/3",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-5311294214f4db3851a5e91520233837.png",
+    "previewImage": "/primary-market-posters/recovered-56c708b5323ca663.webp"
   },
   {
     "market": "SuperRare",
@@ -420,7 +430,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x695bce11abe0ec88e83ad67a0e7e64d21e26f71a/20"
+    "location": "https://www.raster.art/token/ethereum/0x695bce11abe0ec88e83ad67a0e7e64d21e26f71a/20",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-3451333043d4e8cb32c599451f3084c9.png",
+    "previewImage": "/primary-market-posters/recovered-25db3d886590ae36.webp"
   },
   {
     "market": "Raster / OpenSea / Sovrn",
@@ -479,7 +491,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x695bce11abe0ec88e83ad67a0e7e64d21e26f71a/14"
+    "location": "https://www.raster.art/token/ethereum/0x695bce11abe0ec88e83ad67a0e7e64d21e26f71a/14",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-73c4cdb2df1da235685ca036482d12af.png",
+    "previewImage": "/primary-market-posters/recovered-b4a18dc90a3c0d06.webp"
   },
   {
     "market": "Raster / OpenSea / Sovrn",
@@ -610,7 +624,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x863d42f745c2087ba786795794637c4255838a3b/148"
+    "location": "https://www.raster.art/token/ethereum/0x863d42f745c2087ba786795794637c4255838a3b/148",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-136143b895696405f915282103a65fa3.jpeg",
+    "previewImage": "/primary-market-posters/recovered-49209b871dfb2f6a.webp"
   },
   {
     "market": "Raster / Foundation",
@@ -633,7 +649,9 @@
     "editions": "4",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/artwork/631587"
+    "location": "https://www.raster.art/artwork/631587",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-3866dcd514ddbcd53739ae2333f07fe3.jpeg",
+    "previewImage": "/primary-market-posters/recovered-04f1f4cc28af8359.webp"
   },
   {
     "market": "Manifold / Raster",
@@ -815,7 +833,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/77"
+    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/77",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-c493f5d8c842796d7434ac327b82ae7f.png",
+    "previewImage": "/primary-market-posters/recovered-8d84f3b63be3c811.webp"
   },
   {
     "market": "Raster / ipfs missing",
@@ -826,7 +846,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/83"
+    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/83",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-c591b61675cec2ac6221ed7cb87108bf.png",
+    "previewImage": "/primary-market-posters/recovered-5cecf7029648da47.webp"
   },
   {
     "market": "Raster / ipfs missing",
@@ -837,7 +859,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/98"
+    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/98",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-77fae6c8a256bd7ee724380061e6ab72.png",
+    "previewImage": "/primary-market-posters/recovered-55aa6df1f2a2c19b.webp"
   },
   {
     "market": "Raster / ipfs missing",
@@ -870,7 +894,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/113"
+    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/113",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-a094893ac1aeb2e184bb3d9401b2c744.png",
+    "previewImage": "/primary-market-posters/recovered-0d2fa80046934a3b.webp"
   },
   {
     "market": "Raster / ipfs missing",
@@ -881,7 +907,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/151"
+    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/151",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-3bc4391fc7f698e6f85e33a5e4d997c1.png",
+    "previewImage": "/primary-market-posters/recovered-a292a6757f5e0156.webp"
   },
   {
     "market": "Raster / ipfs missing",
@@ -914,7 +942,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/354"
+    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/354",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-17b774e0659a883ba0277f1193f980f0.png",
+    "previewImage": "/primary-market-posters/recovered-5c6de2698a833ecf.webp"
   },
   {
     "market": "Raster / ipfs missing",
@@ -925,7 +955,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/372"
+    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/372",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-9908907c34217b23b39a71127fc8405f.png",
+    "previewImage": "/primary-market-posters/recovered-df707484ab5b3ecc.webp"
   },
   {
     "market": "Raster / ipfs missing",
@@ -936,7 +968,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/405"
+    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/405",
+    "image": "/collect-art/fountain-digital.jpg",
+    "previewImage": "/primary-market-posters/recovered-a7db998beba77b2b.webp"
   },
   {
     "market": "Raster / ipfs missing",
@@ -947,7 +981,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/413"
+    "location": "https://www.raster.art/token/ethereum/0x3ac9ef13007e2f8ad860a77f5fdf14696acf1e02/413",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-3ca52cd70985466ca9380f8c6547d802.png",
+    "previewImage": "/primary-market-posters/recovered-bd93d0cf04b64934.webp"
   },
   {
     "market": "Raster / Transient",
@@ -958,7 +994,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/89"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/89",
+    "image": "https://ipfs.pixura.io/ipfs/QmVMj41QwjNDoArBFhf6ytGyBHYn5cUBMUCxv3asRDQiTp/media",
+    "previewImage": "/primary-market-posters/recovered-6c45986d2d128dc7.webp"
   },
   {
     "market": "Raster / Transient",
@@ -969,7 +1007,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/472"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/472",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-9c92e91b80bb5840ff67dee058d2e45c.jpeg",
+    "previewImage": "/primary-market-posters/recovered-62996a8dba6d9861.webp"
   },
   {
     "market": "Raster / Transient",
@@ -980,7 +1020,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/444"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/444",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-6e225cd3ef85eb1907e95020e40bca75.jpeg",
+    "previewImage": "/primary-market-posters/recovered-604dc700cd10a871.webp"
   },
   {
     "market": "Raster / Transient",
@@ -991,7 +1033,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/429"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/429",
+    "image": "https://ipfs.pixura.io/ipfs/QmSoZzN9feeZX1yjRScrTZvNkMyAoM1RtFoB1coA9tthNL/media",
+    "previewImage": "/primary-market-posters/recovered-dafcc2c571577ece.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1002,7 +1046,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/425"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/425",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-2b393fad36e980638202ef33a6573b61.jpeg",
+    "previewImage": "/primary-market-posters/recovered-ac3686db75441c51.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1013,7 +1059,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/419"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/419",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-c76918768b6ef8124b1ad123430c7a20.jpeg",
+    "previewImage": "/primary-market-posters/recovered-4e2586837c03ab34.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1024,7 +1072,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/404"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/404",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-c73dbc8e7bdc52b172229b4e78d8f1ee.jpeg",
+    "previewImage": "/primary-market-posters/recovered-dada854896676737.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1035,7 +1085,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/402"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/402",
+    "image": "https://ipfs.pixura.io/ipfs/QmTCm76Nmcsc2mrc7j6CNLipfNLXQp31xFYaaz6dpxTycg/media",
+    "previewImage": "/primary-market-posters/recovered-28c1ddd344891135.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1046,7 +1098,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/395"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/395",
+    "image": "https://ipfs.pixura.io/ipfs/Qmbfhehvrpte6aRXyVvyHXStyWWaBpGvJvZYjgacFvdcbf/media",
+    "previewImage": "/primary-market-posters/recovered-8efdcf75b818e6fb.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1057,7 +1111,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/389"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/389",
+    "image": "https://ipfs.pixura.io/ipfs/QmcpbBjbnDijDgSdFLgxCgmgdUuPLaBrvKs91hGEnrfhzw/media",
+    "previewImage": "/primary-market-posters/recovered-182d8cf9456b777f.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1068,7 +1124,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/351"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/351",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-b79af4b033d5472f8085c6889bdb74da.jpeg",
+    "previewImage": "/primary-market-posters/recovered-18724e4df9316a4f.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1079,7 +1137,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/208"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/208",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-0f0c1ebfbf1e395b1730689057bccc87.jpeg",
+    "previewImage": "/primary-market-posters/recovered-bbc85995bff6e971.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1090,7 +1150,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/150"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/150",
+    "image": "https://ipfs.pixura.io/ipfs/QmYyRX2eP8smMGyFu6T2HhYaFsEKozFnShaALv7csernqU/media",
+    "previewImage": "/primary-market-posters/recovered-df259646155d0560.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1101,7 +1163,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/148"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/148",
+    "image": "https://ipfs.pixura.io/ipfs/QmRFGHmweRk8JwyyihQuB4v2PqD8GfcxC1bs1PAJthPZUY/media",
+    "previewImage": "/primary-market-posters/recovered-68a29f825f495112.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1112,7 +1176,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/130"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/130",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-4509ce4766fd5aa82da24fb1aafb0613.jpeg",
+    "previewImage": "/primary-market-posters/recovered-7dd5d46d377f820e.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1123,7 +1189,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/97"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/97",
+    "image": "https://ipfs.pixura.io/ipfs/QmWJ1SoKNkd3sEfpTEtH1MKUHxDipgmgJ4hNDoyBcDjuS4/media",
+    "previewImage": "/primary-market-posters/recovered-40e5c0e3c6a5c670.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1134,7 +1202,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/149"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/149",
+    "image": "https://ipfs.pixura.io/ipfs/QmSH6tcooh4Ko5RRXB3bRNUxoJk8wV1FdMoLKoR31eYvQi/media",
+    "previewImage": "/primary-market-posters/recovered-a380cb0c56584e2c.webp"
   },
   {
     "market": "Raster / Transient",
@@ -1145,7 +1215,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/229"
+    "location": "https://www.raster.art/token/ethereum/0xab40fb1ad464b362458bb87d7f9f00d635cde205/229",
+    "image": "https://ipfs.pixura.io/ipfs/QmQK4GzYoT4XZpDt9WKNiMdYuomDGwbaiCQM98CtfAPkgW/media",
+    "previewImage": "/primary-market-posters/recovered-61d2c3c6b83456a9.webp"
   },
   {
     "market": "Raster / Custom contract",
@@ -1156,7 +1228,9 @@
     "editions": "1",
     "available": "1",
     "chain": "Optimisim",
-    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/161"
+    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/161",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-6b365c7145441892931941a378b30393.svg",
+    "previewImage": "/primary-market-posters/recovered-16961eedd952553c.webp"
   },
   {
     "market": "Raster / Custom contract",
@@ -1167,7 +1241,9 @@
     "editions": "1",
     "available": "1",
     "chain": "Optimisim",
-    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/61"
+    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/61",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-05fbd814cf673f7a5775192871c04d72.svg",
+    "previewImage": "/primary-market-posters/recovered-a9b530531e862d4b.webp"
   },
   {
     "market": "Raster / Custom contract",
@@ -1178,7 +1254,9 @@
     "editions": "1",
     "available": "1",
     "chain": "Optimisim",
-    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/58"
+    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/58",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-7b06ef0a7e0aa02af258ffc1d81c0e2e.svg",
+    "previewImage": "/primary-market-posters/recovered-801d4a04654033a5.webp"
   },
   {
     "market": "Raster / Custom contract",
@@ -1189,7 +1267,9 @@
     "editions": "1",
     "available": "1",
     "chain": "Optimisim",
-    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/3"
+    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/3",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-64150989f9beb34492e4466af17694ea.svg",
+    "previewImage": "/primary-market-posters/recovered-e0c5fafaa67a2188.webp"
   },
   {
     "market": "Raster / Custom contract",
@@ -1200,7 +1280,9 @@
     "editions": "1",
     "available": "1",
     "chain": "Optimisim",
-    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/0"
+    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/0",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-90bc1e0bb1555790fa0c4130d80939ac.svg",
+    "previewImage": "/primary-market-posters/recovered-512bc729a74df5d9.webp"
   },
   {
     "market": "Raster / Custom contract",
@@ -1211,7 +1293,9 @@
     "editions": "1",
     "available": "1",
     "chain": "Optimisim",
-    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/1"
+    "location": "https://www.raster.art/token/optimism/0x7bce387b19d05e2ace15024b5b8c0a0ac731a61c/1",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-38c4e2f76aa934148fe0f061eab94a46.svg",
+    "previewImage": "/primary-market-posters/recovered-10a64d228e81d686.webp"
   },
   {
     "market": "OpenSea",
@@ -1273,7 +1357,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xc143bbfcdbdbed6d454803804752a064a622c1f3/58237"
+    "location": "https://www.raster.art/token/ethereum/0xc143bbfcdbdbed6d454803804752a064a622c1f3/58237",
+    "image": "https://ipfs.pixura.io/ipfs/QmefPP8615JXbrvBSQkwU8YujziusakecmRg7AhgZXro6L",
+    "previewImage": "/primary-market-posters/recovered-e146b7ec41828507.webp"
   },
   {
     "market": "Async Blueprint / Raster",
@@ -1284,7 +1370,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xc143bbfcdbdbed6d454803804752a064a622c1f3/58253"
+    "location": "https://www.raster.art/token/ethereum/0xc143bbfcdbdbed6d454803804752a064a622c1f3/58253",
+    "image": "https://ipfs.pixura.io/ipfs/QmQYvrbFJvuYsAhDobNVHfT2GaqMbYq2v3A92SGLvwztQm",
+    "previewImage": "/primary-market-posters/recovered-12e0a3c019c3cad0.webp"
   },
   {
     "market": "Async Blueprint / Raster",
@@ -1295,7 +1383,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xc143bbfcdbdbed6d454803804752a064a622c1f3/58254"
+    "location": "https://www.raster.art/token/ethereum/0xc143bbfcdbdbed6d454803804752a064a622c1f3/58254",
+    "image": "https://ipfs.pixura.io/ipfs/QmP46rJiV5hSAmxeMNeVQLFQXLZXrNrC6KSHMYYrZTTmnC",
+    "previewImage": "/primary-market-posters/recovered-76ecac3e14fbafbf.webp"
   },
   {
     "market": "Async Blueprint / Raster",
@@ -1306,7 +1396,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0xc143bbfcdbdbed6d454803804752a064a622c1f3/58163"
+    "location": "https://www.raster.art/token/ethereum/0xc143bbfcdbdbed6d454803804752a064a622c1f3/58163",
+    "image": "https://ipfs.pixura.io/ipfs/Qme2cbeJ5BzmXcGqua6UxGEEazZyKDmZ2ievsquwCrP45x",
+    "previewImage": "/primary-market-posters/recovered-e56356686223d0c5.webp"
   },
   {
     "market": "Pixelchain / Raster",
@@ -1339,7 +1431,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/artwork/1663381"
+    "location": "https://www.raster.art/artwork/1663381",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-f779e902726a79ae37877f1501a4f679.gif",
+    "previewImage": "/primary-market-posters/recovered-044e4962f59b1750.webp"
   },
   {
     "market": "KnownOrigin / Raster",
@@ -1383,7 +1477,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x74b8dfa8ab5c1ac1fee9427a79f27114a6940898/2"
+    "location": "https://www.raster.art/token/ethereum/0x74b8dfa8ab5c1ac1fee9427a79f27114a6940898/2",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-ffcc35fdafb9d3aa4664649430f342ad.jpeg",
+    "previewImage": "/primary-market-posters/recovered-b0a7925464757c6b.webp"
   },
   {
     "market": "Manifold / Raster",
@@ -1394,7 +1490,9 @@
     "editions": "1",
     "available": "1",
     "chain": "",
-    "location": "https://www.raster.art/token/ethereum/0x74b8dfa8ab5c1ac1fee9427a79f27114a6940898/1"
+    "location": "https://www.raster.art/token/ethereum/0x74b8dfa8ab5c1ac1fee9427a79f27114a6940898/1",
+    "image": "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/display-e96bfd7f21d489bf01c1d31c2ed095ee.png",
+    "previewImage": "/primary-market-posters/recovered-69c0d641e72229c9.webp"
   },
   {
     "market": "Raster",
@@ -1784,7 +1882,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmVCDmWcroEhbFU2gMKP8rqiANwaKeHGv9TAC9BHA7MNyq.png",
+    "previewImage": "/primary-market-posters/recovered-217b0fda7b7f618f.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1795,7 +1895,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmZPQfvzXBiM9Tcf3JU129wTpqBfr5GWfrKEKS4199Psre.png",
+    "previewImage": "/primary-market-posters/recovered-92007b84889e5745.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1806,7 +1908,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmZPzizbvkQj5g8fCm6Q2gpys99wjsFTaMudjLfj7dUu4h.png",
+    "previewImage": "/primary-market-posters/recovered-7bcdb4f4ab7cac1c.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1817,7 +1921,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmaYq2bNJFa3wqiNP7Gu4DBy7g9PsktcJygJPb7y7R9fQn.png",
+    "previewImage": "/primary-market-posters/recovered-805852a9a9942209.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1828,7 +1934,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmRoL9BZTicnfi3mCCzmUdDEP7sFZP6QELqWvZZkB3SPbW.png",
+    "previewImage": "/primary-market-posters/recovered-02fe9c5c0803377b.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1839,7 +1947,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmRuEuc3ZEt22ycLniQjbsPTs1qKf8Vc8uufrmmHrvTrJW.png",
+    "previewImage": "/primary-market-posters/recovered-7910c79d57f47736.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1850,7 +1960,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmbbzLd5b4JshtMyDLMqbeZuDnacQW324uYNMTbyLoJMnY.png",
+    "previewImage": "/primary-market-posters/recovered-e3fe9e2028413711.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1861,7 +1973,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmZCxxwY8iTsgnZDaXBwBPcPjM2E7q5beoh2q85Qpn3CBQ.png",
+    "previewImage": "/primary-market-posters/recovered-440b187542b2311b.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1872,7 +1986,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmYrkfRjvy6JX4eibkQNT71srbi5g4m3kt5ZHKP3c8NHFJ.png",
+    "previewImage": "/primary-market-posters/recovered-d5b4c6a165a42557.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1883,7 +1999,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmfSkaFhpGDdfAGWJKTNDbzvmVKBgkLFhCRFMMRL1JQHsb.png",
+    "previewImage": "/primary-market-posters/recovered-99ce755d74265975.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1894,7 +2012,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmREgWoVNemkA89fZCAY9afyvBuTpsitYoxikpBSVJ1hqz.png",
+    "previewImage": "/primary-market-posters/recovered-8807b6c546f63d39.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1917,7 +2037,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmQXwwtu8WxbieK8U6JDjV6WBeNU9o4sF25657borxiSUo.png",
+    "previewImage": "/primary-market-posters/recovered-5ea9642493c68bfa.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1928,7 +2050,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/Qmam8ai1QR1QkfciwkUiPf46z4xYBJHcRafT2tSE2M2qPW.png",
+    "previewImage": "/primary-market-posters/recovered-cbe77e7b343f95ef.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1939,7 +2063,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmVqazxWUJr6c2eE2jVNGPZuXkvNvMMYbHiD4iegi2mNEd.png",
+    "previewImage": "/primary-market-posters/recovered-4e6114786a41ad28.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1974,7 +2100,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmUaXDF81Y9fWD9HN3jmLA5JTDoXPw8yiHMQmDz9t79vyT.png",
+    "previewImage": "/primary-market-posters/recovered-a23d3c8db42d81fa.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1985,7 +2113,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmP1cxAqkbBiM8G7LRr9Lz2pWWiRXqT9tfs2Ev84MSwAcP.png",
+    "previewImage": "/primary-market-posters/recovered-8fccbc1eda6e1540.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -1996,7 +2126,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmXyzSY83GyxwgzbtRf9jm8NCKvMNQqLGg7FSKcBKEe62w.png",
+    "previewImage": "/primary-market-posters/recovered-07d79d818dddd1e4.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2007,7 +2139,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmRyHbXBkF6FzQHn8Dg2E292Ht1kMDXe1BQ7qmGZ3xxeQ8.png",
+    "previewImage": "/primary-market-posters/recovered-e21f59f60ec523c1.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2018,7 +2152,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmfZEKuncdMH7VyxmjDSeSFJ4heJzKacLyM4iHS2bEhsMz.png",
+    "previewImage": "/primary-market-posters/recovered-aa4ad03062b04dbc.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2029,7 +2165,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmZCAs9ymf4sigpEVp17ajR1sgAUDfNZ4A6AgWK5cG9Yhs.png",
+    "previewImage": "/primary-market-posters/recovered-49b2c3d90dc4b6c7.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2040,7 +2178,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmQWtfRovfDkT17ioj8eHHe9Sv3338G9cHbrhU4X9Yr8cD.png",
+    "previewImage": "/primary-market-posters/recovered-c9f823820532e7c1.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2051,7 +2191,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmaQBZ5boxhZ5Znjn56WkDNMHxJhuW3yj1ZvHE4843HNM6.png",
+    "previewImage": "/primary-market-posters/recovered-ed2bfa81ce519928.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2062,7 +2204,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmWvuLFgPFYZzxVyB4QKcYGusyqYksj3V4yZ9DSvomk2vG.png",
+    "previewImage": "/primary-market-posters/recovered-9479dcbe04cd6c5a.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2073,7 +2217,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmPYQVp7zZquMso8WfZPbheKEeXYsPEQcxdKZJUWgMwWfe.png",
+    "previewImage": "/primary-market-posters/recovered-90dbf27cc06ee330.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2084,7 +2230,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmSZB22EJy3DwzB6YwdtX1te24w6JjnGUTFB5YD3GzDJD8.png",
+    "previewImage": "/primary-market-posters/recovered-0877888fbbb96f25.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2095,7 +2243,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmX6ztLSzfxa72JnyDrcHEkaeYcbfCmoNZeFedzexbf9Rc.png",
+    "previewImage": "/primary-market-posters/recovered-2135e76ba42d1e86.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2106,7 +2256,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmZA41waP2uLdHW1m8ufmkERqrqDFyLSQJaaimuZJSXQSF.png",
+    "previewImage": "/primary-market-posters/recovered-cffb0417d1b862a6.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2117,7 +2269,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmWFgVLEva5fxVBapWcuev8TdwjnV99UdvSknFk3DW3SaC.png",
+    "previewImage": "/primary-market-posters/recovered-f83f8a52a59a3899.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2128,7 +2282,9 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmeYHGder2s5HvccyqutUcT7tPg98fXfM2sXmnGo7cmjZW.png",
+    "previewImage": "/primary-market-posters/recovered-a36fe09071f32c66.webp"
   },
   {
     "market": "Transient / sky-bones",
@@ -2139,6 +2295,8 @@
     "editions": "1/1/203",
     "available": "1",
     "chain": "Ethereum",
-    "location": "https://sky-bones.bardionson.com/marketplace"
+    "location": "https://sky-bones.bardionson.com/marketplace",
+    "image": "https://tck2waesevlrpoxb.public.blob.vercel-storage.com/cached-images/QmWMsiruFgR1qyLdEXPYffb6XZ1cPoKN7f46wGUDEzPQpy.png",
+    "previewImage": "/primary-market-posters/recovered-563f75f7f752881d.webp"
   }
 ]

@@ -25,7 +25,7 @@ export default function PrimaryWorksGrid() {
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-primary/10 to-transparent">
-                    <span className="text-4xl opacity-20 font-bold">{work.title.substring(0, 2)}</span>
+                    <span className="text-sm text-white/60">Preview unavailable</span>
                   </div>
                 )}
               </div>
