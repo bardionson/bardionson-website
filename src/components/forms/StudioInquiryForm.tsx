@@ -5,6 +5,7 @@ import { STUDIO_EMAIL } from "@/lib/site";
 
 interface StudioInquiryFormProps {
   defaultTopic?: string;
+  defaultMessage?: string;
   topicOptions?: string[];
   heading?: string;
   description?: string;
@@ -13,6 +14,7 @@ interface StudioInquiryFormProps {
 
 export function StudioInquiryForm({
   defaultTopic = "Studio Inquiry",
+  defaultMessage = "",
   topicOptions,
   heading = "Send a studio inquiry",
   description = "Ask about artwork availability, prints, shipping, or commissions.",
@@ -21,7 +23,7 @@ export function StudioInquiryForm({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState(topicOptions?.[0] || defaultTopic);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(defaultMessage);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "sent" | "fallback" | "error">("idle");
   const [errorText, setErrorText] = useState("");

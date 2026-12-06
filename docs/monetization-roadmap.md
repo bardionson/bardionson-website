@@ -152,3 +152,54 @@ You already published the 501 Fountain works under an open remix license (`/remi
 - **Northern VA / DC / MD local corridor**: Zero-freight driveable events (AI conferences, embassies, corporate galas, association summits).
 - **Venue open houses**: Showcase at 1–2 upscale event centers in exchange for *Preferred Experiential Vendor* listing.
 - **Corporate art consultants & experiential agencies**: Share `/installations` and the hardware spec sheet PDF.
+
+
+---
+
+## 8. Shared Inventory & Cross-Site Checkout Guide (Cart-Ready)
+
+All specialty sites (`spiral-bardionson.superrare.com`, `sage-66.sageanomaly.com`, `fountain-art.com`, `inthesky.art`, `bardsfreakyfaces.com`) share one central catalog and Stripe inventory anchored at `bardionson.art`.
+
+### 1. Cross-Site Handoff Link Pattern
+
+From any specialty site (for example the **Q7 Entity Display Scope** device selector on `spiral-bardionson.superrare.com/?view=device` or `sage-66.sageanomaly.com/gallery?view=device`), route card/Apple Pay buyers to `bardionson.art` with query parameters:
+
+```text
+https://bardionson.art/collect/q7-entity-display-scope?from=spiral-bardionson&item=Scope-07&return=https://spiral-bardionson.superrare.com/?view=device
+```
+
+Supported parameters:
+- `from`: referring site slug (`spiral-bardionson`, `sage-66`, `fountain-art`, `inthesky`, `bardsfreakyfaces`, `soul-scroll`)
+- `item`: selected unit, edition, or scope number (e.g., `Scope-07`) — shown in the arrival banner, appended to Stripe's `client_reference_id`, and pre-filled into the inline Studio Inquiry form
+- `return`: trusted `https://` URL on your artist/SuperRare domains for the `"← Return"` link
+
+### 2. Shared Inventory JSON Endpoint (CORS-Enabled)
+
+Any satellite site can fetch live status, price, SuperRare link, and card checkout URL for one SKU or the entire physical catalog:
+
+- Full shared catalog: `GET https://bardionson.art/api/store/inventory`
+- Single SKU lookup: `GET https://bardionson.art/api/store/inventory?sku=q7-display-scope`
+
+### 3. Same Stripe Products/Prices for Payment Links Today & Shopping Cart Tomorrow
+
+Create one Stripe **Product + Price** per SKU in the Stripe Dashboard (with Stripe Tax enabled), then wire **either or both** in Vercel Environment Variables:
+
+- **Option A — Immediate Stripe Payment Links (No secret key needed)**
+  Set any Payment Link URL in Vercel (configure Stripe's after-payment confirmation redirect to `https://bardionson.art/collect/thank-you`):
+  - `NEXT_PUBLIC_STRIPE_LINK_Q7_SCOPE` (for `q7-display-scope`, $550)
+  - `NEXT_PUBLIC_STRIPE_LINK_FOUNTAIN_405` (for `fountain-405`, $4,000)
+  - `NEXT_PUBLIC_STRIPE_LINK_FACES_CLOUD` (for `faces-in-the-cloud`, $2,400)
+  - `NEXT_PUBLIC_STRIPE_LINK_BONES_SKY` (for `bones-in-the-sky`)
+
+- **Option B — Multi-Item Cart-Ready Checkout Sessions (`/api/checkout`)**
+  Using the **exact same Stripe Products/Prices** created above:
+  1. Set `STRIPE_SECRET_KEY` (`sk_live_...`) in Vercel.
+  2. Set `STRIPE_PRICE_<SKU_UPPERCASED>` in Vercel (for example, `STRIPE_PRICE_Q7_DISPLAY_SCOPE=price_...`).
+  3. `/api/checkout` automatically enables `automatic_tax[enabled]=true` and shipping address collection, and `WorkPurchasePanel` automatically switches to Checkout Sessions when both `STRIPE_SECRET_KEY` and `STRIPE_PRICE_<SKU>` are present.
+
+### 4. Three-Step Upgrade Path to Turn On a Multi-Item Shopping Cart Later
+
+When you are ready to let collectors combine Q7 Scope + Instax Proof Sets + Prints in one bag:
+1. Wrap the root layout in a lightweight `CartProvider` storing `CartItem[]` (`src/lib/commerce.ts`) in `localStorage` under `COMMERCE_CONFIG.cartStorageKey`.
+2. Add an `"Add to Cart"` button alongside `"Buy Now"` and a slide-over cart drawer that `POST`s the selected `{ sku, quantity, note }[]` array directly to the existing `/api/checkout` endpoint.
+3. Flip `NEXT_PUBLIC_ENABLE_CART=true` in Vercel.

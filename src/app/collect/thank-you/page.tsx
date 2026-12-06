@@ -20,8 +20,9 @@ export default function CollectThankYouPage() {
           Thank you for collecting
         </h1>
         <p className="text-base sm:text-lg text-white/75 leading-relaxed mb-8">
-          Your order is confirmed. Bård Ionson Studio will follow up by email with tracking,
-          edition details, or provenance notes once your work is prepared for shipment.
+          Your order is confirmed. Stripe has sent an email receipt with itemized tax and shipping
+          details, and Bård Ionson Studio will follow up by email with tracking, edition details, or
+          provenance notes once your work is prepared for shipment.
         </p>
         <p className="text-sm text-white/55 mb-8">
           Questions about delivery or framing? Email{" "}
