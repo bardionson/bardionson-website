@@ -1,4 +1,5 @@
 import { FRANCISCO_CAROLINUM_GALLERY_URL } from "@/lib/site";
+import { alternateFires } from "@/app/process/painting-with-fire/media";
 
 export type PracticeTag =
   | "AI & GAN"
@@ -23,6 +24,7 @@ export interface PortfolioWork {
   link: string;
   platform: string;
   image: string;
+  imageAlt?: string;
   video?: string;
   collectionLink?: { label: string; href: string };
   ctaLabel?: string;
@@ -104,7 +106,8 @@ export const portfolioWorks: PortfolioWork[] = [
       "Part I of The Simulation Trilogy. Vintage DCGAN, Pix2Pix, and StyleGAN models return to paint fire—tracing the medium’s history from 64px epochs to Alternate Fires, held in the Francisco Carolinum Museum collection.",
     link: "/process/painting-with-fire",
     platform: "Francisco Carolinum Collection · Sovrn",
-    image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/sg3-seed.png",
+    image: alternateFires.src,
+    imageAlt: alternateFires.alt,
     ctaLabel: "Read the case study",
     secondaryLink: { label: "Original GAN timeline", href: "/projects/painting-with-fire" },
     collectionLink: { label: "Francisco Carolinum collection at Sovrn", href: FRANCISCO_CAROLINUM_GALLERY_URL },

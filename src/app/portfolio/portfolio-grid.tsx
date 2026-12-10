@@ -107,7 +107,7 @@ export default function PortfolioGrid({ works }: { works: PortfolioWork[] }) {
               ) : work.image ? (
                 <Image
                   src={work.image}
-                  alt={work.title}
+                  alt={work.imageAlt ?? work.title}
                   fill
                   unoptimized={work.image.endsWith(".svg") || work.image.endsWith(".gif")}
                   className={`${

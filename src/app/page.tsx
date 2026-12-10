@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { MuseumCollectionCredits } from "@/components/ArtistProfile";
+import { alternateFires } from "@/app/process/painting-with-fire/media";
 import { FRANCISCO_CAROLINUM_GALLERY_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -514,6 +515,16 @@ export default function Home() {
           <div className="glassmorphism rounded-2xl p-6 text-center">
             <h3 className="font-bold">Francisco Carolinum Museum</h3>
             <p className="text-sm text-white/50 mt-1">Museum, Linz</p>
+            <Link href="/process/painting-with-fire#alternate-fires" aria-label="Read about Alternate Fires" className="mx-auto mt-3 block max-w-[11rem] overflow-hidden rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+              <Image
+                src={alternateFires.src}
+                alt={alternateFires.alt}
+                width={alternateFires.width}
+                height={alternateFires.height}
+                sizes="176px"
+                className="h-auto w-full"
+              />
+            </Link>
             <p className="text-xs text-white/60 mt-1 italic">Alternate Fires (Painting with Fire)</p>
             <a href={FRANCISCO_CAROLINUM_GALLERY_URL} className="mt-3 block text-sm text-primary underline underline-offset-4 hover:text-white">View the Sovrn gallery</a>
             <a href="https://x.com/ooeculture/status/2000913855791149466" target="_blank" rel="noreferrer" className="mt-2 block text-xs text-white/65 underline underline-offset-4 hover:text-white">Museum announcement</a>

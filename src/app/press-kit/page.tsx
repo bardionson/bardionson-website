@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { alternateFires } from "@/app/process/painting-with-fire/media";
 import { FRANCISCO_CAROLINUM_GALLERY_URL, STUDIO_EMAIL, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -185,7 +186,21 @@ export default function PressKitPage() {
           <h2 id="provenance-honors-title" className="text-2xl font-serif mb-5">Permanent Collections</h2>
           <ul className="space-y-4 text-sm text-white/75 leading-relaxed">
             <li><strong className="text-white">Bodleian Libraries, University of Oxford</strong> — <em>Battledore</em> (2019), first NFT to enter the Weston Library collection (with physical artifact).</li>
-            <li><strong className="text-white">Francisco Carolinum Museum, Linz</strong> — <em>Alternate Fires</em>, from <em>Painting with Fire</em> (exhibited in <em>3 Blockchains, One Collection</em>, 2026–27). <a href={FRANCISCO_CAROLINUM_GALLERY_URL} className="text-primary underline underline-offset-4 hover:text-white">View the Sovrn gallery</a>.</li>
+            <li className="flex items-start gap-4">
+              <div>
+                <strong className="text-white">Francisco Carolinum Museum, Linz</strong> — <em>Alternate Fires</em>, from <em>Painting with Fire</em> (exhibited in <em>3 Blockchains, One Collection</em>, 2026–27). <a href={FRANCISCO_CAROLINUM_GALLERY_URL} className="text-primary underline underline-offset-4 hover:text-white">View the Sovrn gallery</a>.
+              </div>
+              <Link href="/process/painting-with-fire#alternate-fires" aria-label="Read about Alternate Fires" className="w-20 shrink-0 overflow-hidden rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:w-24">
+                <Image
+                  src={alternateFires.src}
+                  alt={alternateFires.alt}
+                  width={alternateFires.width}
+                  height={alternateFires.height}
+                  sizes="(min-width: 640px) 96px, 80px"
+                  className="h-auto w-full"
+                />
+              </Link>
+            </li>
             <li><strong className="text-white">Museum of Crypto Art (MoCA)</strong> — Paris &amp; New York Permanent Collections.</li>
             <li><strong className="text-white">MoCDA</strong> — Museum of Contemporary Digital Art.</li>
           </ul>
