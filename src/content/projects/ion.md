@@ -25,4 +25,6 @@ The art was hand sketched, scanned and traced into vector lines and then compose
 
 ![WANT](https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/projects/ion/wantFaceStill.jpg)
 
-https://vimeo.com/645620796
+<iframe src="https://player.vimeo.com/video/645620796?app_id=122963&amp;dnt=1" title="Need In Progress on Vimeo" width="240" height="320" style="display:block;width:100%;max-width:360px;height:auto;aspect-ratio:240/320;border:0;border-radius:0.75rem" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+
+[Watch Need In Progress on Vimeo](https://vimeo.com/645620796)

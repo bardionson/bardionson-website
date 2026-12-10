@@ -20,4 +20,6 @@ Artists description of the art piece.
 
 SAGE Anomaly Redux appeared at CADAF 2020 online during the COVID virus world shutdown. Scheduled for Paris France the fair was moved to an online platform.
 
-https://vimeo.com/435796803
+<iframe src="https://player.vimeo.com/video/435796803?app_id=122963&amp;dnt=1" title="Artwork Booth at CADAF Online 2020 on Vimeo" width="384" height="240" style="display:block;width:100%;max-width:768px;height:auto;aspect-ratio:384/240;border:0;border-radius:0.75rem" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+
+[Watch the CADAF Online 2020 booth on Vimeo](https://vimeo.com/435796803)
