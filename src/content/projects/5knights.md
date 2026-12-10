@@ -3,7 +3,7 @@ title: Knights of the Apocalypse
 date: '2022-01-01'
 ---
 
-NFT Art / Cryptoart to be released at Cryptoart Revolution in Paris France Dec 15-16th the new KnownOrigin Collection [Knights Of The Apocalypse](https://knownorigin.io/collections/bard-ionson/knights-of-the-apocalypse). 
+NFT Art / Cryptoart to be released at Cryptoart Revolution in Paris France Dec 15-16th the new KnownOrigin collection *Knights of the Apocalypse*.
 
 You can see more about how I made these art pieces at The Making of [Knights of the Apocalypse](http://bardionson.com/making-of-knights-of-the-apocalypse-gas-masks/).
 
@@ -47,7 +47,7 @@ And when he opened the fourth seal, I heard the voice of the fourth living creat
 
 https://vimeo.com/479635045
 
-Come find these NFT art on [KnownOrigin](https://knownorigin.io/collections/bard-ionson/knights-of-the-apocalypse) and in Paris at 5 Rue Saint-Merri.
+View [Five Knights of the Apocalypse](https://originknown.io/asset/0xabb3738f04dc2ec20f4ae4462c3d069d02ae045b/4577000) and [The Knights of the Apocalypse Sequence](https://originknown.io/asset/0xabb3738f04dc2ec20f4ae4462c3d069d02ae045b/4603000) in the restored OriginKnown archive. [Browse all of my KnownOrigin works](https://originknown.io/artist/0x01cb023186cab05220554ee75b4d69921dd051f1).
 
 Read about how I made [Knights of the Apocalypse](http://bardionson.com/making-of-knights-of-the-apocalypse-gas-masks/).
 

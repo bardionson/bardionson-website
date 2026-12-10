@@ -124,10 +124,9 @@ export default function PortfolioPage() {
                     </div>
                 </section>
 
-                {/* Galleries */}
-                <div className="mt-20 pt-12 border-t border-white/10">
-                    <h2 className="text-2xl font-bold mb-8">Galleries</h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <section id="galleries" aria-labelledby="galleries-title" className="mt-20 pt-12 border-t border-white/10 scroll-mt-24">
+                    <h2 id="galleries-title" className="text-2xl font-bold mb-8">Galleries</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         <a href="https://www.raster.art/artist/bard-ionson" target="_blank" rel="noreferrer" className="glassmorphism rounded-2xl p-8 hover:border-primary/40 transition-all group">
                             <h3 className="text-xl font-bold group-hover:text-primary transition-colors mb-2">Raster Gallery</h3>
                             <p className="text-white/50 text-sm leading-relaxed">Selected works represented at Raster, a leading crypto art gallery.</p>
@@ -138,8 +137,13 @@ export default function PortfolioPage() {
                             <p className="text-white/50 text-sm leading-relaxed">Original works since 2018 — one of the earliest artists on the platform.</p>
                             <span className="inline-block mt-4 text-primary text-sm">superrare.com →</span>
                         </a>
+                        <a href="https://originknown.io/artist/0x01cb023186cab05220554ee75b4d69921dd051f1" target="_blank" rel="noreferrer" className="glassmorphism rounded-2xl p-8 hover:border-primary/40 transition-all group">
+                            <h3 className="text-xl font-bold group-hover:text-primary transition-colors mb-2">KnownOrigin Archive</h3>
+                            <p className="text-white/50 text-sm leading-relaxed">Browse Bård Ionson’s works from the original KnownOrigin marketplace in the restored OriginKnown archive.</p>
+                            <span className="inline-block mt-4 text-primary text-sm">originknown.io →</span>
+                        </a>
                     </div>
-                </div>
+                </section>
             </div>
         </div>
     );
