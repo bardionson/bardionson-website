@@ -113,6 +113,7 @@ export const works: Work[] = [
     slug: "five-knights-of-the-apocalypse",
     title: "Five Knights of the Apocalypse",
     medium: "Unframed canvas print",
+    dimensions: "3.3 m wide × 0.7 m tall",
     status: "By inquiry",
     availability: "inquiry_only",
     shippingMode: "studio_quote",
