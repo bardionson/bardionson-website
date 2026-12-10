@@ -4,7 +4,7 @@ import { portfolioWorks } from "@/app/portfolio/works";
 import { getAllExhibitions } from "@/lib/exhibitions";
 import { getAllArticles } from "@/lib/markdown";
 import { PROJECT_MICROSITES } from "@/lib/microsites";
-import { SITE_URL, STUDIO_EMAIL, absoluteUrl } from "@/lib/site";
+import { FRANCISCO_CAROLINUM_GALLERY_URL, SITE_URL, STUDIO_EMAIL, absoluteUrl } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -28,7 +28,7 @@ export async function GET() {
     "",
     "## Permanent Museum Collections",
     "- **Bodleian Libraries, University of Oxford**: *Battledore* (2019), first NFT to enter the Weston Library collection (with physical artifact).",
-    "- **Francisco Carolinum Museum, Linz, Austria**: *Alternate Fires* (from *Painting with Fire*).",
+    `- **Francisco Carolinum Museum, Linz, Austria**: *Alternate Fires* (from *Painting with Fire*). [Sovrn gallery](${FRANCISCO_CAROLINUM_GALLERY_URL}).`,
     "- **Museum of Crypto Art (MoCA)** & **Museum of Contemporary Digital Art (MoCDA)**: Selected works.",
     "",
     "## Honors & Awards",

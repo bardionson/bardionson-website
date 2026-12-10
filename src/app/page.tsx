@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { MuseumCollectionCredits } from "@/components/ArtistProfile";
+import { FRANCISCO_CAROLINUM_GALLERY_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Bård Ionson — Fine Digital Art",
@@ -510,11 +511,13 @@ export default function Home() {
             <p className="text-sm text-white/50 mt-1">Oxford University</p>
             <p className="text-xs text-white/30 mt-1 italic">Battledore</p>
           </Link>
-          <a href="https://x.com/ooeculture/status/2000913855791149466" target="_blank" rel="noreferrer" className="glassmorphism rounded-2xl p-6 text-center hover:border-primary/50 transition-colors group">
-            <h3 className="font-bold group-hover:text-primary transition-colors">Francisco Carolinum Museum</h3>
+          <div className="glassmorphism rounded-2xl p-6 text-center">
+            <h3 className="font-bold">Francisco Carolinum Museum</h3>
             <p className="text-sm text-white/50 mt-1">Museum, Linz</p>
-            <p className="text-xs text-white/30 mt-1 italic">Alternate Fires (Painting with Fire)</p>
-          </a>
+            <p className="text-xs text-white/60 mt-1 italic">Alternate Fires (Painting with Fire)</p>
+            <a href={FRANCISCO_CAROLINUM_GALLERY_URL} className="mt-3 block text-sm text-primary underline underline-offset-4 hover:text-white">View the Sovrn gallery</a>
+            <a href="https://x.com/ooeculture/status/2000913855791149466" target="_blank" rel="noreferrer" className="mt-2 block text-xs text-white/65 underline underline-offset-4 hover:text-white">Museum announcement</a>
+          </div>
           <a href="https://www.cryptovoxels.com/play?coords=E@148W,125N" target="_blank" rel="noreferrer" className="glassmorphism rounded-2xl p-6 text-center hover:border-primary/50 transition-colors group">
             <h3 className="font-bold group-hover:text-primary transition-colors">Museum of Crypto Art</h3>
             <p className="text-sm text-white/50 mt-1">Paris MoCA</p>

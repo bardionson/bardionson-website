@@ -1,3 +1,5 @@
+import { FRANCISCO_CAROLINUM_GALLERY_URL } from "@/lib/site";
+
 export type PracticeTag =
   | "AI & GAN"
   | "Photography & Film"
@@ -22,7 +24,7 @@ export interface PortfolioWork {
   platform: string;
   image: string;
   video?: string;
-  collectionLink?: string;
+  collectionLink?: { label: string; href: string };
   ctaLabel?: string;
   secondaryLink?: { label: string; href: string };
   tags: PracticeTag[];
@@ -105,6 +107,7 @@ export const portfolioWorks: PortfolioWork[] = [
     image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/art/sg3-seed.png",
     ctaLabel: "Read the case study",
     secondaryLink: { label: "Original GAN timeline", href: "/projects/painting-with-fire" },
+    collectionLink: { label: "Francisco Carolinum collection at Sovrn", href: FRANCISCO_CAROLINUM_GALLERY_URL },
     tags: ["AI & GAN", "On-Chain & Code"],
     passage: "Oscilloscope & Video Sources → Legacy GANs → Museum Archive",
     featured: true,
@@ -118,7 +121,7 @@ export const portfolioWorks: PortfolioWork[] = [
     image: "/collect-art/fountain-framed.jpg",
     ctaLabel: "View the framed Polaroid",
     secondaryLink: { label: "Read the remix license", href: "/remixLicense1.html" },
-    collectionLink: "https://fountain-art.com/",
+    collectionLink: { label: "Explore all 501 Fountain works", href: "https://fountain-art.com/" },
     tags: ["AI & GAN", "Photography & Film", "Physical Print & Object", "On-Chain & Code"],
     passage: "GAN Output → 20×24 Large-Format Polaroid → UV-Framed Original",
     featured: true,

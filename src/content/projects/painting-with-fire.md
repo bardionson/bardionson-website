@@ -9,6 +9,8 @@ Painting With Fire: A History In GANs by Bård Ionson
 
 ## [sovrn curated](https://www.sovrn.art/curated/painting-with-fire)
 
+*Alternate Fires* from this series is in the permanent collection of the Francisco Carolinum in Linz. [View the museum’s Sovrn gallery](https://www.sovrn.art/collections/fransisco-carolinum/).
+
 #### [OpenSea](https://opensea.io/collection/painting-with-fire-a-history-in-gans-by-bard-ionso)
 
 #### [Rarible](https://rarible.com/painting-with-fire-a-history-in-gans-by-bard-ionso/items)

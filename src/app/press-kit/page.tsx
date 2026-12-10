@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { STUDIO_EMAIL, absoluteUrl } from "@/lib/site";
+import { FRANCISCO_CAROLINUM_GALLERY_URL, STUDIO_EMAIL, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Press Kit & Jury Dossier | Bård Ionson",
@@ -155,7 +155,7 @@ export default function PressKitPage() {
             code, painting, and custom electronic installations. Drawn toward oscilloscope and electronic art after encountering Nam June Paik’s
             <em> Internet Dwellers</em> around 2012, he trained his first neural network on his own oscilloscope work in 2018 and became an early
             SuperRare and Art Blocks artist. His works are held in the permanent collections of the Bodleian Libraries at the University of Oxford
-            (<em>Battledore</em>, the library’s first NFT) and the Francisco Carolinum Museum in Linz, Austria (<em>Alternate Fires</em>). In 2026,
+            (<em>Battledore</em>, the library’s first NFT) and the Francisco Carolinum Museum in Linz, Austria (<a href={FRANCISCO_CAROLINUM_GALLERY_URL} className="underline underline-offset-4 hover:text-white"><em>Alternate Fires</em></a>). In 2026,
             Bård and Jennifer Ionson were named among 25 finalists from nearly 2,000 applications for the inaugural .ART Award for their interactive
             installation <em>Balloons In The Sky</em>.
           </p>
@@ -185,7 +185,7 @@ export default function PressKitPage() {
           <h2 id="provenance-honors-title" className="text-2xl font-serif mb-5">Permanent Collections</h2>
           <ul className="space-y-4 text-sm text-white/75 leading-relaxed">
             <li><strong className="text-white">Bodleian Libraries, University of Oxford</strong> — <em>Battledore</em> (2019), first NFT to enter the Weston Library collection (with physical artifact).</li>
-            <li><strong className="text-white">Francisco Carolinum Museum, Linz</strong> — <em>Alternate Fires</em>, from <em>Painting with Fire</em> (exhibited in <em>3 Blockchains, One Collection</em>, 2026–27).</li>
+            <li><strong className="text-white">Francisco Carolinum Museum, Linz</strong> — <em>Alternate Fires</em>, from <em>Painting with Fire</em> (exhibited in <em>3 Blockchains, One Collection</em>, 2026–27). <a href={FRANCISCO_CAROLINUM_GALLERY_URL} className="text-primary underline underline-offset-4 hover:text-white">View the Sovrn gallery</a>.</li>
             <li><strong className="text-white">Museum of Crypto Art (MoCA)</strong> — Paris &amp; New York Permanent Collections.</li>
             <li><strong className="text-white">MoCDA</strong> — Museum of Contemporary Digital Art.</li>
           </ul>

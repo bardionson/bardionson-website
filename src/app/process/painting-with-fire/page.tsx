@@ -5,6 +5,7 @@ import { StudyLayout, StudySection, studyCopy, studyLink } from "../study";
 import { alternateFires, dcganTraining, hero, styleganTraining, trainingSources } from "./media";
 import { GanHistory, HistoricEventExamples } from "./history";
 import StudioCtaBand from "@/components/StudioCtaBand";
+import { FRANCISCO_CAROLINUM_GALLERY_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Painting With Fire: A History in GANs — Process | Bård Ionson",
@@ -113,7 +114,7 @@ export default function PaintingWithFireProcessPage() {
             <p>The Francisco Carolinum in Linz, Austria, acquired <em>Alternate Fires</em> in December 2023 for its permanent collection of photography and media art. It appears in <em>3 Blockchains, One Collection</em> (September 2026 to February 2027).</p>
             <ul className="space-y-2 text-base">
               <li><a href="https://www.ooekultur.at/exhibition-detail/collection-francisco-carolinum" className={studyLink}>See the Francisco Carolinum exhibition</a></li>
-              <li><a href="https://www.sovrn.art/collections/fransisco-carolinum/" className={studyLink}>See the works acquired from Sovrn Art</a></li>
+              <li><a href={FRANCISCO_CAROLINUM_GALLERY_URL} className={studyLink}>View the Francisco Carolinum collection at Sovrn Art</a></li>
             </ul>
           </div>
         </div>

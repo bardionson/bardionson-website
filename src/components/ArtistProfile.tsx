@@ -1,3 +1,5 @@
+import { FRANCISCO_CAROLINUM_GALLERY_URL } from "@/lib/site";
+
 export function ArtistStatement() {
   return (
     <section aria-labelledby="statement" className="mb-10">
@@ -23,7 +25,7 @@ export function MuseumCollectionCredits({ includeWorks = true }: { includeWorks?
       Bård Ionson’s work is held in the permanent collections of the{' '}
       <a href="https://www.prnewswire.com/news-releases/bard-ionsons-battledore-enters-bodleian-libraries-weston-library-collection-as-nft--physical-artifact-302374375.html" className="underline underline-offset-4">Bodleian Libraries at the University of Oxford</a>
       {includeWorks && <> (<em>Battledore</em>)</>} and the{' '}
-      <a href="https://www.sovrn.art/collections/fransisco-carolinum/" className="underline underline-offset-4">Francisco Carolinum Museum</a> in Linz, Austria
+      <a href={FRANCISCO_CAROLINUM_GALLERY_URL} className="underline underline-offset-4">Francisco Carolinum Museum</a> in Linz, Austria
       {includeWorks && <> (<em>Alternate Fires</em>, from <em>Painting with Fire</em>)</>}.
     </>
   );

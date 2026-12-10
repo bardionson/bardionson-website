@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { studioWorks, works } from "@/app/collect/catalog";
 import { selection } from "@/app/licensing/selection";
 import primaryWorks from "@/data/primary-works.json";
-import { SAME_AS_LINKS, SITE_NAME, SITE_URL, STUDIO_EMAIL, absoluteUrl } from "@/lib/site";
+import { FRANCISCO_CAROLINUM_GALLERY_URL, SAME_AS_LINKS, SITE_NAME, SITE_URL, STUDIO_EMAIL, absoluteUrl } from "@/lib/site";
 import { PROJECT_MICROSITES } from "@/lib/microsites";
 
 export const runtime = "nodejs";
@@ -22,7 +22,7 @@ export async function GET() {
       bio: "Generative artist and systems engineer based in Virginia creating art since 2012 and minting on-chain works since 2018.",
       permanentCollections: [
         { institution: "Bodleian Libraries, University of Oxford", work: "Battledore (2019)" },
-        { institution: "Francisco Carolinum Museum, Linz, Austria", work: "Alternate Fires (from Painting with Fire)" },
+        { institution: "Francisco Carolinum Museum, Linz, Austria", work: "Alternate Fires (from Painting with Fire)", galleryUrl: FRANCISCO_CAROLINUM_GALLERY_URL },
         { institution: "Museum of Crypto Art (MoCA)", work: "Selected works" },
         { institution: "Museum of Contemporary Digital Art (MoCDA)", work: "Selected works" },
       ],

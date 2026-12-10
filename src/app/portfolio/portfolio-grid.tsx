@@ -158,8 +158,8 @@ export default function PortfolioGrid({ works }: { works: PortfolioWork[] }) {
                 )}
                 {work.collectionLink && (
                   <WorkActionLink
-                    href={work.collectionLink}
-                    label="Explore all 501 Fountain works →"
+                    href={work.collectionLink.href}
+                    label={work.collectionLink.label + " →"}
                   />
                 )}
               </div>
