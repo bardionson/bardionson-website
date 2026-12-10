@@ -15,6 +15,12 @@ https://vimeo.com/479329386
 
 The pieces express the emotions the artist has felt living through the 2015 through the present. Humanity has endured much change and disruption due to all of the things these five knights represent. It may feel as if the world is ending. Perhaps it is just being reborn into something new. Something we can adapt to and find joy in again. Perhaps you have felt the same.
 
+## The Knights in *Tape T Is In The System*
+
+The five Knights also appear as characters in *SAGE Anomaly*, the story behind my interactive installation *Tape T Is In The System*. In the installation, visitors talk with The Entity, an AI character from the story. The Knights are part of the world The Entity draws on in those conversations, which can lead to new artworks.
+
+[Explore the Tape T project and its story](/process/tape-t-is-in-the-system#story).
+
 ## Knight of Conquest
 
 And I saw when the Lamb opened one of the seven seals, and I heard one of the four living creatures saying as with a voice of thunder, Come.And I saw, and behold, a white horse, and he that sat thereon had a bow; and there was given unto him a crown: and he came forth conquering, and to conquer.
