@@ -109,6 +109,27 @@ export const works: Work[] = [
     checkoutUrl: process.env.NEXT_PUBLIC_STRIPE_LINK_FOUNTAIN_405 || undefined,
   },
   {
+    sku: "five-knights-of-the-apocalypse",
+    slug: "five-knights-of-the-apocalypse",
+    title: "Five Knights of the Apocalypse",
+    medium: "Unframed canvas print",
+    status: "By inquiry",
+    availability: "inquiry_only",
+    shippingMode: "studio_quote",
+    originSite: "studio",
+    story:
+      "I combined the faces of people wearing gas masks with the faces of clocks. Conquest, War, Apollyon, Famine, and Plague became five witnesses to an extraordinary time. The work took shape as a digital still, a video, and this panoramic print on canvas.",
+    facts: [
+      ["Year", "2020"],
+      ["Augmented reality", "I created an Artivive layer for the five faces and the full composition."],
+    ],
+    pictures: [
+      image("five-knights-of-the-apocalypse.webp", "Digital view of the full five-panel composition of Five Knights of the Apocalypse."),
+    ],
+    source: "/projects/5knights",
+    sourceLabel: "Explore the Knights of the Apocalypse project",
+  },
+  {
     sku: "bones-in-the-sky",
     slug: "bones-in-the-sky",
     title: "Bones In The Sky",
