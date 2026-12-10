@@ -45,6 +45,15 @@ const studies = [
     methods: "Wood and metal · Twitter · Speech and printing · On-chain prayer documents",
     text: "From the wooden Twitter prayer machine to a metal blockchain installation. Follow the original build posts, photographs, testing, gallery presentation, and prayer outputs.",
   },
+  {
+    title: "Making the Knights of the Apocalypse Gas Masks",
+    href: "/news/making-of-knights-of-the-apocalypse-gas-masks",
+    credit: "Bård Ionson",
+    image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/articles/making-of-knights-of-the-apocalypse-gas-masks/gasmask1bluegreen.jpg",
+    alt: "Bård Ionson’s blue and green oscilloscope drawing of a gas mask",
+    methods: "Ink and oscilloscope drawings · StyleGAN2 · Latent walks",
+    text: "See how gas masks, clock faces, and my own drawings became training material for the morphing portraits in Knights of the Apocalypse.",
+  },
 ];
 const archive = [
   { title: "Scanning the Scanner", href: "/projects/scan", text: "Light, feedback, and the image-making device turned toward itself." },
