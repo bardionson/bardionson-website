@@ -180,6 +180,46 @@ export default function Home() {
         </div>
       </section>
 
+      <aside className="border-b border-white/10 bg-white/[0.025]" aria-labelledby="hata-callout-title">
+        <div className="container mx-auto flex max-w-6xl items-center gap-4 px-4 py-4 sm:gap-5 sm:px-6">
+          <div
+            aria-hidden="true"
+            className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl border border-primary/40 bg-black/50 text-center sm:h-16 sm:w-16"
+          >
+            <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-white">HATA</span>
+            <span className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-primary">Sealed</span>
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <p id="hata-callout-title" className="text-sm font-semibold text-white sm:text-base">
+                  Here/After The Art — Founding Collection
+                </p>
+                <span className="rounded-full border border-primary/40 bg-primary/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
+                  Sealed Time Capsule
+                </span>
+              </div>
+              <p className="mt-1 text-sm leading-relaxed text-white/65">
+                Bård Ionson is featured alongside Sasha Stiles, Yoshi Sodeoka, Osinachi, Mark Amerika, Emi Kusano, and Frederik De Wilde; his capsule remains sealed until claimed by its first witness.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-4 text-sm font-medium">
+              <Link href="/projects/hereafter-the-art" className="text-primary underline underline-offset-4 hover:text-white">
+                View sealed dossier →
+              </Link>
+              <a
+                href="https://www.hereaftertheart.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/75 underline underline-offset-4 hover:text-white"
+              >
+                Here/After The Art ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
       <section className="container mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:py-16" aria-labelledby="tape-title">
         <div>
           <p className="mb-4 text-sm font-medium text-primary">Bård Ionson · ./spiral, New York</p>

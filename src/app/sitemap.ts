@@ -31,6 +31,7 @@ const staticRoutes: Array<{
   { path: "/cv", changeFrequency: "monthly", priority: 0.8 },
   { path: "/press-kit", changeFrequency: "monthly", priority: 0.85 },
   { path: "/projects/future", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/projects/hereafter-the-art", changeFrequency: "weekly", priority: 0.85 },
   { path: "/projects/sky-bones", changeFrequency: "monthly", priority: 0.85 },
   { path: "/projects/we-are-anarchy-on-chains", changeFrequency: "monthly", priority: 0.8 },
   { path: "/soul-scroll", changeFrequency: "monthly", priority: 0.6 },
@@ -84,7 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  const dedicatedProjects = new Set(["future", "we-are-anarchy-on-chains", "sky-bones"]);
+  const dedicatedProjects = new Set(["future", "hereafter-the-art", "we-are-anarchy-on-chains", "sky-bones"]);
   for (const project of getAllProjects()) {
     if (dedicatedProjects.has(project.slug)) continue;
     const url = absoluteUrl(`/projects/${project.slug}`);
