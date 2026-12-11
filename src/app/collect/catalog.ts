@@ -125,6 +125,7 @@ export const works: Work[] = [
       ["Augmented reality", "I created an Artivive layer for the five faces and the full composition."],
     ],
     pictures: [
+      image("five-knights-of-the-apocalypse-canvas.webp", "Five Knights of the Apocalypse, photographed as a full unframed canvas print on a wall."),
       image("five-knights-of-the-apocalypse.webp", "Digital view of the full five-panel composition of Five Knights of the Apocalypse."),
     ],
     source: "/projects/5knights",

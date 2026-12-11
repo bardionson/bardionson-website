@@ -21,4 +21,5 @@ public/soul-scroll-process/* -filter -diff -merge -text
 public/spiral-exhibition/* -filter -diff -merge -text
 public/tape-q7-process/* -filter -diff -merge -text
 public/collect-art/five-knights-of-the-apocalypse.webp -filter -diff -merge -text
+public/collect-art/five-knights-of-the-apocalypse-canvas.webp -filter -diff -merge -text
 public/primary-market-posters/*.webp -filter -diff -merge -text
