@@ -55,6 +55,14 @@ export default function WorkPage({ params }: Props) {
       : undefined;
   const available = work.status !== "Sold" && work.status !== "Reserved";
   const artworkUrl = absoluteUrl(`/collect/${work.slug}`);
+  const primaryOfferUrl =
+    work.checkoutUrl ||
+    work.variants?.find((variant) => variant.checkoutUrl)?.checkoutUrl ||
+    work.store ||
+    artworkUrl;
+  const hasAnyCheckoutLink = Boolean(
+    work.checkoutUrl || work.variants?.some((variant) => Boolean(variant.checkoutUrl)),
+  );
   const sessionCheckoutReady = canCheckoutSkuViaSession(work.sku, work.stripePriceId);
   const variantSessionReadyMap = Object.fromEntries(
     (work.variants || []).map((variant) => [
@@ -80,7 +88,7 @@ export default function WorkPage({ params }: Props) {
             price: String(numericPrice),
             priceCurrency: "USD",
             availability: available ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
-            url: work.checkoutUrl || work.store || artworkUrl,
+            url: primaryOfferUrl,
             seller: { "@type": "Person", name: "Bård Ionson Studio", email: STUDIO_EMAIL },
           },
         }
@@ -88,24 +96,47 @@ export default function WorkPage({ params }: Props) {
   };
 
   const purchaseFallback = (
-    <div className="flex flex-wrap items-center gap-4">
-      {work.checkoutUrl && (
-        <a className="cta" href={work.checkoutUrl} target="_blank" rel="noreferrer">
-          Buy Now (Card / Apple Pay) ↗
-        </a>
+    <div className="space-y-4">
+      {work.variants && work.variants.some((variant) => Boolean(variant.checkoutUrl)) && (
+        <div className="space-y-2 border-t border-white/10 pt-4">
+          {work.variants.map(
+            (variant) =>
+              variant.checkoutUrl && (
+                <a
+                  key={variant.sku}
+                  href={variant.checkoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm hover:border-primary hover:bg-primary/20 transition-colors"
+                >
+                  <span className="font-medium text-white">{variant.label}</span>
+                  <span className="font-semibold text-primary shrink-0">
+                    {variant.price} · Buy Now ↗
+                  </span>
+                </a>
+              ),
+          )}
+        </div>
       )}
-      <a className={work.checkoutUrl ? "underline underline-offset-4" : "cta"} href={email}>
-        {work.store
-          ? "Order by email from the studio ↗"
-          : work.slug === "fountain-405"
-            ? "Email the studio to purchase ↗"
-            : "Email the studio to inquire ↗"}
-      </a>
-      {work.store && (
-        <a className="underline underline-offset-4" href={work.store}>
-          {work.storeLabel || "Choose a scope for SuperRare checkout"} ↗
+      <div className="flex flex-wrap items-center gap-4">
+        {work.checkoutUrl && (
+          <a className="cta" href={work.checkoutUrl} target="_blank" rel="noopener noreferrer">
+            Buy Now (Card / Apple Pay) ↗
+          </a>
+        )}
+        <a className={hasAnyCheckoutLink ? "underline underline-offset-4" : "cta"} href={email}>
+          {work.store
+            ? "Order by email from the studio ↗"
+            : work.slug === "fountain-405"
+              ? "Email the studio to purchase ↗"
+              : "Email the studio to inquire ↗"}
         </a>
-      )}
+        {work.store && (
+          <a className="underline underline-offset-4" href={work.store}>
+            {work.storeLabel || "Choose a scope for SuperRare checkout"} ↗
+          </a>
+        )}
+      </div>
     </div>
   );
 

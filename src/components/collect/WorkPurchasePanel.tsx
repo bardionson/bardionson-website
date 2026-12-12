@@ -89,7 +89,12 @@ export function WorkPurchasePanel({
   };
 
   const hasDirectPaymentLink = Boolean(work.checkoutUrl);
-  const hasPrimaryCardCheckout = sessionCheckoutReady || hasDirectPaymentLink;
+  const hasVariantCheckout = Boolean(
+    work.variants?.some(
+      (variant) => Boolean(variant.checkoutUrl) || Boolean(variantSessionReadyMap[variant.sku]),
+    ),
+  );
+  const hasPrimaryCardCheckout = sessionCheckoutReady || hasDirectPaymentLink || hasVariantCheckout;
   const storeLinkLabel = work.storeLabel || "Choose a scope for SuperRare checkout";
 
   return (
@@ -123,7 +128,7 @@ export function WorkPurchasePanel({
 
       {work.variants && work.variants.length > 0 && (
         <div className="space-y-2.5 border-t border-white/10 pt-4">
-          <p className="text-xs uppercase tracking-wider text-white/60">Available options</p>
+          <p className="text-xs uppercase tracking-wider text-white/60">Select checkout option</p>
           <div className="space-y-2">
             {work.variants.map((variant) => {
               const useSession = Boolean(variantSessionReadyMap[variant.sku]);
@@ -134,7 +139,7 @@ export function WorkPurchasePanel({
                     type="button"
                     disabled={loadingSku !== null}
                     onClick={() => startSessionCheckout(variant.sku)}
-                    className="w-full flex items-center justify-between gap-4 rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-sm hover:border-primary transition-colors text-left disabled:opacity-60"
+                    className="w-full flex items-center justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm hover:border-primary hover:bg-primary/20 transition-colors text-left disabled:opacity-60"
                   >
                     <span className="font-medium text-white">{variant.label}</span>
                     <span className="font-semibold text-primary shrink-0">
@@ -145,13 +150,18 @@ export function WorkPurchasePanel({
               }
 
               if (variant.checkoutUrl) {
+                const variantStripeRef = buildStripeClientReferenceId(
+                  fromRaw,
+                  selectedItem,
+                  variant.sku,
+                );
                 return (
                   <a
                     key={variant.sku}
-                    href={appendStripeReference(variant.checkoutUrl, stripeRef)}
+                    href={appendStripeReference(variant.checkoutUrl, variantStripeRef)}
                     target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-between gap-4 rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-sm hover:border-primary transition-colors"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm hover:border-primary hover:bg-primary/20 transition-colors"
                   >
                     <span className="font-medium text-white">{variant.label}</span>
                     <span className="font-semibold text-primary shrink-0">
@@ -176,27 +186,28 @@ export function WorkPurchasePanel({
       )}
 
       <div className="flex flex-wrap items-center gap-4">
-        {sessionCheckoutReady ? (
-          <button
-            type="button"
-            disabled={loadingSku !== null}
-            onClick={() => startSessionCheckout(work.sku)}
-            className="cta disabled:opacity-60"
-          >
-            {loadingSku === work.sku ? "Redirecting to Stripe..." : "Buy Now (Card / Apple Pay) →"}
-          </button>
-        ) : (
-          work.checkoutUrl && (
-            <a
-              className="cta"
-              href={appendStripeReference(work.checkoutUrl, stripeRef)}
-              target="_blank"
-              rel="noreferrer"
+        {!hasVariantCheckout &&
+          (sessionCheckoutReady ? (
+            <button
+              type="button"
+              disabled={loadingSku !== null}
+              onClick={() => startSessionCheckout(work.sku)}
+              className="cta disabled:opacity-60"
             >
-              Buy Now (Card / Apple Pay) ↗
-            </a>
-          )
-        )}
+              {loadingSku === work.sku ? "Redirecting to Stripe..." : "Buy Now (Card / Apple Pay) →"}
+            </button>
+          ) : (
+            work.checkoutUrl && (
+              <a
+                className="cta"
+                href={appendStripeReference(work.checkoutUrl, stripeRef)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buy Now (Card / Apple Pay) ↗
+              </a>
+            )
+          ))}
 
         <a className={hasPrimaryCardCheckout ? "underline underline-offset-4" : "cta"} href={contextualEmailHref}>
           {work.store

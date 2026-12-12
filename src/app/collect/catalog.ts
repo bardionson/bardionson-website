@@ -173,6 +173,10 @@ export const works: Work[] = [
         "Ordering",
         "Complete card or Apple Pay checkout here on bardionson.art, email the studio for a direct shipping quote, or choose a numbered device via SuperRare (spiral-bardionson.superrare.com / sage-66.sageanomaly.com).",
       ],
+      [
+        "International orders",
+        "Ships with a US USB-C power plug (works with any standard USB-C power adapter). International buyers are responsible for any local import duties or VAT.",
+      ],
     ],
     pictures: [
       image("scope.jpg", "Q7 Entity Display Scope."),
@@ -182,7 +186,31 @@ export const works: Work[] = [
     sourceLabel: "How the Display Scope developed",
     store: "https://spiral-bardionson.superrare.com/?view=device",
     storeLabel: "Choose a numbered scope for SuperRare checkout",
-    checkoutUrl: process.env.NEXT_PUBLIC_STRIPE_LINK_Q7_SCOPE || undefined,
+    variants: [
+      {
+        sku: "q7-display-scope-us",
+        label: "United States Shipping (Card / Apple Pay)",
+        price: "$550 USD + US shipping",
+        unitAmountCents: 55000,
+        currency: "USD",
+        availability: "in_stock",
+        checkoutUrl:
+          process.env.NEXT_PUBLIC_STRIPE_LINK_Q7_SCOPE_US ||
+          process.env.NEXT_PUBLIC_STRIPE_LINK_Q7_SCOPE ||
+          "https://buy.stripe.com/3cI14o2960bE3HKdJm8N201",
+      },
+      {
+        sku: "q7-display-scope-intl",
+        label: "International Shipping (Card / Apple Pay)",
+        price: "$550 USD + intl shipping",
+        unitAmountCents: 55000,
+        currency: "USD",
+        availability: "in_stock",
+        checkoutUrl:
+          process.env.NEXT_PUBLIC_STRIPE_LINK_Q7_SCOPE_INTL ||
+          "https://buy.stripe.com/fZufZi00YcYqceggVy8N200",
+      },
+    ],
   },
 ];
 export const studioWorks = [

@@ -43,7 +43,8 @@ In **Vercel → Project Settings → Environment Variables**, add the variables 
    https://bardionson.art/collect/thank-you
    ```
 4. Add the `https://buy.stripe.com/...` URLs to Vercel:
-   - `NEXT_PUBLIC_STRIPE_LINK_Q7_SCOPE`
+   - `NEXT_PUBLIC_STRIPE_LINK_Q7_SCOPE_US` *(falls back to `NEXT_PUBLIC_STRIPE_LINK_Q7_SCOPE` if set)*
+   - `NEXT_PUBLIC_STRIPE_LINK_Q7_SCOPE_INTL`
    - `NEXT_PUBLIC_STRIPE_LINK_FOUNTAIN_405`
    - `NEXT_PUBLIC_STRIPE_LINK_FACES_CLOUD`
    - `NEXT_PUBLIC_STRIPE_LINK_BONES_SKY`
