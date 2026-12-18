@@ -113,6 +113,7 @@ export default function PaintingWithFireProcessPage() {
             <p>A generator sizing bug changed the image into a grid of 64 small fires. The finished piece comes from epoch 101 of the 128-pixel DCGAN run. Its <em>Historic Event</em> points to Linda Dounia’s <em>Dust Is Hard to Breathe</em> (2022).</p>
             <p>The Francisco Carolinum in Linz, Austria, acquired <em>Alternate Fires</em> in December 2023 for its permanent collection of photography and media art. It appears in <em>3 Blockchains, One Collection</em> (September 2026 to February 2027).</p>
             <ul className="space-y-2 text-base">
+              <li><Link href="/exhibitions/francisco-carolinum-2026" className={studyLink}>Exhibition page: 3 Blockchains, One Collection</Link></li>
               <li><a href="https://www.ooekultur.at/exhibition-detail/collection-francisco-carolinum" className={studyLink}>See the Francisco Carolinum exhibition</a></li>
               <li><a href={FRANCISCO_CAROLINUM_GALLERY_URL} className={studyLink}>View the Francisco Carolinum collection at Sovrn Art</a></li>
             </ul>

@@ -566,7 +566,8 @@ export default function Home() {
               />
             </Link>
             <p className="text-xs text-white/60 mt-1 italic">Alternate Fires (Painting with Fire)</p>
-            <a href={FRANCISCO_CAROLINUM_GALLERY_URL} className="mt-3 block text-sm text-primary underline underline-offset-4 hover:text-white">View the Sovrn gallery</a>
+            <Link href="/exhibitions/francisco-carolinum-2026" className="mt-3 block text-sm text-primary underline underline-offset-4 hover:text-white">Current exhibition (2026–27)</Link>
+            <a href={FRANCISCO_CAROLINUM_GALLERY_URL} className="mt-2 block text-sm text-primary underline underline-offset-4 hover:text-white">View the Sovrn gallery</a>
             <a href="https://x.com/ooeculture/status/2000913855791149466" target="_blank" rel="noreferrer" className="mt-2 block text-xs text-white/65 underline underline-offset-4 hover:text-white">Museum announcement</a>
           </div>
           <a href="https://www.cryptovoxels.com/play?coords=E@148W,125N" target="_blank" rel="noreferrer" className="glassmorphism rounded-2xl p-6 text-center hover:border-primary/50 transition-colors group">

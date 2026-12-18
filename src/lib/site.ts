@@ -4,6 +4,7 @@ export const SITE_URL = "https://bardionson.art";
 export const SITE_NAME = "Bård Ionson";
 export const STUDIO_EMAIL = "Bard@bardIonson.com";
 export const FRANCISCO_CAROLINUM_GALLERY_URL = "https://www.sovrn.art/collections/fransisco-carolinum/";
+export const FRANCISCO_CAROLINUM_EXHIBITION_URL = "https://www.ooekultur.at/exhibition-detail/collection-francisco-carolinum";
 export const DEFAULT_OG_IMAGE =
   "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/1778794988036-Digital-Anomaly.jpg";
 

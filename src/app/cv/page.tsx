@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MuseumCollectionCredits } from "@/components/ArtistProfile";
-import { FRANCISCO_CAROLINUM_GALLERY_URL } from "@/lib/site";
+import { FRANCISCO_CAROLINUM_EXHIBITION_URL, FRANCISCO_CAROLINUM_GALLERY_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
     title: "Curriculum Vitae | Bård Ionson",
@@ -21,8 +22,22 @@ export default function CVPage() {
         { year: "2019", title: "ARTificial", venue: "Bull Run Library, Manassas, Va." },
     ];
 
-    const selectedExhibitions = [
-        { year: "2026–27", title: "Alternate Fires (from Painting with Fire)", venue: "3 Blockchains, One Collection, Francisco Carolinum, Linz, Austria", galleryUrl: FRANCISCO_CAROLINUM_GALLERY_URL },
+    const selectedExhibitions: Array<{
+        year: string;
+        title: string;
+        venue: string;
+        exhibitionPath?: string;
+        museumUrl?: string;
+        galleryUrl?: string;
+    }> = [
+        {
+            year: "2026–27",
+            title: "Alternate Fires (from Painting with Fire)",
+            venue: "Collection Francisco Carolinum — 3 Blockchains, One Collection, Francisco Carolinum, Linz, Austria (September 9, 2026 – February 7, 2027)",
+            exhibitionPath: "/exhibitions/francisco-carolinum-2026",
+            museumUrl: FRANCISCO_CAROLINUM_EXHIBITION_URL,
+            galleryUrl: FRANCISCO_CAROLINUM_GALLERY_URL,
+        },
         // 2026
         { year: "2026", title: "Moments Of The Unknown: Future, with Justin Aversano", venue: "OCCUPY 2, NODE, Palo Alto, California, November 27–29 and December 18–20" },
         { year: "2026", title: "Arecibo Return", venue: "CONTACT ATTEMPT, Festival der Zukunft, Deutsches Museum, Munich, Germany (July 4)" },
@@ -188,8 +203,18 @@ export default function CVPage() {
                                 <div>
                                     <p className="font-medium text-white">{ex.title}</p>
                                     <p className="text-sm text-white/50">{ex.venue}</p>
-                                    {ex.galleryUrl && (
-                                        <a href={ex.galleryUrl} className="mt-1 inline-block text-sm text-primary underline underline-offset-4 hover:text-white">View the Sovrn gallery</a>
+                                    {(ex.exhibitionPath || ex.museumUrl || ex.galleryUrl) && (
+                                        <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                                            {ex.exhibitionPath && (
+                                                <Link href={ex.exhibitionPath} className="text-primary underline underline-offset-4 hover:text-white">Exhibition page</Link>
+                                            )}
+                                            {ex.museumUrl && (
+                                                <a href={ex.museumUrl} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4 hover:text-white">Francisco Carolinum</a>
+                                            )}
+                                            {ex.galleryUrl && (
+                                                <a href={ex.galleryUrl} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4 hover:text-white">View the Sovrn gallery</a>
+                                            )}
+                                        </div>
                                     )}
                                 </div>
                             </div>

@@ -32,6 +32,15 @@ export default function ExhibitionsPage() {
             image: "/future/thrift-shop-installation.webp"
         },
         {
+            title: "Collection Francisco Carolinum — 3 Blockchains, One Collection",
+            startDate: "2026-09-09",
+            date: "September 9, 2026 – February 7, 2027",
+            venue: "Francisco Carolinum, Linz, Austria",
+            description: "Alternate Fires (from Painting With Fire) is on view in the museum’s first comprehensive presentation of its blockchain-based collection across Ethereum, Tezos, and Bitcoin. Curated by Julia Staudach.",
+            link: "/exhibitions/francisco-carolinum-2026",
+            image: "https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/cdc70c58855a6ca2788ffba478ad7c03.png"
+        },
+        {
             title: "./spiral",
             startDate: "2026-09-03",
             date: "September 3–11, 2026",
@@ -109,7 +118,7 @@ export default function ExhibitionsPage() {
         videos?: ExhibitionVideo[];
     };
 
-    const historicExhibitions = getAllExhibitions().filter(ex => !ex.mergedInto && !['node-occupy-2026', 'enter-through-the-thrift-shop-2026', 'spiral-superrare-2026', 'balloons-in-the-sky-lisbon-2026'].includes(ex.slug));
+    const historicExhibitions = getAllExhibitions().filter(ex => !ex.mergedInto && !['node-occupy-2026', 'enter-through-the-thrift-shop-2026', 'francisco-carolinum-2026', 'spiral-superrare-2026', 'balloons-in-the-sky-lisbon-2026'].includes(ex.slug));
 
     // Interleave recent selections and the restored archive in one newest-first timeline.
     const exhibitions: Exhibition[] = [
