@@ -28,7 +28,7 @@ function summarizeExhibition(content: string, venue?: string, year?: string): st
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
     const exhibition = getExhibitionBySlug(params.slug);
     if (!exhibition) return {};
-    const description = summarizeExhibition(exhibition.content, exhibition.venue, exhibition.year);
+    const description = exhibition.description || summarizeExhibition(exhibition.content, exhibition.venue, exhibition.year);
     const canonicalPath = `/exhibitions/${exhibition.mergedInto || exhibition.slug}`;
     return {
         title: `${exhibition.title} | Exhibitions | Bård Ionson`,
@@ -38,6 +38,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
             title: `${exhibition.title} | Bård Ionson`,
             description,
             url: canonicalPath,
+            ...(exhibition.image ? { images: [{ url: exhibition.image, alt: exhibition.title }] } : {}),
+        },
+        twitter: {
+            card: "summary_large_image",
+            creator: "@bardionson",
+            title: `${exhibition.title} | Bård Ionson`,
+            description,
             ...(exhibition.image ? { images: [{ url: exhibition.image, alt: exhibition.title }] } : {}),
         },
     };

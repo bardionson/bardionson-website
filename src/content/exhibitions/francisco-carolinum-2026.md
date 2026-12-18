@@ -4,6 +4,7 @@ year: '2026–27'
 startDate: '2026-09-09'
 venue: 'Francisco Carolinum, Linz, Austria'
 dateStr: 'September 9, 2026 – February 7, 2027'
+description: 'Alternate Fires (from Painting With Fire) on view at Francisco Carolinum, Linz (Sept 9, 2026 – Feb 7, 2027) in 3 Blockchains, One Collection.'
 link: 'https://www.ooekultur.at/exhibition-detail/collection-francisco-carolinum'
 image: 'https://fmxqa9jjugng70wj.public.blob.vercel-storage.com/images/nfts/cdc70c58855a6ca2788ffba478ad7c03.png'
 ---
