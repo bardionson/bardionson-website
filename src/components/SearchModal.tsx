@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Fuse from "fuse.js";
 import type { SearchItem } from "@/app/api/search/route";
@@ -70,13 +71,13 @@ export default function SearchModal() {
                 <span className="hidden lg:inline text-xs border border-white/20 rounded px-1.5 py-0.5 text-white/40">⌘K</span>
             </button>
 
-            {open && (
+            {open && createPortal(
                 <div
                     className="fixed inset-0 z-[100] flex items-start justify-center pt-24 px-4 bg-black/60 backdrop-blur-sm"
                     onClick={() => setOpen(false)}
                 >
                     <div
-                        className="w-full max-w-xl glassmorphism rounded-2xl border border-white/10 shadow-2xl overflow-hidden"
+                        className="w-full max-w-xl bg-background rounded-2xl border border-white/10 shadow-2xl overflow-hidden"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10">
@@ -117,7 +118,8 @@ export default function SearchModal() {
                             ))}
                         </div>
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
         </>
     );
