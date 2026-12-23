@@ -26,7 +26,7 @@ async function main() {
     );
     await page.getByRole("heading", { name: "The Invisible Canon." }).waitFor();
     const rows = page.locator('aside[aria-label="Artist directory"] button');
-    assert.equal(await rows.count(), 8);
+    assert.equal(await rows.count(), 11);
     await page.screenshot({
       path: path.join(output, "desktop.png"),
       fullPage: true,
@@ -48,14 +48,28 @@ async function main() {
     await page
       .getByRole("button", { name: "Documented longevity", exact: true })
       .click();
-    assert.ok((await rows.first().innerText()).includes("XCOPY"));
+    assert.ok((await rows.first().innerText()).includes("Lawrence W. Lee"));
     const year = page.getByRole("slider", { name: "Filter by event year" });
     await year.focus();
     await year.press("Home");
-    assert.equal(await year.inputValue(), "2010");
+    assert.equal(await year.inputValue(), "1976");
     assert.equal(await rows.count(), 1);
     await year.press("End");
-    assert.equal(await rows.count(), 8);
+    assert.equal(await rows.count(), 11);
+    await page
+      .getByRole("button", { name: "Worth Revisiting", exact: true })
+      .click();
+    assert.equal(await rows.count(), 3);
+    await rows.filter({ hasText: "Lawrence W. Lee" }).click();
+    await page.getByText("First solo exhibition", { exact: true }).waitFor();
+    await page.getByRole("link", { name: "Profile" }).click();
+    await page.waitForURL("**/research/artists/lawrence-lee");
+    await page
+      .getByRole("heading", { name: "Lawrence W. Lee", exact: true })
+      .waitFor();
+    await page.goto(
+      process.env.RESEARCH_URL || "http://localhost:3099/research",
+    );
     await page
       .getByRole("button", { name: "Artist directory", exact: true })
       .click();

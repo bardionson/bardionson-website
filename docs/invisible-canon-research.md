@@ -1,12 +1,12 @@
 # Invisible Canon public research preview
 
-Route: /research. Eight intentionally selected artists; this is not a representative sample or a predictive ranking.
+Route: /research. Eleven artist dossiers, including three editorial selections under Worth Revisiting.
 
 ## Data and editorial workflow
 
 src/lib/research/data.ts contains sources, relationships, career records, exhibition memberships and institutional contexts. Source-checked means the inspected source supports the stated record, not that the source is independent. Artist-reported claims retain that label. Add sources and specific records together. Do not derive ownership from a roster or continuous productivity from a career span. Keep event date separate from page publication and source-check dates in any expanded schema.
 
-Discovery views are deterministic and disclosed in the UI. They do not claim breakout potential. Market coverage is explicitly absent. The event-year filter is not a historical-information backtest. Shared programmes may overlap an exhibition; they are optional and never labelled collaboration.
+Discovery views explain their criteria in the UI. The Worth Revisiting view lists explicit editorial selections, each with a work to start from, supporting sources, and a relationship disclosure where relevant. They do not claim breakout potential. Market coverage is explicitly absent. The event-year filter is not a historical-information backtest. Shared programmes may overlap an exhibition; they are optional and never labelled collaboration.
 
 Institutional recognition separates specialist context and relationship type. No prestige hierarchy is encoded. Accession records and work-level checklists are priorities for future research. Self-inclusion and unequal coverage are disclosed.
 

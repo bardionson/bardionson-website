@@ -20,6 +20,7 @@ import {
   connections,
   selectArtists,
   RESEARCH_AS_OF,
+  FIRST_RECORDED_YEAR,
   type DiscoveryLens,
   type EventKind,
 } from "@/lib/research/data";
@@ -38,8 +39,13 @@ const lenses: { id: DiscoveryLens; label: string; description: string }[] = [
   {
     id: "directory",
     label: "Artist directory",
+    description: "An alphabetical list of artists in the research preview.",
+  },
+  {
+    id: "worth-revisiting",
+    label: "Worth Revisiting",
     description:
-      "An alphabetical starting point. Eight deliberately selected profiles, not a survey of the whole field.",
+      "Three editorial selections, each with a work to start from and a reason to spend time with it. The date filter applies to their career records.",
   },
   {
     id: "longevity",
@@ -101,6 +107,7 @@ export default function ResearchDashboard({
   );
   const active = listed.find((artist) => artist.id === selected) ?? listed[0];
   const stats = active ? artistStats(active.id, year) : null;
+  const chartStart = stats?.first ?? FIRST_RECORDED_YEAR;
   const peers = active ? connections(active.id, year, programmes) : [];
   const allTags = [
     "All",
@@ -113,9 +120,10 @@ export default function ResearchDashboard({
   }
   function exportDossier() {
     if (!active || !stats) return;
-    const sourceIds = new Set(
-      stats.records.flatMap((event) => event.sourceIds),
-    );
+    const sourceIds = new Set([
+      ...stats.records.flatMap((event) => event.sourceIds),
+      ...(active.feature?.sourceIds ?? []),
+    ]);
     const payload = {
       artist: active,
       asOf: RESEARCH_AS_OF,
@@ -171,17 +179,15 @@ export default function ResearchDashboard({
         </aside>
       </header>
       <div className={styles.notice}>
-        <strong>Provisional, not predictive.</strong> These eight profiles
-        demonstrate a method. Coverage is uneven; sales, “breakout potential”
-        and institutional prestige have not been scored. Bård Ionson is both a
-        subject and this site's host.
+        <strong>Public research preview.</strong> Coverage varies by artist.
+        Bård Ionson is both a subject and this site&apos;s host.
       </div>
       <div className={styles.metrics}>
         {[
           [artists.length, "seed profiles"],
           [
             exhibitions.filter((item) => item.kind === "exhibition").length,
-            "shared exhibition records",
+            "exhibition records",
           ],
           [sources.length, "source references"],
           ["—", "market coverage"],
@@ -308,7 +314,7 @@ export default function ResearchDashboard({
               <input
                 aria-label="Filter by event year"
                 type="range"
-                min={2010}
+                min={FIRST_RECORDED_YEAR}
                 max={2026}
                 value={year}
                 onChange={(event) => setYear(Number(event.target.value))}
@@ -416,6 +422,24 @@ export default function ResearchDashboard({
                       </button>
                     </div>
                   </div>
+                  {active.feature && (
+                    <section className={styles.artistFeature}>
+                      <h3>
+                        {active.feature.selected
+                          ? "Worth Revisiting"
+                          : "Where to start"}
+                      </h3>
+                      <p>{active.feature.reason}</p>
+                      {active.feature.disclosure && (
+                        <p>{active.feature.disclosure}</p>
+                      )}
+                      <div className={styles.sourceLinks}>
+                        {active.feature.sourceIds.map((id) => (
+                          <SourceLink id={id} key={id} />
+                        ))}
+                      </div>
+                    </section>
+                  )}
                   <div className={styles.profileStats}>
                     <div>
                       <strong>{stats.span}</strong>
@@ -438,7 +462,9 @@ export default function ResearchDashboard({
                     <>
                       <div className={styles.sectionHeading}>
                         <h3>A career, in records</h3>
-                        <span>2010—{year} / SELECT A MARKER</span>
+                        <span>
+                          {chartStart}—{year} / SELECT A MARKER
+                        </span>
                       </div>
                       <div
                         className={styles.chart}
@@ -446,8 +472,8 @@ export default function ResearchDashboard({
                         aria-label={`Career timeline for ${active.name}, with unrecorded years left empty`}
                       >
                         <div className={styles.axis}>
-                          <span>2010</span>
-                          <span>{year > 2010 ? year : ""}</span>
+                          <span>{chartStart}</span>
+                          <span>{year > chartStart ? year : ""}</span>
                         </div>
                         {kinds.map(({ kind, label, color }) => (
                           <div className={styles.track} key={kind}>
@@ -471,7 +497,7 @@ export default function ResearchDashboard({
                                     key={eventYear}
                                     className={styles.marker}
                                     style={{
-                                      left: `${((eventYear - 2010) / Math.max(year - 2010, 1)) * 100}%`,
+                                      left: `${((eventYear - chartStart) / Math.max(year - chartStart, 1)) * 100}%`,
                                       background: color,
                                     }}
                                     title={`${eventYear}: ${group.map((record) => record.title).join("; ")}`}
@@ -691,8 +717,8 @@ export default function ResearchDashboard({
                                 <small key={record.id}>
                                   {record.year} · {record.kind} ·{" "}
                                   {record.status === "artist-reported"
-                                    ? "Artist-reported; accession details pending"
-                                    : "Source-checked exhibition context"}
+                                    ? "Artist-reported"
+                                    : "Source-checked"}
                                 </small>
                               ))}
                             <div className={styles.sourceLinks}>

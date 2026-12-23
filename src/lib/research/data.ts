@@ -32,6 +32,13 @@ export interface ResearchArtist {
   description: string;
   color: string;
   gaps: string[];
+  aliases?: string[];
+  feature?: {
+    reason: string;
+    sourceIds: string[];
+    disclosure?: string;
+    selected?: true;
+  };
 }
 export interface ResearchExhibition {
   id: string;
@@ -40,6 +47,7 @@ export interface ResearchExhibition {
   venue: string;
   kind: "exhibition" | "programme";
   artistIds: string[];
+  institutionId?: string;
   sourceId: string;
   note: string;
 }
@@ -74,7 +82,7 @@ export const sources: ResearchSource[] = [
   {
     id: "brandi",
     title: "Place of Many · SuperRare profile",
-    url: "https://superrare.com/placeofmany/collection",
+    url: "https://superrare.com/placeofmany",
     relationship: "Artist profile on marketplace",
     note: "A platform joining date does not establish the beginning of an artistic career.",
   },
@@ -166,6 +174,86 @@ export const sources: ResearchSource[] = [
     url: "https://superrare.com/vanarman",
     relationship: "Artist profile on marketplace",
   },
+  {
+    id: "lee-chronology",
+    title: "Lawrence W. Lee’s career chronology",
+    url: "https://lawrenceleeart.com/canon",
+    relationship: "Artist’s own documentation",
+  },
+  {
+    id: "lee-convergence",
+    title: "Convergence: Collaborating Across Realities",
+    url: "https://bardionson.art/news/convergence",
+    relationship: "Bård Ionson, collaborator and host of this archive",
+  },
+  {
+    id: "lee-convergence-2020",
+    title: "Convergence release announcement · June 2020",
+    url: "https://www.linkedin.com/pulse/convergence-collaboration-b%C3%A5rd-ionson",
+    relationship: "Contemporary release announcement by co-creator Bård Ionson",
+  },
+  {
+    id: "lee-moca",
+    title: "Genesis Collection · Museum of Crypto Art",
+    url: "https://forum.museumofcryptoart.com/forum/forum/permanent-collection/",
+    relationship: "Collection register",
+    note: "Lists Convergence Aa. Acquisition date and terms are not documented here.",
+  },
+  {
+    id: "lee-sr",
+    title: "Lawrence Lee · SuperRare",
+    url: "https://superrare.com/notoriousgangofone",
+    relationship: "Artist profile on marketplace",
+  },
+  {
+    id: "lee-ballet",
+    title: "Spirit Garden · Ballet Tucson",
+    url: "https://ballettucson.org/performances/spirit-garden/",
+    relationship: "Presenting institution, 2026 revival programme",
+  },
+  {
+    id: "proof-of-art",
+    title: "Proof of Art · Ars Electronica programme archive",
+    url: "https://ars.electronica.art/newdigitaldeal/en/proof-of-art/",
+    relationship: "Exhibition programme",
+    note: "The programme distinguishes the physical venue from its digital branch.",
+  },
+  {
+    id: "nissla-token",
+    title: "A true Hodler’s heart · token 1094",
+    url: "https://superrare.com/artwork/eth/0x41a322b28d0ff354040e2cbc676f0320d8c8850d/1094",
+    relationship: "Artwork record on SuperRare’s original contract",
+  },
+  {
+    id: "nissla-acquisition",
+    title: "Francisco Carolinum adds A True HODLER’s Heart",
+    url: "https://www.tips.at/nachrichten/linz/kultur/673920-digitale-kunst-bedeutsames-nft-in-die-sammlung-aufgenommen",
+    relationship: "Regional reporting, February 2025",
+  },
+  {
+    id: "nissla-teletext",
+    title: "Teletext is Art · Ars Electronica",
+    url: "https://ars.electronica.art/planetb/en/teletext-is-art/",
+    relationship: "Presenting institution",
+  },
+  {
+    id: "florez-studio",
+    title: "Gisel Florez · Studio and exhibition history",
+    url: "https://www.giselflorez.com/info.html",
+    relationship: "Artist’s own documentation",
+  },
+  {
+    id: "florez-violet",
+    title: "Violet : Indigo Transmissions of Light · Edicurial Collection",
+    url: "https://www.edicurial.com/collection-gallery-1/violet-indigo-transmissions-of-light-giselx",
+    relationship: "Collector’s work record and interpretation",
+  },
+  {
+    id: "florez-sr",
+    title: "Gisel Florez · SuperRare archive",
+    url: "https://web3photo.com/sr/index.html",
+    relationship: "Artist’s archive of tokenized photography",
+  },
 ];
 export const artists: ResearchArtist[] = [
   {
@@ -216,6 +304,15 @@ export const artists: ResearchArtist[] = [
     description:
       "Place of Many: fluid-painting textures developed through digital processes and GAN studies.",
     color: "#eea7ca",
+    aliases: ["Place of Many", "placeofmany"],
+    feature: {
+      selected: true,
+      reason:
+        "In Fluids in GAN, Kyle photographed her own poured acrylic paintings and used the images to generate material she then selected and animated. Look at Figs #2 alongside her other fluid works to see how the painted textures change once they move.",
+      sourceIds: ["playform", "brandi", "sr-week"],
+      disclosure:
+        "The site host has collected Kyle’s work, as recorded on her SuperRare profile.",
+    },
     gaps: [
       "The 2018 profile date records joining SuperRare, not the first artwork or first GAN work.",
       "Recent activity is not established by this limited source set.",
@@ -271,6 +368,67 @@ export const artists: ResearchArtist[] = [
     gaps: [
       "Only the 2020 programme has been researched here; sparse coverage is not evidence of inactivity.",
       "Earlier work, recent practice, collections and market history need research.",
+    ],
+  },
+  {
+    id: "lawrence-lee",
+    name: "Lawrence W. Lee",
+    initials: "LL",
+    tags: ["Painting", "Digital art", "GAN", "Scenic design"],
+    aliases: ["Lawrence Lee", "NotoriousGangOfOne"],
+    description:
+      "A Southwestern painter whose figures and landscapes connect a decades-long studio practice with digital illustration, GAN collaboration and stage design.",
+    color: "#efba91",
+    feature: {
+      selected: true,
+      reason:
+        "Start with one of Lee’s original figure paintings and Convergence Aa. Lee’s paintings supplied the training material, and he painted into selected GAN outputs. Comparing them makes his contribution as a painter visible at both ends of the process.",
+      sourceIds: ["lee-chronology", "lee-convergence", "lee-moca"],
+      disclosure:
+        "Bård Ionson, the host of this archive, co-created Convergence with Lee. The process account is a collaborator’s perspective.",
+    },
+    gaps: [
+      "The early career dates come from Lee’s own chronology. The archive does not cover every year of practice.",
+      "Individual museum accession records and recent NFT market activity need further research.",
+    ],
+  },
+  {
+    id: "nissla",
+    name: "Ness Nissla",
+    initials: "NN",
+    tags: ["Media art", "Teletext", "Crypto art"],
+    aliases: ["Nissla", "Bernhard Nessler"],
+    description:
+      "An Austrian media artist whose early SuperRare work and teletext exhibitions bridge two generations of digital image-making.",
+    color: "#d5db94",
+    feature: {
+      selected: true,
+      reason:
+        "Follow A True HODLER’s Heart from its 2018 mint to the Francisco Carolinum collection, then look at Nissla’s participation in Teletext is Art. Together they raise a question about how images made for specific technologies survive and circulate.",
+      sourceIds: ["nissla-token", "nissla-acquisition", "nissla-teletext"],
+    },
+    gaps: [
+      "The archive records the museum placement from regional reporting. The acquisition terms and full artwork history need further research.",
+      "Recent market visibility has not been measured.",
+    ],
+  },
+  {
+    id: "gisel-florez",
+    name: "Gisel X Florez",
+    initials: "GF",
+    tags: ["Photography", "Media art", "Crypto art"],
+    aliases: ["Gisel Florez", "GiselX"],
+    description:
+      "A photographer who turns light from New York signage into abstract forms, carrying a studio practice dating to 2003 into tokenized photography.",
+    color: "#c4a6ec",
+    feature: {
+      reason:
+        "Start with Violet : Indigo Transmissions of Light. Florez used long exposures to record light from New York City signs, turning familiar commercial displays into abstract forms. The collector’s account describes how the image was made.",
+      sourceIds: ["florez-violet", "florez-sr"],
+    },
+    gaps: [
+      "The studio founding date comes from the artist’s history.",
+      "The Edicurial entry offers a collector’s interpretation. Acquisition dates and a complete exhibition and sales history remain to be researched.",
     ],
   },
 ];
@@ -534,6 +692,106 @@ export const events: CareerEvent[] = [
     "programme",
     ["sr-week"],
   ),
+  e(
+    "lee76",
+    "lawrence-lee",
+    1976,
+    "First solo exhibition",
+    "Lee’s chronology identifies Knox and Campbell Gallery in Tucson as the venue for his first solo exhibition in May 1976.",
+    "exhibition",
+    ["lee-chronology"],
+    "artist-reported",
+  ),
+  e(
+    "lee89",
+    "lawrence-lee",
+    1989,
+    "The Mirror",
+    "Lee’s chronology dates publication of the children’s book he wrote and illustrated digitally to 1989.",
+    "practice",
+    ["lee-chronology"],
+    "artist-reported",
+  ),
+  e(
+    "lee16",
+    "lawrence-lee",
+    2016,
+    "Spirit Garden premieres",
+    "Lee’s chronology credits him with artwork and visual design for Chieko Imada’s Ballet Tucson production.",
+    "practice",
+    ["lee-chronology"],
+    "artist-reported",
+    "ballet-tucson",
+  ),
+  e(
+    "lee18",
+    "lawrence-lee",
+    2018,
+    "Joined SuperRare",
+    "The marketplace profile records a November 2018 joining date under the handle NotoriousGangOfOne.",
+    "programme",
+    ["lee-sr"],
+  ),
+  e(
+    "lee20",
+    "lawrence-lee",
+    2020,
+    "Convergence with Bård Ionson",
+    "The collaborators selected GAN outputs made from Lee’s paintings. Lee painted into the selected outputs, and some of the results became material for further training.",
+    "practice",
+    ["lee-convergence", "lee-convergence-2020", "lee-moca"],
+    "artist-reported",
+  ),
+  e(
+    "lee26",
+    "lawrence-lee",
+    2026,
+    "Spirit Garden returns",
+    "Ballet Tucson’s October programme credits Lee’s artwork in the revival of Chieko Imada’s production.",
+    "programme",
+    ["lee-ballet"],
+    "source-checked",
+    "ballet-tucson",
+  ),
+  e(
+    "nissla18",
+    "nissla",
+    2018,
+    "A True HODLER’s Heart",
+    "The work was minted on SuperRare’s original shared contract as token 1094.",
+    "practice",
+    ["nissla-token", "nissla-acquisition"],
+  ),
+  e(
+    "nissla22",
+    "nissla",
+    2022,
+    "Teletext is Art",
+    "Ars Electronica lists Nissla in a programme exploring artworks made for teletext and their preservation as NFTs.",
+    "exhibition",
+    ["nissla-teletext"],
+  ),
+  e(
+    "nissla25",
+    "nissla",
+    2025,
+    "A True HODLER’s Heart enters Francisco Carolinum",
+    "A regional report documents the work entering the museum’s collection. The purchase or donation terms are unspecified.",
+    "collection",
+    ["nissla-acquisition", "nissla-token"],
+    "source-checked",
+    "francisco",
+  ),
+  e(
+    "florez03",
+    "gisel-florez",
+    2003,
+    "Photography studio founded",
+    "Florez dates the founding of her New York art and photography studio to 2003.",
+    "practice",
+    ["florez-studio"],
+    "artist-reported",
+  ),
 ];
 export const exhibitions: ResearchExhibition[] = [
   {
@@ -568,9 +826,21 @@ export const exhibitions: ResearchExhibition[] = [
     year: 2026,
     venue: "Francisco Carolinum, Linz",
     kind: "exhibition",
-    artistIds: ["bard-ionson", "pindar-van-arman", "xcopy"],
+    artistIds: ["bard-ionson", "pindar-van-arman", "xcopy", "nissla"],
+    institutionId: "francisco",
     sourceId: "museum",
     note: "A large group exhibition, September 2026–February 2027. These are the tracked names in the institution's much larger roster. Co-exhibition does not establish collaboration or influence.",
+  },
+  {
+    id: "proof-of-art-digital",
+    title: "Proof of Art · digital exhibition",
+    year: 2021,
+    venue: "Digital Francisco Carolinum",
+    kind: "exhibition",
+    artistIds: ["gisel-florez", "nissla"],
+    institutionId: "francisco",
+    sourceId: "proof-of-art",
+    note: "The venue’s digital branch lists both artists in its exhibition roster.",
   },
 ];
 export const institutions: ResearchInstitution[] = [
@@ -588,6 +858,13 @@ export const institutions: ResearchInstitution[] = [
       "Photo and media art, with a collection of blockchain-based work. Specialist relevance is distinct from general brand recognition.",
     sourceId: "museum",
   },
+  {
+    id: "ballet-tucson",
+    name: "Ballet Tucson",
+    context:
+      "Lee’s visual work is credited in the company’s staging of Spirit Garden.",
+    sourceId: "lee-ballet",
+  },
 ];
 export function artistEvents(id: string) {
   const direct = events.filter((event) => event.artistId === id);
@@ -602,12 +879,17 @@ export function artistEvents(id: string) {
       kind: "exhibition",
       sourceIds: [show.sourceId],
       status: "source-checked",
-      ...(show.id === "fc-collection" ? { institutionId: "francisco" } : {}),
+      institutionId: show.institutionId,
     }));
   return [...direct, ...participation].sort(
     (a, b) => a.year - b.year || a.id.localeCompare(b.id),
   );
 }
+export const FIRST_RECORDED_YEAR = Math.min(
+  ...events.map((event) => event.year),
+  ...exhibitions.map((show) => show.year),
+);
+
 export function artistStats(id: string, through = 2026) {
   const records = artistEvents(id).filter((event) => event.year <= through);
   const years = Array.from(new Set(records.map((event) => event.year))).sort(
@@ -663,6 +945,7 @@ export function connections(
 }
 export type DiscoveryLens =
   | "directory"
+  | "worth-revisiting"
   | "longevity"
   | "institutional"
   | "public-practice"
@@ -676,11 +959,15 @@ export function selectArtists(
   const filtered = artists.filter(
     (artist) =>
       (tag === "All" || artist.tags.includes(tag)) &&
-      `${artist.name} ${artist.tags.join(" ")} ${artist.description}`
+      `${artist.name} ${artist.aliases?.join(" ") ?? ""} ${artist.tags.join(" ")} ${artist.description}`
         .toLowerCase()
         .includes(query.toLowerCase()) &&
       artistStats(artist.id, through).records.length > 0,
   );
+  if (lens === "worth-revisiting")
+    return filtered
+      .filter((artist) => artist.feature?.selected)
+      .sort((a, b) => a.name.localeCompare(b.name));
   if (lens === "institutional")
     return filtered.filter((artist) =>
       artistStats(artist.id, through).records.some(

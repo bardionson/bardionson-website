@@ -67,11 +67,36 @@ async function main() {
   assert.equal(data.artistStats("xcopy", 2026).last, 2026);
   assert.equal(data.artistStats("xcopy", 2019).last, 2010);
   assert.equal(data.artistStats("yura-miron").practiceYears.length, 0);
-  assert.equal(data.selectArtists("longevity", "", "All", 2026)[0].id, "xcopy");
+  assert.equal(
+    data.selectArtists("longevity", "", "All", 2026)[0].id,
+    "lawrence-lee",
+  );
   assert.equal(
     data.selectArtists("directory", "no-such-artist", "All", 2026).length,
     0,
   );
+  assert.deepEqual(
+    data
+      .selectArtists("worth-revisiting", "", "All", 2026)
+      .map((artist) => artist.id)
+      .sort(),
+    ["brandi-kyle", "lawrence-lee", "nissla"],
+  );
+  assert.equal(
+    data.selectArtists("directory", "placeofmany", "All", 2026)[0].id,
+    "brandi-kyle",
+  );
+  assert.equal(data.FIRST_RECORDED_YEAR, 1976);
+  assert.ok(
+    data
+      .connections("nissla", 2021)
+      .some((item) => item.artist.id === "gisel-florez"),
+  );
+  for (const artist of data.artists) {
+    for (const sourceId of artist.feature?.sourceIds ?? []) {
+      assert.ok(data.sources.some((source) => source.id === sourceId));
+    }
+  }
   const selected = data
     .selectArtists("institutional", "", "All", 2026)
     .map((item) => item.id);

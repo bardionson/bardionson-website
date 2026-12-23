@@ -925,3 +925,22 @@
     font-size: 13px;
   }
 }
+
+.artistFeature {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-left: 2px solid var(--accent);
+  background: #cbe4af0d;
+  border-radius: 0 4px 4px 0;
+}
+.artistFeature h3 {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.artistFeature p {
+  margin: 8px 0 12px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.7;
+}
