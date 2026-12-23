@@ -14,7 +14,9 @@ export async function POST(request: Request) {
       );
     }
 
-    const apiKey = process.env.RESEND_API_KEY?.trim();
+    const apiKey =
+      process.env.STUDIO_DISPATCH_RESEND_API_KEY?.trim() ||
+      process.env.RESEND_API_KEY?.trim();
     if (!apiKey) {
       return Response.json(
         { error: "Newsletter signup is temporarily unavailable." },
@@ -28,20 +30,19 @@ export async function POST(request: Request) {
       process.env.RESEND_AUDIENCE_ID?.trim();
 
     const { error } = await resend.contacts.create(
-      segmentId
-        ? { email, unsubscribed: false, segments: [{ id: segmentId }] }
-        : { email, unsubscribed: false },
+      segmentId ? { email, segments: [{ id: segmentId }] } : { email },
     );
 
     if (error) {
-      return Response.json({ error }, { status: 400 });
+      console.error("Studio Dispatch signup failed", error.name);
+      return Response.json(
+        { error: "Unable to subscribe right now." },
+        { status: 502 },
+      );
     }
 
     return Response.json({ success: true });
   } catch {
-    return Response.json(
-      { error: "Failed to subscribe" },
-      { status: 500 },
-    );
+    return Response.json({ error: "Failed to subscribe" }, { status: 500 });
   }
 }

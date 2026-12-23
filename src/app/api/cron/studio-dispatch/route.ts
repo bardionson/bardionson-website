@@ -94,7 +94,7 @@ export async function GET(request: Request) {
     return Response.json({ error: "Unauthorized." }, { status: 401 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const apiKey = process.env.STUDIO_DISPATCH_RESEND_API_KEY?.trim();
   const segmentId =
     process.env.RESEND_SEGMENT_ID?.trim() ||
     process.env.RESEND_AUDIENCE_ID?.trim();
@@ -191,7 +191,7 @@ export async function POST(request: Request) {
   ) {
     return Response.json({ error: "Unauthorized." }, { status: 401 });
   }
-  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const apiKey = process.env.STUDIO_DISPATCH_RESEND_API_KEY?.trim();
   if (!apiKey)
     return Response.json(
       { error: "Resend is not configured." },
