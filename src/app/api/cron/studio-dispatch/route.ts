@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { BlobNotFoundError, get, head, put } from "@vercel/blob";
 import { Resend } from "resend";
+import { studioDispatchResendKey } from "@/lib/studio-dispatch-config";
 import { absoluteUrl } from "@/lib/site";
 import {
   publishedDispatchPaths,
@@ -94,7 +95,7 @@ export async function GET(request: Request) {
     return Response.json({ error: "Unauthorized." }, { status: 401 });
   }
 
-  const apiKey = process.env.STUDIO_DISPATCH_RESEND_API_KEY?.trim();
+  const apiKey = studioDispatchResendKey();
   const segmentId =
     process.env.RESEND_SEGMENT_ID?.trim() ||
     process.env.RESEND_AUDIENCE_ID?.trim();
@@ -191,7 +192,7 @@ export async function POST(request: Request) {
   ) {
     return Response.json({ error: "Unauthorized." }, { status: 401 });
   }
-  const apiKey = process.env.STUDIO_DISPATCH_RESEND_API_KEY?.trim();
+  const apiKey = studioDispatchResendKey();
   if (!apiKey)
     return Response.json(
       { error: "Resend is not configured." },

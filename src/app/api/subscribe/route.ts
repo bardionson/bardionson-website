@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { studioDispatchResendKey } from "@/lib/studio-dispatch-config";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -14,9 +15,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const apiKey =
-      process.env.STUDIO_DISPATCH_RESEND_API_KEY?.trim() ||
-      process.env.RESEND_API_KEY?.trim();
+    const apiKey = studioDispatchResendKey();
     if (!apiKey) {
       return Response.json(
         { error: "Newsletter signup is temporarily unavailable." },
