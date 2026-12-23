@@ -57,6 +57,16 @@ export interface ResearchInstitution {
   context: string;
   sourceId: string;
 }
+export interface GalleryRepresentation {
+  artistId: string;
+  gallery: string;
+  status: "current" | "former";
+  scope: "artist" | "selected-works";
+  checkedOn: string;
+  startYear?: number;
+  endYear?: number;
+  sourceIds: string[];
+}
 export const RESEARCH_AS_OF = "2026-12-23";
 export const sources: ResearchSource[] = [
   {
@@ -179,6 +189,48 @@ export const sources: ResearchSource[] = [
     title: "Lawrence W. Lee’s career chronology",
     url: "https://lawrenceleeart.com/canon",
     relationship: "Artist’s own documentation",
+  },
+  {
+    id: "avant-barrat",
+    title: "Robbie Barrat · Avant Galerie Vossen",
+    url: "https://avant-galerie.com/en/artists/robbie-barrat",
+    relationship: "Representing gallery",
+  },
+  {
+    id: "lee-gallery-bio",
+    title: "Lawrence W. Lee · studio biography",
+    url: "https://lawrenceleeart.com/bio",
+    relationship: "Artist's own account of gallery representation",
+  },
+  {
+    id: "wilde-meyer-lee",
+    title: "Lawrence Lee · Wilde Meyer Gallery",
+    url: "https://wildemeyer.com/artist/lawrence-lee/",
+    relationship: "Representing gallery",
+  },
+  {
+    id: "sorrel-sky-lee",
+    title: "Lawrence Lee · Sorrel Sky Gallery",
+    url: "https://sorrelsky.com/collections/lawrence-lee",
+    relationship: "Gallery artist page",
+  },
+  {
+    id: "turquoise-tortoise-lee",
+    title: "Lawrence Lee · Turquoise Tortoise Gallery",
+    url: "https://turquoisetortoise.com/pages/lee-lawrence-artist-profile",
+    relationship: "Gallery artist page",
+  },
+  {
+    id: "bard-gallery-portfolio",
+    title: "Bård Ionson · studio portfolio",
+    url: "https://bardionson.art/portfolio",
+    relationship: "Artist's account of selected works represented by Raster",
+  },
+  {
+    id: "raster-bard",
+    title: "Bård Ionson · Raster Gallery",
+    url: "https://www.raster.art/artist/bard-ionson",
+    relationship: "Gallery artist page",
   },
   {
     id: "lee-convergence",
@@ -866,6 +918,53 @@ export const institutions: ResearchInstitution[] = [
     sourceId: "lee-ballet",
   },
 ];
+export const galleryRepresentations: GalleryRepresentation[] = [
+  {
+    artistId: "robbie-barrat",
+    gallery: "Avant Galerie Vossen",
+    status: "current",
+    scope: "artist",
+    checkedOn: "2026-12-23",
+    sourceIds: ["avant-barrat"],
+  },
+  {
+    artistId: "lawrence-lee",
+    gallery: "Wilde Meyer Gallery",
+    status: "current",
+    scope: "artist",
+    checkedOn: "2026-12-23",
+    sourceIds: ["lee-gallery-bio", "wilde-meyer-lee"],
+  },
+  {
+    artistId: "lawrence-lee",
+    gallery: "Sorrel Sky Gallery",
+    status: "current",
+    scope: "artist",
+    checkedOn: "2026-12-23",
+    sourceIds: ["lee-gallery-bio", "sorrel-sky-lee"],
+  },
+  {
+    artistId: "lawrence-lee",
+    gallery: "Turquoise Tortoise Gallery",
+    status: "current",
+    scope: "artist",
+    checkedOn: "2026-12-23",
+    sourceIds: ["lee-gallery-bio", "turquoise-tortoise-lee"],
+  },
+  {
+    artistId: "bard-ionson",
+    gallery: "Raster Gallery",
+    status: "current",
+    scope: "selected-works",
+    checkedOn: "2026-12-23",
+    sourceIds: ["bard-gallery-portfolio", "raster-bard"],
+  },
+];
+
+export function artistGalleryRepresentations(id: string) {
+  return galleryRepresentations.filter((record) => record.artistId === id);
+}
+
 export function artistEvents(id: string) {
   const direct = events.filter((event) => event.artistId === id);
   const participation: CareerEvent[] = exhibitions
@@ -948,6 +1047,7 @@ export type DiscoveryLens =
   | "worth-revisiting"
   | "longevity"
   | "institutional"
+  | "represented"
   | "public-practice"
   | "needs-research";
 export function selectArtists(
@@ -956,12 +1056,17 @@ export function selectArtists(
   tag: string,
   through: number,
 ) {
+  const search = query.trim().toLowerCase();
   const filtered = artists.filter(
     (artist) =>
       (tag === "All" || artist.tags.includes(tag)) &&
-      `${artist.name} ${artist.aliases?.join(" ") ?? ""} ${artist.tags.join(" ")} ${artist.description}`
+      `${artist.name} ${artist.aliases?.join(" ") ?? ""} ${artist.tags.join(" ")} ${artist.description} ${artistGalleryRepresentations(
+        artist.id,
+      )
+        .map((record) => record.gallery)
+        .join(" ")}`
         .toLowerCase()
-        .includes(query.toLowerCase()) &&
+        .includes(search) &&
       artistStats(artist.id, through).records.length > 0,
   );
   if (lens === "worth-revisiting")
@@ -974,6 +1079,14 @@ export function selectArtists(
         (event) => event.institutionId,
       ),
     );
+  if (lens === "represented")
+    return filtered
+      .filter((artist) =>
+        artistGalleryRepresentations(artist.id).some(
+          (record) => record.status === "current",
+        ),
+      )
+      .sort((a, b) => a.name.localeCompare(b.name));
   if (lens === "public-practice")
     return filtered.filter((artist) =>
       artistStats(artist.id, through).records.some(

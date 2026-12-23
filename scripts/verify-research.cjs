@@ -43,6 +43,26 @@ async function main() {
         assert.ok(data.sources.some((source) => source.id === id));
     }
   }
+  for (const record of data.galleryRepresentations) {
+    assert.ok(data.artists.some((artist) => artist.id === record.artistId));
+    assert.ok(record.sourceIds.length);
+    for (const id of record.sourceIds)
+      assert.ok(data.sources.some((source) => source.id === id));
+  }
+  assert.equal(data.artistGalleryRepresentations("lawrence-lee").length, 3);
+  assert.deepEqual(data.artistGalleryRepresentations("sofia-crespo"), []);
+  assert.deepEqual(
+    data
+      .selectArtists("represented", "", "All", 2026)
+      .map((artist) => artist.id),
+    ["bard-ionson", "lawrence-lee", "robbie-barrat"],
+  );
+  assert.deepEqual(
+    data
+      .selectArtists("directory", "wilde meyer", "All", 2026)
+      .map((artist) => artist.id),
+    ["lawrence-lee"],
+  );
   for (const show of data.exhibitions) {
     for (const id of show.artistIds)
       assert.ok(data.artists.some((artist) => artist.id === id));
@@ -187,7 +207,7 @@ async function main() {
     }
   }
   console.log(
-    "Passed: source integrity, temporal filters, sparse coverage, exhibition/programme distinctions, institutional lenses, fail-closed AI access, exact evidence validation, secret exclusion and rate limiting. No provider requests made.",
+    "Passed: source integrity, temporal filters, sparse coverage, exhibition/programme distinctions, institutional and gallery lenses, fail-closed AI access, exact evidence validation, secret exclusion and rate limiting. No provider requests made.",
   );
 }
 main().catch((error) => {

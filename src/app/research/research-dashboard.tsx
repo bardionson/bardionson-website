@@ -16,6 +16,7 @@ import {
   exhibitions,
   institutions,
   sources,
+  artistGalleryRepresentations,
   artistStats,
   connections,
   selectArtists,
@@ -58,6 +59,12 @@ const lenses: { id: DiscoveryLens; label: string; description: string }[] = [
     label: "Institutional context",
     description:
       "Profiles with a documented institutional exhibition or reported collection placement. Relationships and evidence status are shown separately.",
+  },
+  {
+    id: "represented",
+    label: "Represented artists",
+    description:
+      "Artists and selected works with documented current gallery representation. Each profile shows when its sources were checked.",
   },
   {
     id: "public-practice",
@@ -107,6 +114,7 @@ export default function ResearchDashboard({
   );
   const active = listed.find((artist) => artist.id === selected) ?? listed[0];
   const stats = active ? artistStats(active.id, year) : null;
+  const representations = active ? artistGalleryRepresentations(active.id) : [];
   const chartStart = stats?.first ?? FIRST_RECORDED_YEAR;
   const peers = active ? connections(active.id, year, programmes) : [];
   const allTags = [
@@ -123,6 +131,7 @@ export default function ResearchDashboard({
     const sourceIds = new Set([
       ...stats.records.flatMap((event) => event.sourceIds),
       ...(active.feature?.sourceIds ?? []),
+      ...representations.flatMap((record) => record.sourceIds),
     ]);
     const payload = {
       artist: active,
@@ -131,6 +140,7 @@ export default function ResearchDashboard({
       limitations:
         "Provisional seed archive; no market research or predictive model. Event-year filtering is not a historical information backtest.",
       events: stats.records,
+      galleryRepresentations: representations,
       exhibitions: exhibitions.filter(
         (show) => show.year <= year && show.artistIds.includes(active.id),
       ),
@@ -258,6 +268,14 @@ export default function ResearchDashboard({
               different records. No brand hierarchy or automatic quality score
               is applied.
             </p>
+            <h3>Gallery representation</h3>
+            <p>
+              Representation requires an explicit statement from an artist or
+              gallery. Records show who or what is represented and when the
+              sources were checked. The event-year filter applies to the career
+              timeline. Representation is reported as of the date on each
+              record.
+            </p>
             <h3>Next research questions</h3>
             <p>
               Independent criticism, work-level checklists, accession numbers,
@@ -291,11 +309,13 @@ export default function ResearchDashboard({
           <section className={styles.controls} aria-label="Directory filters">
             <label className={styles.search}>
               <Search size={18} />
-              <span className="sr-only">Search artists or practices</span>
+              <span className="sr-only">
+                Search artists, practices or galleries
+              </span>
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Find an artist or a practice…"
+                placeholder="Find an artist, practice or gallery…"
               />
             </label>
             <label>
@@ -728,6 +748,35 @@ export default function ResearchDashboard({
                         ))}
                     </section>
                   )}
+                  <section className={styles.institutions}>
+                    <h3>Gallery representation</h3>
+                    {representations.length ? (
+                      representations.map((record) => (
+                        <div key={record.gallery}>
+                          <h4>{record.gallery}</h4>
+                          <p>
+                            {record.status === "current" ? "Current" : "Former"}
+                            {" · "}
+                            {record.scope === "artist"
+                              ? "Artist representation"
+                              : "Selected works"}
+                            {record.startYear && ` · Since ${record.startYear}`}
+                            {record.endYear && ` · Ended ${record.endYear}`}
+                          </p>
+                          <small>Sources checked {record.checkedOn}</small>
+                          <div className={styles.sourceLinks}>
+                            {record.sourceIds.map((sourceId) => (
+                              <SourceLink key={sourceId} id={sourceId} />
+                            ))}
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <p>
+                        Gallery representation is undocumented in this archive.
+                      </p>
+                    )}
+                  </section>
                   <section className={styles.gaps}>
                     <h3>What we still need to establish</h3>
                     <ul>

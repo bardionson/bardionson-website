@@ -39,11 +39,22 @@ async function main() {
       1,
     );
     const search = page.getByRole("textbox", {
-      name: "Search artists or practices",
+      name: "Search artists, practices or galleries",
     });
     await search.fill("no-such-artist");
     await page.getByText("No profiles match these filters.").waitFor();
     assert.equal(await rows.count(), 0);
+    await search.fill("Wilde Meyer");
+    assert.equal(await rows.count(), 1);
+    await page
+      .getByRole("heading", { name: "Wilde Meyer Gallery", exact: true })
+      .waitFor();
+    assert.equal(
+      await page
+        .getByRole("link", { name: "Lawrence Lee · Wilde Meyer Gallery" })
+        .getAttribute("target"),
+      "_blank",
+    );
     await search.fill("");
     await page
       .getByRole("button", { name: "Documented longevity", exact: true })
@@ -74,6 +85,9 @@ async function main() {
       .getByRole("button", { name: "Artist directory", exact: true })
       .click();
     await rows.filter({ hasText: "Bård Ionson" }).click();
+    await page
+      .getByRole("heading", { name: "Raster Gallery", exact: true })
+      .waitFor();
     const downloadPromise = page.waitForEvent("download");
     await page
       .getByRole("button", { name: "Download Bård Ionson research dossier" })
@@ -84,6 +98,8 @@ async function main() {
     );
     assert.equal(dossier.artist.id, "bard-ionson");
     assert.ok(dossier.sources.length > 0);
+    assert.equal(dossier.galleryRepresentations[0].scope, "selected-works");
+    assert.ok(dossier.sources.some((source) => source.id === "raster-bard"));
     await page
       .getByRole("button", { name: "Exhibition connections", exact: true })
       .click();
