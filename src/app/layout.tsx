@@ -135,7 +135,7 @@ export default function RootLayout({
                 <div className="max-w-md">
                   <p className="text-base font-semibold text-white">Studio Dispatch</p>
                   <p className="text-sm text-white/60 mt-1">
-                    New print editions, exhibitions, hardware drops, and the upcoming <em>SAGE Anomaly</em> novel.
+                    Email updates for new studio news, exhibitions, projects, and process notes.
                   </p>
                 </div>
                 <NewsletterForm />
