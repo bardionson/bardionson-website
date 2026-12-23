@@ -8,7 +8,7 @@ Set these values on the bardionson-website Vercel project for Production and red
 
 | Variable                          | Purpose                                                                                                                         |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `RESEND_API_KEY`                  | Key with access to contacts and Broadcasts.                                                                                     |
+| `STUDIO_DISPATCH_RESEND_API_KEY`  | Dedicated Full access Resend key for signups, segments, and Broadcasts.                                                         |
 | `RESEND_SEGMENT_ID`               | The same subscriber-only segment used by the website signup form. The existing `RESEND_AUDIENCE_ID` fallback is also supported. |
 | `STUDIO_DISPATCH_FROM_EMAIL`      | Broadcast sender on a domain verified in Resend. Falls back to the existing `RESEND_FROM_EMAIL`.                                |
 | `STUDIO_DISPATCH_MAILING_ADDRESS` | Postal address to display in the footer.                                                                                        |
