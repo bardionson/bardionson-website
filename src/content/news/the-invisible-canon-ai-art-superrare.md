@@ -6,6 +6,8 @@ excerpt: "Ten flips prove that a work can circulate. One sale followed by years 
 
 If you judge the history of AI art by secondary-market volume, you miss an important part of what mattered.
 
+<a href="/research" target="_blank" rel="noopener noreferrer">Explore The Invisible Canon research preview: artist careers, exhibition connections and institutional contexts.</a>
+
 A volume chart has a short memory. It notices the next sale, the record price, the work that keeps changing hands. An artwork that sells once and stays in a collection for years contributes nothing further to that scoreboard. The collector can live with it, exhibit it, lend it, or talk about it for a decade. The volume counter stays still.
 
 That is a strange way to write art history.

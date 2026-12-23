@@ -1,3 +1,4 @@
+import { artists as researchArtists } from "@/lib/research/data";
 import type { MetadataRoute } from "next";
 import { works } from "@/app/collect/catalog";
 import { getAllExhibitions } from "@/lib/exhibitions";
@@ -27,6 +28,7 @@ const staticRoutes: Array<{
   { path: "/california", changeFrequency: "monthly", priority: 0.75 },
   { path: "/exhibitions", changeFrequency: "weekly", priority: 0.85 },
   { path: "/news", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/research", changeFrequency: "weekly", priority: 0.7 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/cv", changeFrequency: "monthly", priority: 0.8 },
   { path: "/press-kit", changeFrequency: "monthly", priority: 0.85 },
@@ -97,5 +99,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
+  for (const artist of researchArtists) {
+    const url = absoluteUrl(`/research/artists/${artist.id}`);
+    entries.set(url, { url, changeFrequency: "monthly", priority: 0.55 });
+  }
   return Array.from(entries.values());
 }

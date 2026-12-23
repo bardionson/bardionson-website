@@ -1,0 +1,167 @@
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const assert = require("node:assert/strict");
+async function main() {
+  const { chromium } = require(process.env.PLAYWRIGHT_PACKAGE || "playwright");
+  const browser = await chromium.launch({
+    headless: true,
+    ...(process.env.CHROMIUM_EXECUTABLE
+      ? { executablePath: process.env.CHROMIUM_EXECUTABLE }
+      : {}),
+  });
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 1050 },
+    acceptDownloads: true,
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const output =
+    process.env.RESEARCH_SCREENSHOTS ||
+    require("node:os").tmpdir() + "/invisible-canon-preview";
+  await fs.mkdir(output, { recursive: true });
+  try {
+    await page.goto(
+      process.env.RESEARCH_URL || "http://localhost:3099/research",
+    );
+    await page.getByRole("heading", { name: "The Invisible Canon." }).waitFor();
+    const rows = page.locator('aside[aria-label="Artist directory"] button');
+    assert.equal(await rows.count(), 8);
+    await page.screenshot({
+      path: path.join(output, "desktop.png"),
+      fullPage: true,
+    });
+    await rows.filter({ hasText: "Brandi Kyle" }).click();
+    assert.equal(
+      await page
+        .getByRole("heading", { name: "Brandi Kyle", exact: true })
+        .count(),
+      1,
+    );
+    const search = page.getByRole("textbox", {
+      name: "Search artists or practices",
+    });
+    await search.fill("no-such-artist");
+    await page.getByText("No profiles match these filters.").waitFor();
+    assert.equal(await rows.count(), 0);
+    await search.fill("");
+    await page
+      .getByRole("button", { name: "Documented longevity", exact: true })
+      .click();
+    assert.ok((await rows.first().innerText()).includes("XCOPY"));
+    const year = page.getByRole("slider", { name: "Filter by event year" });
+    await year.focus();
+    await year.press("Home");
+    assert.equal(await year.inputValue(), "2010");
+    assert.equal(await rows.count(), 1);
+    await year.press("End");
+    assert.equal(await rows.count(), 8);
+    await page
+      .getByRole("button", { name: "Artist directory", exact: true })
+      .click();
+    await rows.filter({ hasText: "Bård Ionson" }).click();
+    const downloadPromise = page.waitForEvent("download");
+    await page
+      .getByRole("button", { name: "Download Bård Ionson research dossier" })
+      .click();
+    const download = await downloadPromise;
+    const dossier = JSON.parse(
+      await fs.readFile(await download.path(), "utf8"),
+    );
+    assert.equal(dossier.artist.id, "bard-ionson");
+    assert.ok(dossier.sources.length > 0);
+    await page
+      .getByRole("button", { name: "Exhibition connections", exact: true })
+      .click();
+    assert.equal(
+      await page
+        .getByRole("button", { name: "Sofia Crespo", exact: true })
+        .count(),
+      0,
+    );
+    await page
+      .getByRole("checkbox", { name: "Include shared programmes" })
+      .check();
+    await page
+      .getByRole("button", { name: "Sofia Crespo", exact: true })
+      .waitFor();
+    await page
+      .locator('section[aria-label="Bård Ionson research dossier"]')
+      .screenshot({ path: path.join(output, "connections.png") });
+    await page
+      .getByRole("button", { name: "Sofia Crespo", exact: true })
+      .click();
+    assert.equal(
+      await page
+        .getByRole("heading", { name: "Sofia Crespo", exact: true })
+        .count(),
+      1,
+    );
+    await page
+      .getByRole("button", { name: "Method & sources", exact: true })
+      .click();
+    await page
+      .getByRole("heading", { name: "Evidence before a score." })
+      .waitFor();
+    await page
+      .getByText("Editorial research desk · source reading & review", {
+        exact: true,
+      })
+      .click();
+    await page
+      .getByRole("textbox", { name: "Artist or subject" })
+      .fill("Sample artist");
+    await page
+      .getByRole("textbox", { name: "Source URL" })
+      .fill("https://example.org/research");
+    await page
+      .getByRole("textbox", { name: "Author", exact: true })
+      .fill("Example writer");
+    await page
+      .getByRole("textbox", { name: "Author relationship" })
+      .fill("curator");
+    await page
+      .getByRole("textbox", { name: "Source passage" })
+      .fill(
+        "In 2020 the sample artist exhibited paintings in a documented group exhibition.",
+      );
+    await page.getByLabel("Editor access token").fill("not-a-real-token");
+    await page
+      .getByRole("button", { name: "Prepare review draft", exact: true })
+      .click();
+    await page
+      .getByRole("status")
+      .filter({ hasText: "AI research is not connected yet." })
+      .waitFor();
+    await page.goto(
+      process.env.RESEARCH_URL || "http://localhost:3099/research",
+    );
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("heading", { name: "The Invisible Canon." }).waitFor();
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+      "Mobile page overflows horizontally",
+    );
+    await page.screenshot({
+      path: path.join(output, "mobile.png"),
+      fullPage: true,
+    });
+    const selects = page.getByRole("combobox", { name: "Medium" });
+    await selects.selectOption("Glitch");
+    assert.equal(await rows.count(), 1);
+    assert.ok((await rows.first().innerText()).includes("XCOPY"));
+    assert.deepEqual(errors, []);
+    console.log(
+      "Passed: directory, artist selection, empty state, longevity order, event-year filtering, JSON export, exhibition/programme distinctions, connection navigation, methodology, protected service message and mobile layout.",
+    );
+    console.log("Screenshots:", output);
+  } finally {
+    await browser.close();
+  }
+}
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

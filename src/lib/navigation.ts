@@ -5,6 +5,7 @@ export const mainNavigation = [
     { href: "/exhibitions", label: "Exhibitions" },
     { href: "/about", label: "About" },
     { href: "/news", label: "News & Press" },
+    { href: "/research", label: "Research" },
 ];
 
 export const studioInquiry = "mailto:Bard@bardIonson.com?subject=Studio%20inquiry";

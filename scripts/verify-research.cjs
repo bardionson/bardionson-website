@@ -1,0 +1,171 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const Module = require("node:module");
+const ts = require("typescript");
+function load(relative) {
+  const filename = path.join(process.cwd(), relative);
+  const compiled = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+      esModuleInterop: true,
+    },
+  }).outputText;
+  const child = new Module(filename, module);
+  child.filename = filename;
+  child.paths = module.paths;
+  child._compile(compiled, filename);
+  return child.exports;
+}
+async function main() {
+  const data = load("src/lib/research/data.ts");
+  assert.equal(
+    new Set(data.artists.map((item) => item.id)).size,
+    data.artists.length,
+  );
+  assert.equal(
+    new Set(data.sources.map((item) => item.id)).size,
+    data.sources.length,
+  );
+  for (const source of data.sources)
+    assert.equal(new URL(source.url).protocol, "https:");
+  for (const artist of data.artists) {
+    const records = data.artistEvents(artist.id);
+    assert.equal(
+      new Set(records.map((record) => record.id)).size,
+      records.length,
+    );
+    for (const record of records) {
+      assert.equal(record.artistId, artist.id);
+      assert.ok(record.year <= 2026);
+      for (const id of record.sourceIds)
+        assert.ok(data.sources.some((source) => source.id === id));
+    }
+  }
+  for (const show of data.exhibitions) {
+    for (const id of show.artistIds)
+      assert.ok(data.artists.some((artist) => artist.id === id));
+    assert.ok(data.sources.some((source) => source.id === show.sourceId));
+  }
+  assert.equal(data.connections("bard-ionson", 2019).length, 0);
+  assert.ok(
+    !data
+      .connections("bard-ionson", 2020)
+      .some((item) => item.artist.id === "sofia-crespo"),
+  );
+  assert.ok(
+    data
+      .connections("bard-ionson", 2020, true)
+      .some((item) => item.artist.id === "sofia-crespo"),
+  );
+  assert.ok(
+    !data
+      .connections("bard-ionson", 2026, true)
+      .some((item) => item.artist.id === "robbie-barrat"),
+  );
+  assert.equal(data.artistStats("xcopy", 2026).last, 2026);
+  assert.equal(data.artistStats("xcopy", 2019).last, 2010);
+  assert.equal(data.artistStats("yura-miron").practiceYears.length, 0);
+  assert.equal(data.selectArtists("longevity", "", "All", 2026)[0].id, "xcopy");
+  assert.equal(
+    data.selectArtists("directory", "no-such-artist", "All", 2026).length,
+    0,
+  );
+  const selected = data
+    .selectArtists("institutional", "", "All", 2026)
+    .map((item) => item.id);
+  assert.ok(selected.includes("bard-ionson") && selected.includes("xcopy"));
+  assert.ok(!selected.includes("robbie-barrat"));
+  const route = load("src/app/api/research/draft/route.ts");
+  const { NextRequest } = require("next/server");
+  const previous = {};
+  for (const name of [
+    "RESEARCH_ADMIN_TOKEN",
+    "RESEARCH_OPENROUTER_API_KEY",
+    "RESEARCH_MODEL",
+  ]) {
+    previous[name] = process.env[name];
+    delete process.env[name];
+  }
+  const oldFetch = global.fetch;
+  const token = "test-editor-token-".repeat(3);
+  const request = (body = {}, auth = token) =>
+    new NextRequest("http://localhost/api/research/draft", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${auth}`,
+      },
+      body: JSON.stringify(body),
+    });
+  try {
+    assert.equal((await route.POST(request())).status, 503);
+    process.env.RESEARCH_ADMIN_TOKEN = token;
+    process.env.RESEARCH_OPENROUTER_API_KEY = "dummy-never-sent";
+    process.env.RESEARCH_MODEL = "provider/model";
+    assert.equal((await route.POST(request({}, "wrong"))).status, 401);
+    assert.equal((await route.POST(request({}))).status, 400);
+    const body = {
+      subject: "Sample Artist",
+      sourceUrl: "https://example.org/source",
+      author: "Sample Critic",
+      relationship: "curator",
+      sourceText:
+        "In 2020 Sample Artist exhibited a series of paintings in a curated group exhibition.",
+    };
+    const claim = {
+      kind: "exhibition",
+      year: 2020,
+      summary: "The source reports a group exhibition in 2020.",
+      evidence: body.sourceText,
+      scope: "artist",
+    };
+    let calls = 0;
+    global.fetch = async (url, options) => {
+      calls++;
+      assert.equal(url, "https://openrouter.ai/api/v1/chat/completions");
+      const sent = JSON.parse(options.body);
+      assert.equal(sent.provider.require_parameters, true);
+      return Response.json({
+        model: "provider/model",
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                subject: body.subject,
+                claims: [claim],
+              }),
+            },
+          },
+        ],
+      });
+    };
+    const valid = await route.POST(request(body));
+    assert.equal(valid.status, 200);
+    const draft = await valid.json();
+    assert.ok(draft.warning.includes("Unpublished"));
+    assert.ok(!JSON.stringify(draft).includes(token));
+    assert.ok(!JSON.stringify(draft).includes("dummy-never-sent"));
+    claim.evidence = "A fabricated passage absent from the source text.";
+    assert.equal((await route.POST(request(body))).status, 502);
+    claim.evidence = body.sourceText;
+    for (let i = 0; i < 3; i++)
+      assert.equal((await route.POST(request(body))).status, 200);
+    assert.equal((await route.POST(request(body))).status, 429);
+    assert.equal(calls, 5);
+  } finally {
+    global.fetch = oldFetch;
+    for (const [name, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  }
+  console.log(
+    "Passed: source integrity, temporal filters, sparse coverage, exhibition/programme distinctions, institutional lenses, fail-closed AI access, exact evidence validation, secret exclusion and rate limiting. No provider requests made.",
+  );
+}
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

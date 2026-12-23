@@ -14,6 +14,7 @@ export interface SearchItem {
 }
 
 const curatedPages: SearchItem[] = [
+    { type: "project", slug: "invisible-canon-research", title: "The Invisible Canon — Artist Research", excerpt: "Artist directory, career timelines, exhibition connections and institutional contexts. Public research preview.", date: "2026-12-23", url: "/research" },
     {
         type: 'project',
         slug: 'balloons-in-the-sky',
