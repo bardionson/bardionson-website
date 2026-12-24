@@ -67,6 +67,61 @@ export interface GalleryRepresentation {
   endYear?: number;
   sourceIds: string[];
 }
+interface CuratorialReading {
+  title: string;
+  kind: string;
+  description: string;
+  year?: number;
+  sourceIds: string[];
+}
+
+const curatorialReadings: Record<string, CuratorialReading[]> = {
+  "bard-ionson": [
+    {
+      title: "Battledore",
+      kind: "Collector’s essay",
+      year: 2023,
+      description:
+        "Robert Bolick reads the augmented-reality alphabet through the history of the hornbook. He connects the letters’ transformation into corporate imagery with what children learn from digital devices and asks how the physical object complicates the NFT’s claim to ownership.",
+      sourceIds: ["bolick"],
+    },
+    {
+      title: "Global Reality",
+      kind: "Collection interpretation",
+      description:
+        "The Edicurial Collection reads the AI-distorted film footage as an invitation to look past the influence of money, power and technology and consider how people might see the world collectively.",
+      sourceIds: ["edicurial-global-reality"],
+    },
+    {
+      title: "Painting with Fire",
+      kind: "Curated collection essay",
+      year: 2023,
+      description:
+        "Sovrn frames fire as a way to compare generations of GANs. Its essay reads the noise and abstraction associated with older models as deliberate artistic choices and links the recurring motif to invention and destruction.",
+      sourceIds: ["sovrn-painting-with-fire"],
+    },
+    {
+      title: "Bård Ionson at MoCDA",
+      kind: "Institutional artist profile",
+      description:
+        "MoCDA describes GANs as collaborators in Ionson’s practice across images and writing, with generation by the model and imagination by the artist shaping the result.",
+      sourceIds: ["mocda-bard-profile"],
+    },
+    {
+      title: "Art for Space",
+      kind: "Curatorial exhibition context",
+      year: 2020,
+      description:
+        "Chiara Braidotti and Serena Tabacchi explain how the show paired curators’ picks with high-selling early SuperRare works. MoCDA lists Ionson among the exhibiting artists. The studio’s exhibition archive identifies Lake of Styx.",
+      sourceIds: ["mocda-art-for-space", "exhibitions"],
+    },
+  ],
+};
+
+export function artistCuratorialReadings(id: string) {
+  return curatorialReadings[id] ?? [];
+}
+
 export const RESEARCH_AS_OF = "2026-12-23";
 export const sources: ResearchSource[] = [
   {
@@ -146,6 +201,34 @@ export const sources: ResearchSource[] = [
     url: "https://books-on-books.com/2023/07/09/books-on-books-collection-bard-ionson/",
     relationship: "Collector and curator; later donor",
     note: "The 2023 account discusses a future donation, not proof of a completed accession at that date.",
+  },
+  {
+    id: "edicurial-global-reality",
+    title: "Global Reality · The Edicurial Collection",
+    url: "https://www.edicurial.com/collection-gallery-1/global-reality-bard-ionson",
+    relationship:
+      "Collection publishing its interpretation of a work it acquired",
+    note: "March 2021 is the acquisition date. The text’s publication date is unspecified.",
+  },
+  {
+    id: "sovrn-painting-with-fire",
+    title: "Painting with Fire · Sovrn",
+    url: "https://www.sovrn.art/curated/painting-with-fire/",
+    relationship: "Curated collection presentation by the publishing platform",
+    note: "The page dates the release to December 2023.",
+  },
+  {
+    id: "mocda-bard-profile",
+    title: "Bård Ionson · MoCDA",
+    url: "https://www.mocda.org/artists/b%C3%A5rd-ionson",
+    relationship: "Institutional artist profile",
+  },
+  {
+    id: "mocda-art-for-space",
+    title: "Art for Space · MoCDA",
+    url: "https://www.mocda.org/exhibitions/art-for-space",
+    relationship: "Exhibition essay by Chiara Braidotti and Serena Tabacchi",
+    note: "The public exhibition text describes the role of work captions and names the artists in the show.",
   },
   {
     id: "bard-collection",

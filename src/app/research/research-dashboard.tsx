@@ -16,6 +16,7 @@ import {
   exhibitions,
   institutions,
   sources,
+  artistCuratorialReadings,
   artistGalleryRepresentations,
   artistStats,
   connections,
@@ -114,6 +115,7 @@ export default function ResearchDashboard({
   );
   const active = listed.find((artist) => artist.id === selected) ?? listed[0];
   const stats = active ? artistStats(active.id, year) : null;
+  const readings = active ? artistCuratorialReadings(active.id) : [];
   const representations = active ? artistGalleryRepresentations(active.id) : [];
   const chartStart = stats?.first ?? FIRST_RECORDED_YEAR;
   const peers = active ? connections(active.id, year, programmes) : [];
@@ -131,6 +133,7 @@ export default function ResearchDashboard({
     const sourceIds = new Set([
       ...stats.records.flatMap((event) => event.sourceIds),
       ...(active.feature?.sourceIds ?? []),
+      ...readings.flatMap((reading) => reading.sourceIds),
       ...representations.flatMap((record) => record.sourceIds),
     ]);
     const payload = {
@@ -141,6 +144,7 @@ export default function ResearchDashboard({
         "Provisional seed archive; no market research or predictive model. Event-year filtering is not a historical information backtest.",
       events: stats.records,
       galleryRepresentations: representations,
+      curatorialReadings: readings,
       exhibitions: exhibitions.filter(
         (show) => show.year <= year && show.artistIds.includes(active.id),
       ),
@@ -777,6 +781,26 @@ export default function ResearchDashboard({
                       </p>
                     )}
                   </section>
+                  {readings.length > 0 && (
+                    <section className={styles.institutions}>
+                      <h3>Curatorial writing</h3>
+                      {readings.map((reading) => (
+                        <div key={reading.title}>
+                          <h4>{reading.title}</h4>
+                          <p>{reading.description}</p>
+                          <small>
+                            {reading.kind}
+                            {reading.year && ` · ${reading.year}`}
+                          </small>
+                          <div className={styles.sourceLinks}>
+                            {reading.sourceIds.map((id) => (
+                              <SourceLink key={id} id={id} />
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </section>
+                  )}
                   <section className={styles.gaps}>
                     <h3>What we still need to establish</h3>
                     <ul>
