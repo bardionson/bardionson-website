@@ -22,7 +22,7 @@ Curated by Julia Staudach (collection founded by Alfred Weidinger)
 
 ### Featured Work: *Alternate Fires* (from *Painting With Fire*)
 
-The Francisco Carolinum acquired *Alternate Fires* (*Painting With Fire* #166, 2023) in December 2023 for its permanent collection of photography and media art. Made during a 128-pixel DCGAN run at epoch 101, a generator sizing bug broke the flame out of a single composition into an 8 × 8 grid of 64 distinct fires. In the collection’s on-chain metadata, the work’s *Historic Event* points to Linda Dounia’s *Dust Is Hard to Breathe* (2022).
+The Francisco Carolinum holds *Alternate Fires* (*Painting With Fire* #166, 2023) in its permanent collection of photography and media art through a donation organised by Sovrn. The [Ethereum transfer](https://etherscan.io/tx/0x926bea73057d8e4b79ee21ccd66a1190ad72960aff0debbf7eb5ee3beae81aef) is dated December 7, 2025. Made during a 128-pixel DCGAN run at epoch 101, a generator sizing bug broke the flame out of a single composition into an 8 × 8 grid of 64 distinct fires. In the collection’s on-chain metadata, the work’s *Historic Event* points to Linda Dounia’s *Dust Is Hard to Breathe* (2022).
 
 Read the technical story behind the work in [Painting With Fire: A History in GANs](/process/painting-with-fire#alternate-fires), or explore the [Painting With Fire project archive](/projects/painting-with-fire).
 
