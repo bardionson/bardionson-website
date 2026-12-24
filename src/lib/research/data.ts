@@ -251,6 +251,31 @@ export const sources: ResearchSource[] = [
     relationship: "Artist's own documentation",
   },
   {
+    id: "bard-cv",
+    title: "Bård Ionson · curriculum vitae",
+    url: "https://bardionson.art/cv",
+    relationship: "Artist's exhibition record",
+  },
+  {
+    id: "ethdenver-auction",
+    title: "ETHDenver 2020 Art Gallery Auction · OpenSea",
+    url: "https://opensea.io/collection/ethdenver-2020-art-gallery-auction",
+    relationship: "Auction collection published by IRL Art",
+  },
+  {
+    id: "ethangelist-auction",
+    title: "Ethangelist and Ethangelist Video · auction listings",
+    url: "https://opensea.io/collection/ethdenver-2020-art-gallery-auction?page=2",
+    relationship: "Auction listings and marketplace sale history",
+    note: "The collection contains separate Ethangelist and Ethangelist Video entries. The displayed 2.50 WETH last sale is for Ethangelist Video.",
+  },
+  {
+    id: "ethdenver-beeple",
+    title: "Beeple’s early NFT auctions · FutureLearn",
+    url: "https://www.futurelearn.com/info/courses/nfts-a-practical-guide/0/steps/307430",
+    relationship: "Course article naming Beeple’s works at ETHDenver 2020",
+  },
+  {
     id: "balloons",
     title: "Balloons In The Sky · process documentation",
     url: "https://bardionson.art/balloons-in-the-sky",
@@ -613,6 +638,15 @@ export const events: CareerEvent[] = [
     "practice",
     ["bard-bio"],
     "artist-reported",
+  ),
+  e(
+    "b20-ethdenver",
+    "bard-ionson",
+    2020,
+    "Ethangelist at ETHDenver",
+    "Ionson exhibited Ethangelist in Denver. The ETHDenver Art Gallery Auction catalogues Ethangelist and Ethangelist Video, and includes Beeple’s SUPER EXTRACTION. OpenSea lists a last sale of 2.50 WETH for Ethangelist Video.",
+    "exhibition",
+    ["bard-cv", "ethdenver-auction", "ethangelist-auction", "ethdenver-beeple"],
   ),
   e(
     "b20",
