@@ -49,6 +49,7 @@ export interface ResearchExhibition {
   artistIds: string[];
   institutionId?: string;
   sourceId: string;
+  supportingSourceIds?: string[];
   note: string;
 }
 export interface ResearchInstitution {
@@ -257,6 +258,26 @@ export const sources: ResearchSource[] = [
     relationship: "Artist's exhibition record",
   },
   {
+    id: "ethdenver-2019-recap",
+    title: "ETHDenver 2019 recap · Zack Yanger",
+    url: "https://medium.com/@YackZanger/ethdenver-recap-a-weekend-jam-packed-with-creativity-f6b5c4e8d1e9",
+    relationship: "SuperRare participant’s contemporary recap",
+  },
+  {
+    id: "ethdenver-2019-makerspace",
+    title: "The MakerSpace at ETHDenver 2019 · Jessica Angel",
+    url: "https://medium.com/artproject/an-interdisciplinary-ensemble-b882bf428d46",
+    relationship:
+      "MakerSpace organizer’s account of the gallery and its art programme",
+  },
+  {
+    id: "cuttini-defined",
+    title: "Defined Undefined · SuperRare",
+    url: "https://superrare.com/curation/editorial/4532",
+    relationship: "Platform editorial promoting the artist talk and release",
+    note: "The text dates the talk and release to December 2020.",
+  },
+  {
     id: "ethdenver-auction",
     title: "ETHDenver 2020 Art Gallery Auction · OpenSea",
     url: "https://opensea.io/collection/ethdenver-2020-art-gallery-auction",
@@ -443,6 +464,19 @@ export const artists: ResearchArtist[] = [
       "This archive is hosted by the artist; inclusion is disclosed and is not independent endorsement.",
       "Bodleian accession and Alternate Fires acquisition route need institutional records.",
       "Sales and private transactions have not been researched.",
+    ],
+  },
+  {
+    id: "mattia-cuttini",
+    name: "Mattia Cuttini",
+    initials: "MC",
+    aliases: ["mattiac"],
+    tags: ["AI", "Crypto art", "Media art"],
+    description:
+      "Cuttini works with rubber stamps, distortion and machine-generated patterns, using errors in reproduction as part of the image.",
+    color: "#dfc3a8",
+    gaps: [
+      "The archive documents the Bufficorn exhibit and two 2020 projects. Recent work and collection history need further research.",
     ],
   },
   {
@@ -731,6 +765,24 @@ export const events: CareerEvent[] = [
     "francisco",
   ),
   e(
+    "cuttini-art-for-space",
+    "mattia-cuttini",
+    2020,
+    "Art for Space",
+    "MoCDA lists Cuttini among the exhibiting artists in its study comparing curators’ picks with high-selling early SuperRare work.",
+    "exhibition",
+    ["mocda-art-for-space"],
+  ),
+  e(
+    "cuttini-defined",
+    "mattia-cuttini",
+    2020,
+    "Defined Undefined",
+    "Cuttini fed hand-stamped images into Playform to explore how machine-generated patterns and glitches transform the marks made by hand.",
+    "practice",
+    ["cuttini-defined"],
+  ),
+  e(
     "r18",
     "robbie-barrat",
     2018,
@@ -979,6 +1031,17 @@ export const events: CareerEvent[] = [
 ];
 export const exhibitions: ResearchExhibition[] = [
   {
+    id: "ethdenver-bufficorn-2019",
+    title: "SuperRare Bufficorn exhibition",
+    year: 2019,
+    venue: "ETHDenver MakerSpace, Denver",
+    kind: "exhibition",
+    artistIds: ["bard-ionson", "mattia-cuttini"],
+    sourceId: "ethdenver-2019-recap",
+    supportingSourceIds: ["ethdenver-2019-makerspace", "bard-cv"],
+    note: "Ionson’s CV lists Bufficorn. SuperRare’s recap names Mattia Cuttini’s The Dark Side of the Bufficorn as the winning work. These are the two tracked artists with a documented link to this exhibit.",
+  },
+  {
     id: "sr-exhibition",
     title: "Generative & AI Art Exhibit",
     year: 2020,
@@ -1109,7 +1172,7 @@ export function artistEvents(id: string) {
       title: show.title,
       description: `${show.venue}. ${show.note}`,
       kind: "exhibition",
-      sourceIds: [show.sourceId],
+      sourceIds: [show.sourceId, ...(show.supportingSourceIds ?? [])],
       status: "source-checked",
       institutionId: show.institutionId,
     }));

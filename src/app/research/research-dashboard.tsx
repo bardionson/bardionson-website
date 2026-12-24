@@ -700,7 +700,12 @@ export default function ResearchDashboard({
                                   </p>
                                   <small>{show.note}</small>
                                   <div className={styles.sourceLinks}>
-                                    <SourceLink id={show.sourceId} />
+                                    {[
+                                      show.sourceId,
+                                      ...(show.supportingSourceIds ?? []),
+                                    ].map((id) => (
+                                      <SourceLink key={id} id={id} />
+                                    ))}
                                   </div>
                                 </div>
                               ))}

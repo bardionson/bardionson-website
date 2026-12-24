@@ -26,7 +26,7 @@ async function main() {
     );
     await page.getByRole("heading", { name: "The Invisible Canon." }).waitFor();
     const rows = page.locator('aside[aria-label="Artist directory"] button');
-    assert.equal(await rows.count(), 11);
+    assert.equal(await rows.count(), 12);
     await page.screenshot({
       path: path.join(output, "desktop.png"),
       fullPage: true,
@@ -66,7 +66,7 @@ async function main() {
     assert.equal(await year.inputValue(), "1976");
     assert.equal(await rows.count(), 1);
     await year.press("End");
-    assert.equal(await rows.count(), 11);
+    assert.equal(await rows.count(), 12);
     await page
       .getByRole("button", { name: "Worth Revisiting", exact: true })
       .click();
@@ -113,6 +113,9 @@ async function main() {
         .count(),
       0,
     );
+    await page
+      .getByRole("button", { name: "Mattia Cuttini", exact: true })
+      .waitFor();
     await page
       .getByRole("checkbox", { name: "Include shared programmes" })
       .check();

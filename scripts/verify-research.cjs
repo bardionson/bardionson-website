@@ -66,9 +66,13 @@ async function main() {
   for (const show of data.exhibitions) {
     for (const id of show.artistIds)
       assert.ok(data.artists.some((artist) => artist.id === id));
-    assert.ok(data.sources.some((source) => source.id === show.sourceId));
+    for (const id of [show.sourceId, ...(show.supportingSourceIds ?? [])])
+      assert.ok(data.sources.some((source) => source.id === id));
   }
-  assert.equal(data.connections("bard-ionson", 2019).length, 0);
+  assert.deepEqual(
+    data.connections("bard-ionson", 2019).map((item) => item.artist.id),
+    ["mattia-cuttini"],
+  );
   assert.ok(
     !data
       .connections("bard-ionson", 2020)
