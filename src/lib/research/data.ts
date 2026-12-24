@@ -78,6 +78,15 @@ interface CuratorialReading {
 }
 
 const curatorialReadings: Record<string, CuratorialReading[]> = {
+  "oficinas-tk": [
+    {
+      title: "Still Life",
+      kind: "Critical essay",
+      description:
+        "Wang Xiang reads the golden apple in the foreground and a blurred work by Max Osiris in the background as an alchemical transformation of a nineteenth-century portrait.",
+      sourceIds: ["oficinas-pioneers"],
+    },
+  ],
   "bard-ionson": [
     {
       title: "Battledore",
@@ -269,6 +278,26 @@ export const sources: ResearchSource[] = [
     url: "https://medium.com/artproject/an-interdisciplinary-ensemble-b882bf428d46",
     relationship:
       "MakerSpace organizer’s account of the gallery and its art programme",
+  },
+  {
+    id: "oficinas-pioneers",
+    title: "Among the Pioneers · Wang Xiang",
+    url: "https://superrare.com/curation/editorial/86",
+    relationship: "Critical essay published by SuperRare",
+    note: "The text dates Still Life to February 2019.",
+  },
+  {
+    id: "oficinas-raster",
+    title: "Oficinas TK · Raster",
+    url: "https://www.raster.art/artist/oficinas-tk/about",
+    relationship: "Marketplace profile and bibliography",
+  },
+  {
+    id: "kunsthalle-dyor",
+    title: "DYOR · Kunsthalle Zürich",
+    url: "https://dyor.kunsthallezurich.ch/",
+    relationship:
+      "Exhibition organiser’s roster and 24 Seeders programme notes",
   },
   {
     id: "cuttini-defined",
@@ -464,6 +493,27 @@ export const artists: ResearchArtist[] = [
       "This archive is hosted by the artist; inclusion is disclosed and is not independent endorsement.",
       "Bodleian accession and Alternate Fires acquisition route need institutional records.",
       "Sales and private transactions have not been researched.",
+    ],
+  },
+  {
+    id: "oficinas-tk",
+    name: "Oficinas TK",
+    initials: "OT",
+    tags: ["Crypto art", "Media art"],
+    aliases: ["oficinastk", "Rodolfo Oliveira"],
+    description:
+      "A digital artist and exhibition maker whose work brings geometry and esoteric imagery into ordinary subjects.",
+    color: "#dfbd86",
+    feature: {
+      selected: true,
+      reason:
+        "Start with Still Life. A golden apple sits in front of a blurred portrait reworked by Max Osiris, inviting a second look at how images change hands and meanings. Then trace the virtual exhibition spaces Oficinas TK built for other artists.",
+      sourceIds: ["oficinas-pioneers", "oficinas-raster", "kunsthalle-dyor"],
+      disclosure:
+        "Selected by Bård Ionson, who was also featured in Matt Kane’s presentation at DYOR.",
+    },
+    gaps: [
+      "The full Thoreau Centre exhibition roster and recent work need further research.",
     ],
   },
   {
@@ -765,6 +815,24 @@ export const events: CareerEvent[] = [
     "francisco",
   ),
   e(
+    "oficinas-still-life",
+    "oficinas-tk",
+    2019,
+    "Still Life",
+    "Wang Xiang dates the work to February 2019 and discusses how it draws on still-life painting and a digital work by Max Osiris.",
+    "practice",
+    ["oficinas-pioneers"],
+  ),
+  e(
+    "oficinas-thoreau",
+    "oficinas-tk",
+    2019,
+    "Thoreau Centre for the Blockchain Arts founded",
+    "Raster dates the founding to 2019. Wang Xiang describes the virtual exhibition spaces in Cryptovoxels and Decentraland as a way to present and preserve other crypto artists’ work.",
+    "programme",
+    ["oficinas-raster", "oficinas-pioneers"],
+  ),
+  e(
     "cuttini-art-for-space",
     "mattia-cuttini",
     2020,
@@ -1030,6 +1098,22 @@ export const events: CareerEvent[] = [
   ),
 ];
 export const exhibitions: ResearchExhibition[] = [
+  {
+    id: "dyor-matt-kane-24-seeders",
+    title: "DYOR · 24 Seeders, Matt Kane presentation",
+    year: 2022,
+    venue: "Kunsthalle Zürich",
+    kind: "exhibition",
+    artistIds: [
+      "bard-ionson",
+      "oficinas-tk",
+      "lawrence-lee",
+      "gisel-florez",
+      "xcopy",
+    ],
+    sourceId: "kunsthalle-dyor",
+    note: "Kunsthalle Zürich names these artists among those featured in Matt Kane’s presentation within 24 Seeders, part of the exhibition curated by Nina Roehrs.",
+  },
   {
     id: "ethdenver-bufficorn-2019",
     title: "SuperRare Bufficorn exhibition",

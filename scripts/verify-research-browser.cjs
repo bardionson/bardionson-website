@@ -26,7 +26,7 @@ async function main() {
     );
     await page.getByRole("heading", { name: "The Invisible Canon." }).waitFor();
     const rows = page.locator('aside[aria-label="Artist directory"] button');
-    assert.equal(await rows.count(), 12);
+    assert.equal(await rows.count(), 13);
     await page.screenshot({
       path: path.join(output, "desktop.png"),
       fullPage: true,
@@ -66,11 +66,11 @@ async function main() {
     assert.equal(await year.inputValue(), "1976");
     assert.equal(await rows.count(), 1);
     await year.press("End");
-    assert.equal(await rows.count(), 12);
+    assert.equal(await rows.count(), 13);
     await page
       .getByRole("button", { name: "Worth Revisiting", exact: true })
       .click();
-    assert.equal(await rows.count(), 3);
+    assert.equal(await rows.count(), 4);
     await rows.filter({ hasText: "Lawrence W. Lee" }).click();
     await page.getByText("First solo exhibition", { exact: true }).waitFor();
     await page.getByRole("link", { name: "Profile" }).click();

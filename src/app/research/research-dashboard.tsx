@@ -47,7 +47,7 @@ const lenses: { id: DiscoveryLens; label: string; description: string }[] = [
     id: "worth-revisiting",
     label: "Worth Revisiting",
     description:
-      "Three editorial selections, each with a work to start from and a reason to spend time with it. The date filter applies to their career records.",
+      "Editorial selections, each with a work to start from and a reason to spend time with it. The date filter applies to their career records.",
   },
   {
     id: "longevity",

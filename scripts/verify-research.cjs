@@ -104,7 +104,7 @@ async function main() {
       .selectArtists("worth-revisiting", "", "All", 2026)
       .map((artist) => artist.id)
       .sort(),
-    ["brandi-kyle", "lawrence-lee", "nissla"],
+    ["brandi-kyle", "lawrence-lee", "nissla", "oficinas-tk"],
   );
   assert.equal(
     data.selectArtists("directory", "placeofmany", "All", 2026)[0].id,
