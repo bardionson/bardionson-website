@@ -763,7 +763,9 @@ export default function ResearchDashboard({
                             {" · "}
                             {record.scope === "artist"
                               ? "Artist representation"
-                              : "Selected works"}
+                              : record.workTitle
+                                ? `Selected work · ${record.workTitle}`
+                                : "Selected works"}
                             {record.startYear && ` · Since ${record.startYear}`}
                             {record.endYear && ` · Ended ${record.endYear}`}
                           </p>

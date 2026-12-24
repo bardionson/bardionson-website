@@ -62,6 +62,7 @@ export interface GalleryRepresentation {
   gallery: string;
   status: "current" | "former";
   scope: "artist" | "selected-works";
+  workTitle?: string;
   checkedOn: string;
   startYear?: number;
   endYear?: number;
@@ -304,16 +305,30 @@ export const sources: ResearchSource[] = [
     relationship: "Gallery artist page",
   },
   {
-    id: "bard-gallery-portfolio",
-    title: "Bård Ionson · studio portfolio",
-    url: "https://bardionson.art/portfolio",
-    relationship: "Artist's account of selected works represented by Raster",
+    id: "hash-balloons",
+    title: "Balloons In The Sky · project site",
+    url: "https://www.inthesky.art/about",
+    relationship:
+      "Artist’s project page identifies HASH Gallery as the contact for the installation",
+  },
+  {
+    id: "hash-nfc",
+    title: "Bård & Jennifer Ionson presented by HASH Gallery · NFC Summit",
+    url: "https://nfc26-art-catalogue.nfcsummit.com/exhibition/bard-jennifer-ionson-presented-by-hash-gallery",
+    relationship:
+      "Fair catalogue documenting the gallery’s presentation of the installation in Lisbon in 2026",
+  },
+  {
+    id: "hash-gallery",
+    title: "HASH Gallery",
+    url: "https://www.hashgallery.digital/",
+    relationship: "Gallery website",
   },
   {
     id: "raster-bard",
-    title: "Bård Ionson · Raster Gallery",
+    title: "Bård Ionson · Raster",
     url: "https://www.raster.art/artist/bard-ionson",
-    relationship: "Gallery artist page",
+    relationship: "Digital art aggregator and marketplace profile",
   },
   {
     id: "lee-convergence",
@@ -1036,11 +1051,12 @@ export const galleryRepresentations: GalleryRepresentation[] = [
   },
   {
     artistId: "bard-ionson",
-    gallery: "Raster Gallery",
+    gallery: "HASH Gallery",
     status: "current",
     scope: "selected-works",
+    workTitle: "Balloons In The Sky",
     checkedOn: "2026-12-23",
-    sourceIds: ["bard-gallery-portfolio", "raster-bard"],
+    sourceIds: ["hash-balloons", "hash-nfc", "hash-gallery"],
   },
 ];
 

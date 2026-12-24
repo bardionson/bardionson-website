@@ -86,7 +86,7 @@ async function main() {
       .click();
     await rows.filter({ hasText: "Bård Ionson" }).click();
     await page
-      .getByRole("heading", { name: "Raster Gallery", exact: true })
+      .getByRole("heading", { name: "HASH Gallery", exact: true })
       .waitFor();
     const downloadPromise = page.waitForEvent("download");
     await page
@@ -99,7 +99,11 @@ async function main() {
     assert.equal(dossier.artist.id, "bard-ionson");
     assert.ok(dossier.sources.length > 0);
     assert.equal(dossier.galleryRepresentations[0].scope, "selected-works");
-    assert.ok(dossier.sources.some((source) => source.id === "raster-bard"));
+    assert.equal(
+      dossier.galleryRepresentations[0].workTitle,
+      "Balloons In The Sky",
+    );
+    assert.ok(dossier.sources.some((source) => source.id === "hash-nfc"));
     await page
       .getByRole("button", { name: "Exhibition connections", exact: true })
       .click();

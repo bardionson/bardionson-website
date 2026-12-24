@@ -125,11 +125,16 @@ export default function PortfolioPage() {
                 </section>
 
                 <section id="galleries" aria-labelledby="galleries-title" className="mt-20 pt-12 border-t border-white/10 scroll-mt-24">
-                    <h2 id="galleries-title" className="text-2xl font-bold mb-8">Galleries</h2>
+                    <h2 id="galleries-title" className="text-2xl font-bold mb-8">Galleries and platforms</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <a href="https://www.hashgallery.digital/" target="_blank" rel="noreferrer" className="glassmorphism rounded-2xl p-8 hover:border-primary/40 transition-all group">
+                            <h3 className="text-xl font-bold group-hover:text-primary transition-colors mb-2">HASH Gallery</h3>
+                            <p className="text-white/50 text-sm leading-relaxed">Represents Balloons In The Sky, an installation by Bård and Jennifer Ionson.</p>
+                            <span className="inline-block mt-4 text-primary text-sm">hashgallery.digital →</span>
+                        </a>
                         <a href="https://www.raster.art/artist/bard-ionson" target="_blank" rel="noreferrer" className="glassmorphism rounded-2xl p-8 hover:border-primary/40 transition-all group">
-                            <h3 className="text-xl font-bold group-hover:text-primary transition-colors mb-2">Raster Gallery</h3>
-                            <p className="text-white/50 text-sm leading-relaxed">Selected works represented at Raster, a leading crypto art gallery.</p>
+                            <h3 className="text-xl font-bold group-hover:text-primary transition-colors mb-2">Raster</h3>
+                            <p className="text-white/50 text-sm leading-relaxed">Browse works across chains and marketplaces on Raster.</p>
                             <span className="inline-block mt-4 text-primary text-sm">raster.art →</span>
                         </a>
                         <a href="https://superrare.com/bardionson" target="_blank" rel="noreferrer" className="glassmorphism rounded-2xl p-8 hover:border-primary/40 transition-all group">
