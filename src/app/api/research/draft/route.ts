@@ -29,7 +29,13 @@ function normalise(text: string) {
 }
 export async function POST(request: NextRequest) {
   const expected = process.env.RESEARCH_ADMIN_TOKEN;
-  const key = process.env.RESEARCH_OPENROUTER_API_KEY;
+  const provider = process.env.RESEARCH_PROVIDER?.trim() || "openrouter";
+  if (provider !== "openai" && provider !== "openrouter")
+    return reply("Research provider configuration is invalid.", 503);
+  const direct = provider === "openai";
+  const key = direct
+    ? process.env.RESEARCH_OPENAI_API_KEY
+    : process.env.RESEARCH_OPENROUTER_API_KEY;
   const model = process.env.RESEARCH_MODEL;
   if (!expected || expected.length < 32 || !key || !model)
     return reply(
@@ -129,7 +135,9 @@ export async function POST(request: NextRequest) {
   };
   try {
     const response = await fetch(
-      "https://openrouter.ai/api/v1/chat/completions",
+      direct
+        ? "https://api.openai.com/v1/chat/completions"
+        : "https://openrouter.ai/api/v1/chat/completions",
       {
         method: "POST",
         cache: "no-store",
@@ -137,14 +145,20 @@ export async function POST(request: NextRequest) {
         headers: {
           Authorization: `Bearer ${key}`,
           "Content-Type": "application/json",
-          "HTTP-Referer": "https://bardionson.art",
-          "X-Title": "Invisible Canon Editorial Research",
+          ...(!direct && {
+            "HTTP-Referer": "https://bardionson.art",
+            "X-Title": "Invisible Canon Editorial Research",
+          }),
         },
         body: JSON.stringify({
           model,
-          provider: { require_parameters: true },
-          temperature: 0,
-          max_tokens: 1800,
+          ...(direct
+            ? { max_completion_tokens: 4096, store: false }
+            : {
+                provider: { require_parameters: true },
+                temperature: 0,
+                max_tokens: 1800,
+              }),
           response_format: {
             type: "json_schema",
             json_schema: { name: "source_reading", strict: true, schema },

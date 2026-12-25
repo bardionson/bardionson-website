@@ -1,6 +1,6 @@
 # Invisible Canon public research preview
 
-Route: /research. Eleven artist dossiers, including three editorial selections under Worth Revisiting.
+Route: /research. Artist dossiers and editorial selections under Worth Revisiting.
 
 ## Data and editorial workflow
 
@@ -12,11 +12,16 @@ Institutional recognition separates specialist context and relationship type. No
 
 ## Optional AI source-reading service
 
-The public dashboard needs no AI credentials. POST /api/research/draft is disabled until ALL three variables are configured in the website's Vercel project:
+The public dashboard needs no AI credentials. Configure the editorial service in Vercel Production and redeploy.
 
-- RESEARCH_OPENROUTER_API_KEY: server-only provider credential, preferably separate from Tape T, with a provider-side spending limit.
-- RESEARCH_MODEL: exact OpenRouter model identifier whose selected provider supports strict JSON-schema outputs. No model is hardcoded; compare models using the same manually reviewed examples before selecting one.
-- RESEARCH_ADMIN_TOKEN: a random editor token at least 32 characters long. Generate locally and keep out of source control. Enter it only in the editorial form; it is held in form memory and sent over HTTPS to this endpoint.
+| Variable | Direct OpenAI setting |
+| --- | --- |
+| `RESEARCH_PROVIDER` | `openai` |
+| `RESEARCH_OPENAI_API_KEY` | A server-side key from the OpenAI API project in the organization that holds the credits |
+| `RESEARCH_MODEL` | A direct OpenAI model ID that supports strict structured outputs, such as `gpt-6-sol` |
+| `RESEARCH_ADMIN_TOKEN` | A random secret of at least 32 characters. Enter it only in the editorial form. |
+
+For OpenRouter, use `RESEARCH_PROVIDER=openrouter`, `RESEARCH_OPENROUTER_API_KEY`, and an OpenRouter model ID. An unset provider preserves the previous OpenRouter configuration. Calls use the configured provider only.
 
 Never use NEXT_PUBLIC_ for these values. Never export the website environment to a public file. Secrets are not returned to the browser or logged by this route. No Tape T variables are modified by this implementation.
 
@@ -27,6 +32,8 @@ Per-instance throttling is not a distributed quota: use a dedicated provider spe
 The editorial desk shows proposals and supporting passages, lets the editor accept/reject each for a draft, then downloads review JSON. Decisions are in-memory browser session state only until exported; accepting is not public publication or an independent fact check. Add approved records to data.ts through code review for this pilot.
 
 The service does not yet search, crawl, schedule, verify linked-page contents, run Google search, build market histories or predict success. No Google key is required for this stage. Google discovery can later be a separate adapter with source attribution and deduplication.
+
+[Martin Lukas Ostachowski’s History of Crypto Art and NFTs](https://mlo.art/research/history-of-crypto-art/) is a seed source for discovering artists with documented early visibility. Follow the linked primary sources and check later activity before drawing conclusions about an artist’s visibility today.
 
 ## Verification
 

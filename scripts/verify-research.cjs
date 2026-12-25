@@ -131,6 +131,8 @@ async function main() {
   const previous = {};
   for (const name of [
     "RESEARCH_ADMIN_TOKEN",
+    "RESEARCH_PROVIDER",
+    "RESEARCH_OPENAI_API_KEY",
     "RESEARCH_OPENROUTER_API_KEY",
     "RESEARCH_MODEL",
   ]) {
@@ -170,6 +172,44 @@ async function main() {
       evidence: body.sourceText,
       scope: "artist",
     };
+    process.env.RESEARCH_PROVIDER = "openai";
+    process.env.RESEARCH_MODEL = "gpt-6-sol";
+    assert.equal((await route.POST(request(body))).status, 503);
+    process.env.RESEARCH_OPENAI_API_KEY = "direct-test-key";
+    let directCalls = 0;
+    global.fetch = async (url, options) => {
+      directCalls++;
+      assert.equal(url, "https://api.openai.com/v1/chat/completions");
+      assert.equal(options.headers.Authorization, "Bearer direct-test-key");
+      assert.equal(options.headers["HTTP-Referer"], undefined);
+      const sent = JSON.parse(options.body);
+      assert.equal(sent.model, "gpt-6-sol");
+      assert.equal(sent.store, false);
+      assert.equal(sent.max_completion_tokens, 4096);
+      assert.equal(sent.provider, undefined);
+      assert.equal(sent.temperature, undefined);
+      assert.equal(sent.response_format.json_schema.strict, true);
+      return Response.json({
+        model: "gpt-6-sol",
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                subject: body.subject,
+                claims: [claim],
+              }),
+            },
+          },
+        ],
+      });
+    };
+    assert.equal((await route.POST(request(body, "wrong"))).status, 401);
+    const direct = await route.POST(request(body));
+    assert.equal(direct.status, 200);
+    assert.ok(!JSON.stringify(await direct.json()).includes("direct-test-key"));
+    assert.equal(directCalls, 1);
+    delete process.env.RESEARCH_PROVIDER;
+    process.env.RESEARCH_MODEL = "provider/model";
     let calls = 0;
     global.fetch = async (url, options) => {
       calls++;
@@ -199,10 +239,10 @@ async function main() {
     claim.evidence = "A fabricated passage absent from the source text.";
     assert.equal((await route.POST(request(body))).status, 502);
     claim.evidence = body.sourceText;
-    for (let i = 0; i < 3; i++)
+    for (let i = 0; i < 2; i++)
       assert.equal((await route.POST(request(body))).status, 200);
     assert.equal((await route.POST(request(body))).status, 429);
-    assert.equal(calls, 5);
+    assert.equal(calls, 4);
   } finally {
     global.fetch = oldFetch;
     for (const [name, value] of Object.entries(previous)) {

@@ -136,6 +136,13 @@ export function artistCuratorialReadings(id: string) {
 export const RESEARCH_AS_OF = "2026-12-23";
 export const sources: ResearchSource[] = [
   {
+    id: "mlo-crypto-art-history",
+    title: "History of Crypto Art and NFTs · Martin Lukas Ostachowski",
+    url: "https://mlo.art/research/history-of-crypto-art/",
+    relationship: "Researcher’s cross-chain chronology and source index",
+    note: "A starting point for discovering artists and projects with documented early activity. Follow the individual references to verify claims and look for later work.",
+  },
+  {
     id: "bailey",
     title: "AI Art Just Got Awesome · Artnome",
     url: "https://www.artnome.com/news/2018/3/29/ai-art-just-got-awesome",
