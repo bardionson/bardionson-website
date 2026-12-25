@@ -9,6 +9,18 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 const buckets = new Map<string, { count: number; expires: number }>();
+let loggedConfigurationIssue = false;
+
+function unavailable(issues: string[]) {
+  if (process.env.VERCEL === "1" && !loggedConfigurationIssue) {
+    loggedConfigurationIssue = true;
+    console.error("Editorial research configuration:", issues.join("; "));
+  }
+  return reply(
+    "AI research is not connected yet. The public archive works without API credentials; the editor must configure the protected research service.",
+    503,
+  );
+}
 const kinds = [
   "practice",
   "sharing",
@@ -33,28 +45,31 @@ function reply(error: string, status: number) {
   );
 }
 export async function POST(request: NextRequest) {
-  const expected = process.env.RESEARCH_ADMIN_TOKEN;
+  const expected = process.env.RESEARCH_ADMIN_TOKEN?.trim();
   const provider = process.env.RESEARCH_PROVIDER?.trim() || "openrouter";
   if (provider !== "openai" && provider !== "openrouter")
-    return reply("Research provider configuration is invalid.", 503);
+    return unavailable(["RESEARCH_PROVIDER must be openai or openrouter"]);
   const direct = provider === "openai";
-  const key = direct
-    ? process.env.RESEARCH_OPENAI_API_KEY
-    : process.env.RESEARCH_OPENROUTER_API_KEY;
-  const model = process.env.RESEARCH_MODEL;
-  if (!expected || expected.length < 32 || !key || !model)
-    return reply(
-      "AI research is not connected yet. The public archive works without API credentials; the editor must configure the protected research service.",
-      503,
-    );
+  const keyName = direct
+    ? "RESEARCH_OPENAI_API_KEY"
+    : "RESEARCH_OPENROUTER_API_KEY";
+  const key = process.env[keyName]?.trim();
+  const model = process.env.RESEARCH_MODEL?.trim();
+  const issues = [];
+  if (!expected) issues.push("RESEARCH_ADMIN_TOKEN is empty");
+  else if (expected.length < 32)
+    issues.push("RESEARCH_ADMIN_TOKEN is shorter than 32 characters");
+  if (!key) issues.push(keyName + " is empty");
+  if (!model) issues.push("RESEARCH_MODEL is empty");
+  else if (!/^[a-zA-Z0-9_.:/-]{3,160}$/.test(model))
+    issues.push("RESEARCH_MODEL has an invalid format");
+  if (!expected || !key || !model || issues.length) return unavailable(issues);
   const supplied =
     request.headers.get("authorization")?.replace(/^Bearer /, "") ?? "";
   const candidate = Buffer.from(supplied);
   const secret = Buffer.from(expected);
   if (candidate.length !== secret.length || !timingSafeEqual(candidate, secret))
     return reply("Editor access required.", 401);
-  if (!/^[a-zA-Z0-9_.:/-]{3,160}$/.test(model))
-    return reply("Research model configuration is invalid.", 503);
   const length = Number(request.headers.get("content-length") ?? 0);
   if (length > 32000) return reply("Source submission is too large.", 413);
   let body: Record<string, unknown>;
