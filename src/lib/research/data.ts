@@ -89,6 +89,20 @@ const curatorialReadings: Record<string, CuratorialReading[]> = {
   ],
   "bard-ionson": [
     {
+      title: "Bright Land",
+      kind: "Critical essay",
+      description:
+        "Wang Xiang reads the figures and neon forms as an imagined meeting between organic life and machine vision. The essay describes how Ionson brought neural-network imagery and oscilloscope art into the same work.",
+      sourceIds: ["oficinas-pioneers"],
+    },
+    {
+      title: "Representation of the Entity (v.4)",
+      kind: "Collection interpretation",
+      description:
+        "The Museum of Crypto Art’s commentary reads the work as part of a larger fiction. It traces how the linked narrative creates a setting for the image, comparable to the way an installation shapes the experience of a work.",
+      sourceIds: ["moca-bard-entity", "lee-moca"],
+    },
+    {
       title: "Battledore",
       kind: "Collector’s essay",
       year: 2023,
@@ -278,6 +292,46 @@ export const sources: ResearchSource[] = [
     title: "Studio biography and collections",
     url: "https://bardionson.art/collect",
     relationship: "Artist's own documentation",
+  },
+  {
+    id: "bard-artificial",
+    title: "ARTificial Exhibition · studio archive",
+    url: "https://bardionson.art/news/artificiallibrary-html",
+    relationship:
+      "Artist's exhibition checklist and installation documentation",
+    note: "The studio text dates the exhibition to June 2019.",
+  },
+  {
+    id: "bard-color-magic",
+    title: "Color Magic Planets · Art Blocks",
+    url: "https://www.artblocks.io/collection/color-magic-planets-by-bard-ionson",
+    relationship: "Publishing platform’s project record",
+  },
+  {
+    id: "bard-artblocks-eight",
+    title: "8 · Art Blocks",
+    url: "https://www.artblocks.io/collection/8-by-bard-ionson",
+    relationship: "Publishing platform’s project record",
+  },
+  {
+    id: "moca-bard-entity",
+    title: "Representation of the Entity (v.4) · Museum of Crypto Art",
+    url: "https://forum.museumofcryptoart.com/forum/topic/representation-of-the-entity-v-4/",
+    relationship:
+      "Work-level commentary in the museum’s Genesis Collection forum",
+  },
+  {
+    id: "superrare-spiral",
+    title: "./spiral · SuperRare",
+    url: "https://superrare.itm.studio/m/spiral-public-opening",
+    relationship:
+      "Exhibition organiser’s artist roster and opening announcement",
+  },
+  {
+    id: "spiral-tape",
+    title: "Tape T Is In The System · studio process archive",
+    url: "https://bardionson.art/process/tape-t-is-in-the-system",
+    relationship: "Artist's documentation of the work at ./spiral",
   },
   {
     id: "bard-cv",
@@ -743,6 +797,43 @@ export const events: CareerEvent[] = [
     "artist-reported",
   ),
   e(
+    "b18-bright-land",
+    "bard-ionson",
+    2018,
+    "Bright Land",
+    "Wang Xiang dates this work combining neural-network imagery and oscilloscope art to December 2018.",
+    "practice",
+    ["oficinas-pioneers"],
+  ),
+  e(
+    "b19-artificial",
+    "bard-ionson",
+    2019,
+    "ARTificial at Bull Run Library",
+    "The June 2019 solo exhibition in Manassas, Virginia, brought AI imagery, augmented reality and blockchain-linked art into a public library. The studio checklist includes Bright Land.",
+    "exhibition",
+    ["bard-artificial", "bard-cv"],
+    "artist-reported",
+  ),
+  e(
+    "b21-color-magic",
+    "bard-ionson",
+    2021,
+    "Color Magic Planets",
+    "Art Blocks released 256 unique works on May 1. The project uses token data to generate layered shapes and colours. Art Blocks credits Liza Grace’s Colorform Multiverse as the source artwork.",
+    "practice",
+    ["bard-color-magic"],
+  ),
+  e(
+    "b21-eight",
+    "bard-ionson",
+    2021,
+    "8",
+    "Art Blocks released the generative series on October 22.",
+    "practice",
+    ["bard-artblocks-eight"],
+  ),
+  e(
     "b20-ethdenver",
     "bard-ionson",
     2020,
@@ -1117,6 +1208,22 @@ export const events: CareerEvent[] = [
   ),
 ];
 export const exhibitions: ResearchExhibition[] = [
+  {
+    id: "spiral-fondazione-aversano",
+    title: "./spiral",
+    year: 2026,
+    venue: "Fondazione Aversano, New York",
+    kind: "exhibition",
+    artistIds: [
+      "bard-ionson",
+      "atay-ilgun",
+      "pindar-van-arman",
+      "robbie-barrat",
+    ],
+    sourceId: "superrare-spiral",
+    supportingSourceIds: ["spiral-tape"],
+    note: "Curated by Atay Ilgun and Jonathan Carmel. The organiser lists eleven exhibitors, including the four artists tracked here. Ionson’s studio documents Tape T Is In The System in the installation.",
+  },
   {
     id: "dyor-matt-kane-24-seeders",
     title: "DYOR · 24 Seeders, Matt Kane presentation",

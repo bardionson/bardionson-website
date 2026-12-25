@@ -84,9 +84,13 @@ async function main() {
       .some((item) => item.artist.id === "sofia-crespo"),
   );
   assert.ok(
-    !data
-      .connections("bard-ionson", 2026, true)
-      .some((item) => item.artist.id === "robbie-barrat"),
+    data
+      .connections("bard-ionson", 2026)
+      .some(
+        (item) =>
+          item.artist.id === "robbie-barrat" &&
+          item.shared.some((show) => show.id === "spiral-fondazione-aversano"),
+      ),
   );
   assert.equal(data.artistStats("xcopy", 2026).last, 2026);
   assert.equal(data.artistStats("xcopy", 2019).last, 2010);
