@@ -57,8 +57,6 @@ export async function POST(request: NextRequest) {
   const model = process.env.RESEARCH_MODEL?.trim();
   const issues = [];
   if (!expected) issues.push("RESEARCH_ADMIN_TOKEN is empty");
-  else if (expected.length < 32)
-    issues.push("RESEARCH_ADMIN_TOKEN is shorter than 32 characters");
   if (!key) issues.push(keyName + " is empty");
   if (!model) issues.push("RESEARCH_MODEL is empty");
   else if (!/^[a-zA-Z0-9_.:/-]{3,160}$/.test(model))

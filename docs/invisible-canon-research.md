@@ -19,7 +19,7 @@ The public dashboard needs no AI credentials. Configure the editorial service in
 | `RESEARCH_PROVIDER` | `openai` |
 | `RESEARCH_OPENAI_API_KEY` | A server-side key from the OpenAI API project in the organization that holds the credits |
 | `RESEARCH_MODEL` | A direct OpenAI model ID that supports strict structured outputs, such as `gpt-6-sol` |
-| `RESEARCH_ADMIN_TOKEN` | A random secret of at least 32 characters. Enter it only in the editorial form. |
+| `RESEARCH_ADMIN_TOKEN` | The secret you use to sign in to the editorial form. |
 
 For OpenRouter, use `RESEARCH_PROVIDER=openrouter`, `RESEARCH_OPENROUTER_API_KEY`, and an OpenRouter model ID. An unset provider preserves the previous OpenRouter configuration. Calls use the configured provider only.
 

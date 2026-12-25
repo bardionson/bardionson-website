@@ -183,7 +183,7 @@ async function main() {
     delete process.env[name];
   }
   const oldFetch = global.fetch;
-  const token = "test-editor-token-".repeat(3);
+  const token = "test-editor-token";
   const request = (body = {}, auth = token) =>
     new NextRequest("http://localhost/api/research/draft", {
       method: "POST",
