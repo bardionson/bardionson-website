@@ -91,7 +91,7 @@ async function readSource<T>(
       throw new ResearchError(
         message,
         [401, 429, 503].includes(response.status) ||
-          message.startsWith("The model provider"),
+          data?.stopResearch === true,
       );
     }
     if (!data)
@@ -171,57 +171,60 @@ export default function ResearchDesk() {
       setMessage(
         "Reading the document and following its links. Keep this tab open.",
       );
-      let cursor = 0;
-      const processLinks = async () => {
-        while (cursor < queue.length && !signal.aborted) {
-          const index = cursor++;
-          const input = queue[index];
-          try {
-            const draft = await readSource<Draft>(
-              token,
-              {
-                ...(index === 0 ? fields : { subject: fields.subject }),
-                sourceUrl: input.url,
-                mode: "linked",
+      const processSource = async (index: number) => {
+        const input = queue[index];
+        try {
+          const draft = await readSource<Draft>(
+            token,
+            {
+              ...(index === 0 ? fields : { subject: fields.subject }),
+              sourceUrl: input.url,
+              mode: "linked",
+            },
+            signal,
+          );
+          setReadings((previous) => [...previous, { input, draft }]);
+          setRun(
+            (previous) =>
+              previous && {
+                ...previous,
+                processed: previous.processed + 1,
               },
-              signal,
-            );
-            setReadings((previous) => [...previous, { input, draft }]);
-            setRun(
-              (previous) =>
-                previous && {
-                  ...previous,
-                  processed: previous.processed + 1,
-                },
-            );
-          } catch (error) {
-            if (signal.aborted) return;
-            if (error instanceof ResearchError && error.halt) {
-              controller.abort();
-              throw error;
-            }
-            setRun(
-              (previous) =>
-                previous && {
-                  ...previous,
-                  processed: previous.processed + 1,
-                  failures: [
-                    ...previous.failures,
-                    {
-                      source: input,
-                      error:
-                        error instanceof Error
-                          ? error.message
-                          : "Unable to read this source.",
-                    },
-                  ],
-                },
-            );
+          );
+        } catch (error) {
+          if (signal.aborted) return;
+          if (error instanceof ResearchError && error.halt) {
+            controller.abort();
+            throw error;
           }
+          setRun(
+            (previous) =>
+              previous && {
+                ...previous,
+                processed: previous.processed + 1,
+                failures: [
+                  ...previous.failures,
+                  {
+                    source: input,
+                    error:
+                      error instanceof Error
+                        ? error.message
+                        : "Unable to read this source.",
+                  },
+                ],
+              },
+          );
         }
       };
+      // Read the document first to catch account errors before starting the linked requests.
+      await processSource(0);
+      let cursor = 1;
+      const processLinks = async () => {
+        while (cursor < queue.length && !signal.aborted)
+          await processSource(cursor++);
+      };
       await Promise.all(
-        Array.from({ length: Math.min(3, queue.length) }, processLinks),
+        Array.from({ length: Math.min(3, queue.length - 1) }, processLinks),
       );
       setMessage(
         signal.aborted
@@ -231,7 +234,9 @@ export default function ResearchDesk() {
     } catch (error) {
       setMessage(
         error instanceof ResearchError
-          ? error.message
+          ? follow
+            ? "Research stopped. " + error.message
+            : error.message
           : signal.aborted
             ? "Research stopped. Findings collected so far are available below."
             : "The research request could not be completed.",
@@ -354,7 +359,8 @@ export default function ResearchDesk() {
         <div>
           <p>
             {run.processed} of {run.total} sources processed · {readings.length}{" "}
-            read · {run.failures.length} unavailable
+            read · {run.failures.length} unavailable ·{" "}
+            {run.total - run.processed} remaining
             {run.linksTruncated &&
               " · The document exceeded the 1,000-link limit"}
           </p>

@@ -174,6 +174,7 @@ async function main() {
     const childUrl = "https://example.org/exhibition";
     const unavailableUrl = "https://example.org/missing";
     const requests = [];
+    let rejectModel = false;
     await page.route("**/api/research/draft", async (route) => {
       const { sourceUrl, mode, sourceText } = route.request().postDataJSON();
       requests.push([mode, sourceUrl]);
@@ -187,6 +188,14 @@ async function main() {
               { url: unavailableUrl, label: "Missing source" },
             ],
             linksTruncated: false,
+          },
+        });
+      } else if (rejectModel) {
+        await route.fulfill({
+          status: 502,
+          json: {
+            error: "OpenAI reported insufficient API credits or quota.",
+            stopResearch: true,
           },
         });
       } else if (sourceUrl === unavailableUrl) {
@@ -252,6 +261,23 @@ async function main() {
     await page
       .getByRole("button", { name: "Download all research findings" })
       .waitFor();
+    rejectModel = true;
+    requests.length = 0;
+    await page
+      .getByRole("button", { name: "Research page and linked sources" })
+      .click();
+    await page
+      .getByRole("status")
+      .filter({
+        hasText:
+          "Research stopped. OpenAI reported insufficient API credits or quota.",
+      })
+      .waitFor();
+    await page.getByText("3 remaining").waitFor();
+    assert.deepEqual(requests, [
+      ["discover", startUrl],
+      ["linked", startUrl],
+    ]);
     await page.unroute("**/api/research/draft");
     await page.goto(
       process.env.RESEARCH_URL || "http://localhost:3099/research",

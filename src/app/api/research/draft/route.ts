@@ -255,11 +255,43 @@ export async function POST(request: NextRequest) {
         }),
       },
     );
-    if (!response.ok)
-      return reply(
-        "The model provider could not complete the request. Check the model's structured-output support, credentials and account budget.",
-        502,
+    if (!response.ok) {
+      const failure = await response.json().catch(() => null);
+      const code = failure?.error?.code;
+      const status = response.status;
+      const providerName = direct ? "OpenAI" : "OpenRouter";
+      let detail =
+        "The model provider returned HTTP " +
+        status +
+        ". Try again in a moment.";
+      if (code === "model_not_found" || status === 404)
+        detail =
+          providerName +
+          " could not find the configured model for this API project.";
+      else if (status === 401 || status === 403)
+        detail =
+          providerName + " rejected the research API key or its permissions.";
+      else if (code === "insufficient_quota" || status === 402)
+        detail = providerName + " reported insufficient API credits or quota.";
+      else if (status === 429)
+        detail =
+          providerName +
+          " is rate limiting model requests. Try again in a moment.";
+      else if (status === 400)
+        detail = providerName + " rejected the model request format.";
+      const requestId = response.headers.get("x-request-id") ?? "";
+      console.error("Editorial research provider request failed", {
+        provider,
+        status,
+        requestId: /^req_[a-z0-9]{8,100}$/i.test(requestId)
+          ? requestId
+          : undefined,
+      });
+      return NextResponse.json(
+        { error: detail, stopResearch: true },
+        { status: 502, headers: { "Cache-Control": "no-store" } },
       );
+    }
     const result = await response.json();
     const content = result?.choices?.[0]?.message?.content;
     if (typeof content !== "string")
