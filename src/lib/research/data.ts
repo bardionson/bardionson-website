@@ -78,6 +78,74 @@ interface CuratorialReading {
 }
 
 const curatorialReadings: Record<string, CuratorialReading[]> = {
+  "max-dovey": [
+    {
+      title: "Breath (BRH)",
+      kind: "Critical interview and commentary",
+      year: 2017,
+      description:
+        "Régine Debatty discusses the body’s participation in financial systems. Dovey explains the connection between the spirometer’s history in diagnosing miners and the bodily effort required by his computational mining performance.",
+      sourceIds: ["dovey-regine"],
+    },
+  ],
+  "marko-zubak": [
+    {
+      title: "Papertoys and the anonymous office worker",
+      kind: "Exhibition coverage quoting a curator",
+      year: 2020,
+      description:
+        "Glas Istre quotes Višnja Slavica Gabout on the figures’ briefcases, ties and repeated forms, reading their humour and expressive qualities alongside criticism of social, economic and political relationships.",
+      sourceIds: ["zubak-review"],
+    },
+  ],
+  "moxarra-gonzalez": [
+    {
+      title: "DYOR: Crypto Glossary",
+      kind: "Exhibition curator’s retrospective essay",
+      year: 2025,
+      description:
+        "Nina Roehrs describes Moxarra’s illustrations and Adina Glickstein’s writing as a guide to crypto vocabulary that extends from physical exhibition cards into digital collectibles. This is the exhibition curator’s account.",
+      sourceIds: ["roehrs-dyor-essay", "moxarra-glossary"],
+    },
+  ],
+  "cesar-escudero-andaluz": [
+    {
+      title: "Bittercoin",
+      kind: "Institutional curatorial essay",
+      year: 2021,
+      description:
+        "Kim Yoonseo reads the inefficient calculator and accumulating paper through the physical resources consumed by digital capital and the open-source community sustaining cryptocurrency. The essay is published by Nam June Paik Art Center.",
+      sourceIds: ["kim-art-commons"],
+    },
+  ],
+  "martin-nadal": [
+    {
+      title: "Bittercoin",
+      kind: "Institutional curatorial essay",
+      year: 2021,
+      description:
+        "Kim Yoonseo reads the inefficient calculator and accumulating paper through the physical resources consumed by digital capital and the open-source community sustaining cryptocurrency. The essay is published by Nam June Paik Art Center.",
+      sourceIds: ["kim-art-commons"],
+    },
+  ],
+  "gabriel-dunne": [
+    {
+      title: "Claves Angelicæ",
+      kind: "Gallery work interpretation",
+      description:
+        "Kate Vass Galerie describes the participant’s construction of a word, charitable transaction and plotted talisman through ritual, desire and the relationship between an action and its material trace.",
+      sourceIds: ["claves-gallery"],
+    },
+  ],
+  "cullen-miller": [
+    {
+      title: "Claves Angelicæ",
+      kind: "Gallery work interpretation",
+      description:
+        "Kate Vass Galerie describes the participant’s construction of a word, charitable transaction and plotted talisman through ritual, desire and the relationship between an action and its material trace.",
+      sourceIds: ["claves-gallery"],
+    },
+  ],
   "oficinas-tk": [
     {
       title: "Still Life",
@@ -147,8 +215,172 @@ export function artistCuratorialReadings(id: string) {
   return curatorialReadings[id] ?? [];
 }
 
-export const RESEARCH_AS_OF = "2026-12-23";
+export const RESEARCH_AS_OF = "2026-12-25";
 export const sources: ResearchSource[] = [
+  {
+    id: "dovey-regine",
+    title:
+      "Using respiration to mine crypto-currencies · We Make Money Not Art",
+    url: "https://we-make-money-not-art.com/using-respiration-to-mine-crypto-currencies/",
+    relationship:
+      "Régine Debatty’s contemporary interview and commentary, December 5, 2017",
+  },
+  {
+    id: "zubak-free",
+    title: "Marko Zubak on sharing paper toys · Novi list",
+    url: "https://www.novilist.hr/ostalo/kultura/izlozbe/marko-zubak-jedini-je-predstavnik-paper-toy-scene-u-hrvatskoj-pogledajte-kakve-igracke-od-papira-radi/",
+    relationship: "Newspaper interview with the artist, 2017",
+    note: "Dates the freely distributed ye-boT initiative to 2009. The interview is evidence of the artist’s account.",
+  },
+  {
+    id: "zubak-mag",
+    title: "II LOVE magazine · issue 1, 2009",
+    url: "https://www.yebomaycu.com/2.LOVE/IILOVE_01.pdf",
+    relationship: "Artist-published magazine",
+    note: "The magazine permits redistribution in its original form.",
+  },
+  {
+    id: "zubak-review",
+    title: "Papertoys virtual exhibition · Glas Istre",
+    url: "https://www.glasistre.hr/kultura/marko-zubak-virtualno-predstavlja-svoje-papertoyse-644648",
+    relationship:
+      "Newspaper exhibition coverage, 2020, quoting curator Višnja Slavica Gabout",
+  },
+  {
+    id: "zubak-cv",
+    title: "Marko Zubak · studio biography and exhibitions",
+    url: "https://www.markozubak.com/about-2/",
+    relationship: "Artist’s retrospective career record",
+  },
+  {
+    id: "dada-records",
+    title: "Creeps & Weirdos · DADA collection documentation",
+    url: "https://github.com/powerdada/dada_sc",
+    relationship: "Collection organiser’s repository and contributor register",
+    note: "Records October 31, 2017 as the collection launch and first-drawing dates for individual contributors. Repository activity does not establish their current production.",
+  },
+  {
+    id: "dada-tate",
+    title: "DADA at Tate Modern · programme announcement",
+    url: "https://powerdada.medium.com/dada-at-tate-modern-1f6f8c18e50",
+    relationship:
+      "Participating organisation’s announcement, November 13, 2019",
+    note: "Names the participating artists and selectors for November 29, 2019. Participation included remote drawing. This documents a public programme, with attendance and delivery unconfirmed for each artist.",
+  },
+  {
+    id: "venus-skins",
+    title: "Venus Skins · collaborative project",
+    url: "https://www.isakost.net/collaborative-projects/",
+    relationship: "Collaborating artist Isa Kost’s documentation",
+    note: "Identifies the 2021 project’s five collaborators.",
+  },
+  {
+    id: "moxarra-glossary",
+    title: "DYOR: Crypto Glossary · Kunsthalle Zürich",
+    url: "https://www.kunsthallezurich.ch/de/shop/7898-dyor-crypto-glossary",
+    relationship:
+      "Institution publishing a project developed for its exhibition",
+    note: "Credits Moxarra’s illustrations, Adina Glickstein’s text and collaboration with Spike Art Magazine.",
+  },
+  {
+    id: "roehrs-dyor-essay",
+    title: "DYOR: Making Sense of the Crypto Art World · Nina Roehrs",
+    url: "https://www.on-curating.org/files/oc/dateiverwaltung/issue63/PDF_to_Download_63/OnCurating_Issue63_WEB.pdf",
+    relationship:
+      "Exhibition curator’s retrospective essay in OnCurating issue 63, December 2025",
+    note: "Essay on printed pages 111–125. Publication year and the 2022–2023 exhibition dates are distinct.",
+  },
+  {
+    id: "claves-archive",
+    title: "Claves Angelicæ · Gabriel Dunne",
+    url: "https://gabrieldunne.com/claves-angelicae/",
+    relationship: "Co-creator’s artwork documentation and exhibition history",
+    note: "Lists 2018 presentations and a December 2021 ERC-721 release.",
+  },
+  {
+    id: "claves-gallery",
+    title: "Claves Angelicæ · Kate Vass Galerie",
+    url: "https://katevassgalerie.squarespace.com/print/p/cullen-miller-claves-angelic",
+    relationship: "Exhibiting gallery’s work record",
+    note: "Documents the 2018–2019 Perfect & Priceless exhibition. A work listing does not establish ongoing gallery representation.",
+  },
+  {
+    id: "gray-area-2018",
+    title: "Distributed Systems · Gray Area Festival 2018",
+    url: "https://2018.grayareafestival.io/exhibition/",
+    relationship:
+      "Presenting organisation’s exhibition checklist and work descriptions",
+  },
+  {
+    id: "bittercoin-zkm",
+    title: "Open Codes. Connected Bots · ZKM",
+    url: "https://zkm.de/en/exhibition/2019/07/open-codes-connected-bots",
+    relationship: "Co-organising institution’s exhibition record",
+    note: "The 2019 venue was Chronus Art Center in Shanghai. Includes BitterCoin by Escudero Andaluz and Nadal.",
+  },
+  {
+    id: "bittercoin-macao",
+    title: "Bittercoin, The Worst Miner Ever · Art Macao 2021",
+    url: "https://www.artmacao.mo/2021/en/artDetail/452",
+    relationship: "Presenting festival’s work and venue record",
+    note: "Lists the work as 2016 and the exhibition at Mong-Ha Villas from July 23 to October 24, 2021.",
+  },
+  {
+    id: "kim-art-commons",
+    title: "The Art Commons, the Condition of the Museum · Kim Yoonseo",
+    url: "https://njpart.ggcf.kr/wp-content/uploads/2022/01/The-Art-Commons-the-Condition-of-the-Museum_Kim-Yoonseo.pdf",
+    relationship:
+      "Curator’s essay published by Nam June Paik Art Center in 2021",
+    note: "Discusses Bittercoin on PDF page 9. Publication and exhibition participation are separate records.",
+  },
+  {
+    id: "escudero-2026",
+    title: "At the edge of the demiurge · New Media Caucus",
+    url: "https://newmediacaucus.org/opportunities/at-the-edge-of-the-demiurge-online-exhibition-at-header-footer-gallery",
+    relationship: "Organising arts association’s October 20, 2026 announcement",
+    note: "Names César Escudero Andaluz, Dorotea Dolinšek, MORAKANA and Daris Rubio, curated by Rodrigo Guzman-Serrano.",
+  },
+  {
+    id: "dovey-breath",
+    title: "Respiratory Mining · Max Dovey",
+    url: "https://www.maxdovey.com/respiratory_mining/",
+    relationship: "Artist’s work documentation",
+  },
+  {
+    id: "dovey-ual",
+    title: "Max Dovey · University of the Arts London",
+    url: "https://researchers.arts.ac.uk/1562-max-dovey",
+    relationship: "University staff research profile",
+    note: "Documents teaching, performance practice and publications. Employment does not establish a museum holding.",
+  },
+  {
+    id: "dovey-treaty",
+    title: "The Treaty of Finsbury Park 2025 · Max Dovey",
+    url: "https://www.maxdovey.com/interspeciestreaty/",
+    relationship: "Participating artist’s report",
+    note: "Describes Dovey’s role as collaborative artist and live-action role-play host.",
+  },
+  {
+    id: "kleee-gees",
+    title: "kleee02 · Johannes Gees project archive",
+    url: "https://johannesgees.com/",
+    relationship: "Co-creator’s project documentation",
+    note: "Credits Kelian Maissen and dates the Ethereum contract to April 10, 2019. Separately records 2022 projections and cyanotypes.",
+  },
+  {
+    id: "kleee-swissinfo",
+    title: "The art of making millions by accident · Swissinfo",
+    url: "https://www.swissinfo.ch/eng/business/the-art-of-making-millions-by-accident/47103078",
+    relationship: "Reported interview, November 11, 2021",
+    note: "Reports limited early buying followed by August 2021 demand. This describes a historical episode, with no current market assessment.",
+  },
+  {
+    id: "kleee-designboom",
+    title: "Johannes Gees at Engadin Art Talks · designboom",
+    url: "https://www.designboom.com/art/interview-johannes-gees-laser-nfts-engadin-art-talks-02-18-2022/",
+    relationship: "Journalist’s interview with the artist, February 18, 2022",
+    note: "Discusses Gees and Maissen’s 2019 collaboration and its presentation as a laser projection at Engadin Art Talks 2022.",
+  },
   {
     id: "mlo-crypto-art-history",
     title: "History of Crypto Art and NFTs · Martin Lukas Ostachowski",
@@ -555,6 +787,211 @@ export const sources: ResearchSource[] = [
 ];
 export const artists: ResearchArtist[] = [
   {
+    id: "marko-zubak",
+    name: "Marko Zubak",
+    initials: "MZ",
+    tags: ["Sculpture", "Animation", "Crypto art"],
+    description:
+      "Paper sculptures, downloadable toys and virtual characters connect a public practice of sharing with later crypto art.",
+    color: "#e5b58e",
+    gaps: [
+      "Recent production, complete sales history and current collector holdings need further research.",
+      "Early project and exhibition dates are partly drawn from the artist’s retrospective accounts.",
+    ],
+    feature: {
+      reason:
+        "Start with the freely shared ye-boT initiative and II LOVE magazine, then follow the paper characters into animation and virtual exhibitions. The 2020 exhibition coverage quotes a curator’s reading of the office-worker figures as social criticism.",
+      sourceIds: ["zubak-free", "zubak-mag", "zubak-review"],
+      selected: true,
+    },
+  },
+  {
+    id: "moxarra-gonzalez",
+    name: "Moxarra González",
+    initials: "MG",
+    tags: ["Crypto art", "Illustration"],
+    description:
+      "An early DADA contributor whose cartoons and collectible imagery also became an institutional guide to crypto culture.",
+    color: "#b5df9d",
+    gaps: [
+      "Recent production, complete sales history and current collector holdings need further research.",
+      "The first-drawing date is a platform record. It establishes one documented activity date.",
+    ],
+    aliases: ["Moxarra Gonzales", "Moxarra Gonzalez", "Moxarra"],
+    feature: {
+      reason:
+        "Compare the DADA drawings with DYOR: Crypto Glossary, illustrated with text by Adina Glickstein. The Kunsthalle Zürich record and Nina Roehrs’s essay offer a way to examine how collecting imagery becomes cultural interpretation.",
+      sourceIds: ["dada-records", "moxarra-glossary", "roehrs-dyor-essay"],
+      selected: true,
+    },
+  },
+  {
+    id: "vanesa-stati",
+    name: "Vanesa Stati",
+    initials: "VS",
+    tags: ["Crypto art", "Drawing"],
+    description:
+      "DADA drawings and collaborative projects provide a route through collective and individual artistic histories.",
+    color: "#dcadd0",
+    gaps: [
+      "Recent production, complete sales history and current collector holdings need further research.",
+      "The 2019 Tate record is an organiser’s programme announcement and included remote participation.",
+    ],
+    aliases: ["vVs"],
+    feature: {
+      reason:
+        "Start with the DADA contribution and Venus Skins. Follow the artist’s individual work alongside the collaborations that connect her to other practitioners.",
+      sourceIds: ["dada-records", "venus-skins"],
+    },
+  },
+  {
+    id: "serste",
+    name: "Serste",
+    initials: "SS",
+    tags: ["Crypto art", "Drawing"],
+    description:
+      "Serena Stelitano’s DADA drawings and collaborations connect early digital community practice with later collective projects.",
+    color: "#a5d0ba",
+    gaps: [
+      "Recent production, complete sales history and current collector holdings need further research.",
+      "The 2019 Tate record is an organiser’s programme announcement and included remote participation.",
+    ],
+    aliases: ["Serena Stelitano"],
+    feature: {
+      reason:
+        "Start with the DADA drawings and Venus Skins. An individual work review and more recent sources would help assess how the practice developed.",
+      sourceIds: ["dada-records", "venus-skins"],
+    },
+  },
+  {
+    id: "gabriel-dunne",
+    name: "Gabriel Dunne",
+    initials: "GD",
+    tags: ["Generative", "Installation", "Crypto art"],
+    description:
+      "Co-creator of Claves Angelicæ, a participatory Ethereum work producing a physically drawn talisman.",
+    color: "#a6c8e4",
+    gaps: [
+      "Recent production, complete sales history and current collector holdings need further research.",
+      "The gallery’s Claves Angelicæ listing establishes an exhibited work. Ongoing gallery representation needs separate evidence.",
+    ],
+    feature: {
+      reason:
+        "Start with Claves Angelicæ, made with Cullen Miller. Follow the participant’s action through a charitable transaction into a plotted drawing. The archive separates its 2018 presentations from the 2021 ERC-721 release.",
+      sourceIds: ["claves-archive", "claves-gallery", "gray-area-2018"],
+      selected: true,
+    },
+  },
+  {
+    id: "cullen-miller",
+    name: "Cullen Miller",
+    initials: "CM",
+    tags: ["Generative", "Installation", "Crypto art"],
+    description:
+      "Co-creator of Claves Angelicæ, a participatory Ethereum work producing a physically drawn talisman.",
+    color: "#a6c8e4",
+    gaps: [
+      "Recent production, complete sales history and current collector holdings need further research.",
+      "The gallery’s Claves Angelicæ listing establishes an exhibited work. Ongoing gallery representation needs separate evidence.",
+    ],
+    feature: {
+      reason:
+        "Start with Claves Angelicæ, made with Gabriel Dunne. Follow the participant’s action through a charitable transaction into a plotted drawing. The archive separates its 2018 presentations from the 2021 ERC-721 release.",
+      sourceIds: ["claves-archive", "claves-gallery", "gray-area-2018"],
+      selected: true,
+    },
+  },
+  {
+    id: "cesar-escudero-andaluz",
+    name: "César Escudero Andaluz",
+    initials: "CE",
+    tags: ["Media art", "Installation"],
+    description:
+      "Co-creator of Bittercoin, a printing calculator whose mining effort makes computation and resource consumption visible.",
+    color: "#dec49a",
+    gaps: [
+      "Recent production, complete sales history and current collector holdings need further research.",
+      "The documented exhibitions establish presentation. Museum acquisition and accession details remain unverified.",
+    ],
+    feature: {
+      reason:
+        "Start with Bittercoin and Kim Yoonseo’s interpretation of its accumulating paper and mining effort. Compare the work’s physical effects with the economic system it addresses.",
+      sourceIds: ["bittercoin-zkm", "bittercoin-macao", "kim-art-commons"],
+    },
+  },
+  {
+    id: "martin-nadal",
+    name: "Martín Nadal",
+    initials: "MN",
+    tags: ["Media art", "Installation"],
+    description:
+      "Co-creator of Bittercoin, a printing calculator whose mining effort makes computation and resource consumption visible.",
+    color: "#dec49a",
+    gaps: [
+      "Recent production, complete sales history and current collector holdings need further research.",
+      "The documented exhibitions establish presentation. Museum acquisition and accession details remain unverified.",
+    ],
+    feature: {
+      reason:
+        "Start with Bittercoin and Kim Yoonseo’s interpretation of its accumulating paper and mining effort. Compare the work’s physical effects with the economic system it addresses.",
+      sourceIds: ["bittercoin-zkm", "bittercoin-macao", "kim-art-commons"],
+    },
+  },
+  {
+    id: "max-dovey",
+    name: "Max Dovey",
+    initials: "MD",
+    tags: ["Performance", "Media art"],
+    description:
+      "An artist working with embodied computation, participatory scenarios and alternative economies.",
+    color: "#c1b6e4",
+    gaps: [
+      "Recent production, complete sales history and current collector holdings need further research.",
+      "The university profile establishes professional context. Collection acquisitions need work-specific records.",
+    ],
+    feature: {
+      reason:
+        "Start with Respiratory Mining, which maps breath to mining activity, and follow the practice into collaborative performance and the 2025 Treaty of Finsbury Park.",
+      sourceIds: ["dovey-breath", "dovey-ual", "dovey-treaty"],
+    },
+  },
+  {
+    id: "johannes-gees",
+    name: "Johannes Gees",
+    initials: "JG",
+    tags: ["Generative", "Installation", "Crypto art"],
+    description:
+      "Co-creator of kleee02, a 2019 generative work connecting Ethereum tokens, laser projection and later physical outputs.",
+    color: "#b5cfe0",
+    gaps: [
+      "Recent production, complete sales history and current collector holdings need further research.",
+      "The 2021 buying surge is historical reporting. Later market performance and continuous annual production remain unverified.",
+    ],
+    feature: {
+      reason:
+        "Follow kleee02 from the 2019 experiment through the sudden buying reported in 2021 and its presentation in 2022. This offers a documented career episode for studying rediscovery.",
+      sourceIds: ["kleee-gees", "kleee-swissinfo", "kleee-designboom"],
+    },
+  },
+  {
+    id: "kelian-maissen",
+    name: "Kelian Maissen",
+    initials: "KM",
+    tags: ["Generative", "Installation", "Crypto art"],
+    description:
+      "Co-creator of kleee02, a 2019 generative work connecting Ethereum tokens, laser projection and later physical outputs.",
+    color: "#b5cfe0",
+    gaps: [
+      "Recent production, complete sales history and current collector holdings need further research.",
+      "The 2021 buying surge is historical reporting. Later market performance and continuous annual production remain unverified.",
+    ],
+    feature: {
+      reason:
+        "Follow kleee02 from the 2019 experiment through the sudden buying reported in 2021 and its presentation in 2022. This offers a documented career episode for studying rediscovery.",
+      sourceIds: ["kleee-gees", "kleee-swissinfo", "kleee-designboom"],
+    },
+  },
+  {
     id: "bard-ionson",
     name: "Bård Ionson",
     initials: "BI",
@@ -786,6 +1223,356 @@ const e = (
   institutionId,
 });
 export const events: CareerEvent[] = [
+  {
+    id: "dovey-respiration-2017",
+    artistId: "max-dovey",
+    year: 2017,
+    title: "Respiratory Mining / Breath (BRH)",
+    description:
+      "The studio dates the work to 2017. Régine Debatty’s contemporary interview discusses its use of breathing, economic fiction and embodied computation.",
+    kind: "practice",
+    sourceIds: ["dovey-breath", "dovey-regine"],
+    status: "source-checked",
+  },
+  {
+    id: "zubak-2009",
+    artistId: "marko-zubak",
+    year: 2009,
+    title: "ye-boT initiative and II LOVE",
+    description:
+      "The artist’s 2017 interview dates the freely distributed paper-toy initiative to 2009. The original magazine permits redistribution.",
+    kind: "sharing",
+    sourceIds: ["zubak-free", "zubak-mag"],
+    status: "source-checked",
+  },
+  {
+    id: "zubak-2020",
+    artistId: "marko-zubak",
+    year: 2020,
+    title: "Papertoys in a virtual exhibition",
+    description:
+      "Glas Istre reports on the exhibition and quotes curator Višnja Slavica Gabout’s interpretation of Zubak’s figures.",
+    kind: "criticism",
+    sourceIds: ["zubak-review"],
+    status: "source-checked",
+  },
+  {
+    id: "zubak-2023",
+    artistId: "marko-zubak",
+    year: 2023,
+    title: "Paper energy",
+    description:
+      "The studio CV lists a solo exhibition at Museum Croata insulanus in Prelog.",
+    kind: "exhibition",
+    sourceIds: ["zubak-cv"],
+    status: "artist-reported",
+  },
+  {
+    id: "moxarra-gonzalez-dada-first",
+    artistId: "moxarra-gonzalez",
+    year: 2014,
+    title: "First drawing recorded by DADA",
+    description:
+      "DADA’s contributor register records a first drawing on the platform in this year.",
+    kind: "sharing",
+    sourceIds: ["dada-records"],
+    status: "source-checked",
+  },
+  {
+    id: "moxarra-gonzalez-dada-2017",
+    artistId: "moxarra-gonzalez",
+    year: 2017,
+    title: "Creeps & Weirdos",
+    description:
+      "Named contributor to the curated collection launched October 31, 2017.",
+    kind: "practice",
+    sourceIds: ["dada-records"],
+    status: "source-checked",
+  },
+  {
+    id: "vanesa-stati-dada-first",
+    artistId: "vanesa-stati",
+    year: 2016,
+    title: "First drawing recorded by DADA",
+    description:
+      "DADA’s contributor register records a first drawing on the platform in this year.",
+    kind: "sharing",
+    sourceIds: ["dada-records"],
+    status: "source-checked",
+  },
+  {
+    id: "vanesa-stati-dada-2017",
+    artistId: "vanesa-stati",
+    year: 2017,
+    title: "Creeps & Weirdos",
+    description:
+      "Named contributor to the curated collection launched October 31, 2017.",
+    kind: "practice",
+    sourceIds: ["dada-records"],
+    status: "source-checked",
+  },
+  {
+    id: "serste-dada-first",
+    artistId: "serste",
+    year: 2016,
+    title: "First drawing recorded by DADA",
+    description:
+      "DADA’s contributor register records a first drawing on the platform in this year.",
+    kind: "sharing",
+    sourceIds: ["dada-records"],
+    status: "source-checked",
+  },
+  {
+    id: "serste-dada-2017",
+    artistId: "serste",
+    year: 2017,
+    title: "Creeps & Weirdos",
+    description:
+      "Named contributor to the curated collection launched October 31, 2017.",
+    kind: "practice",
+    sourceIds: ["dada-records"],
+    status: "source-checked",
+  },
+  {
+    id: "marko-zubak-tate-2019",
+    artistId: "marko-zubak",
+    year: 2019,
+    title: "DADA at Tate Modern programme",
+    description:
+      "DADA’s November 13 announcement names the artist in the November 29 live drawing programme. Some participation was remote. Individual attendance and delivery have not been independently checked.",
+    kind: "programme",
+    sourceIds: ["dada-tate"],
+    status: "artist-reported",
+  },
+  {
+    id: "moxarra-gonzalez-tate-2019",
+    artistId: "moxarra-gonzalez",
+    year: 2019,
+    title: "DADA at Tate Modern programme",
+    description:
+      "DADA’s November 13 announcement names the artist in the November 29 live drawing programme. Some participation was remote. Individual attendance and delivery have not been independently checked.",
+    kind: "programme",
+    sourceIds: ["dada-tate"],
+    status: "artist-reported",
+  },
+  {
+    id: "vanesa-stati-tate-2019",
+    artistId: "vanesa-stati",
+    year: 2019,
+    title: "DADA at Tate Modern programme",
+    description:
+      "DADA’s November 13 announcement names the artist in the November 29 live drawing programme. Some participation was remote. Individual attendance and delivery have not been independently checked.",
+    kind: "programme",
+    sourceIds: ["dada-tate"],
+    status: "artist-reported",
+  },
+  {
+    id: "serste-tate-2019",
+    artistId: "serste",
+    year: 2019,
+    title: "DADA at Tate Modern programme",
+    description:
+      "DADA’s November 13 announcement names the artist in the November 29 live drawing programme. Some participation was remote. Individual attendance and delivery have not been independently checked.",
+    kind: "programme",
+    sourceIds: ["dada-tate"],
+    status: "artist-reported",
+  },
+  {
+    id: "vanesa-stati-venus-2021",
+    artistId: "vanesa-stati",
+    year: 2021,
+    title: "Venus Skins",
+    description:
+      "Isa Kost documents the artist among five collaborators in this 2021 project.",
+    kind: "practice",
+    sourceIds: ["venus-skins"],
+    status: "artist-reported",
+  },
+  {
+    id: "serste-venus-2021",
+    artistId: "serste",
+    year: 2021,
+    title: "Venus Skins",
+    description:
+      "Isa Kost documents the artist among five collaborators in this 2021 project.",
+    kind: "practice",
+    sourceIds: ["venus-skins"],
+    status: "artist-reported",
+  },
+  {
+    id: "gabriel-dunne-claves-2018",
+    artistId: "gabriel-dunne",
+    year: 2018,
+    title: "Claves Angelicæ",
+    description:
+      "Gray Area’s checklist credits both artists for the participatory installation connecting an Ethereum transaction to a physically drawn talisman.",
+    kind: "practice",
+    sourceIds: ["gray-area-2018"],
+    status: "source-checked",
+  },
+  {
+    id: "gabriel-dunne-claves-2021",
+    artistId: "gabriel-dunne",
+    year: 2021,
+    title: "Claves Angelicæ ERC-721 release",
+    description:
+      "The co-creator’s project archive dates the token release to December 16, 2021.",
+    kind: "practice",
+    sourceIds: ["claves-archive"],
+    status: "artist-reported",
+  },
+  {
+    id: "cullen-miller-claves-2018",
+    artistId: "cullen-miller",
+    year: 2018,
+    title: "Claves Angelicæ",
+    description:
+      "Gray Area’s checklist credits both artists for the participatory installation connecting an Ethereum transaction to a physically drawn talisman.",
+    kind: "practice",
+    sourceIds: ["gray-area-2018"],
+    status: "source-checked",
+  },
+  {
+    id: "cullen-miller-claves-2021",
+    artistId: "cullen-miller",
+    year: 2021,
+    title: "Claves Angelicæ ERC-721 release",
+    description:
+      "The co-creator’s project archive dates the token release to December 16, 2021.",
+    kind: "practice",
+    sourceIds: ["claves-archive"],
+    status: "artist-reported",
+  },
+  {
+    id: "cesar-escudero-andaluz-bittercoin-2016",
+    artistId: "cesar-escudero-andaluz",
+    year: 2016,
+    title: "Bittercoin, The Worst Miner Ever",
+    description: "Art Macao dates the calculator-based mining work to 2016.",
+    kind: "practice",
+    sourceIds: ["bittercoin-macao"],
+    status: "source-checked",
+  },
+  {
+    id: "cesar-escudero-andaluz-kim-2021",
+    artistId: "cesar-escudero-andaluz",
+    year: 2021,
+    title: "Bittercoin in The Art Commons",
+    description:
+      "Kim Yoonseo discusses the calculator’s accumulating paper, resource use and open-source infrastructure.",
+    kind: "criticism",
+    sourceIds: ["kim-art-commons"],
+    status: "source-checked",
+  },
+  {
+    id: "martin-nadal-bittercoin-2016",
+    artistId: "martin-nadal",
+    year: 2016,
+    title: "Bittercoin, The Worst Miner Ever",
+    description: "Art Macao dates the calculator-based mining work to 2016.",
+    kind: "practice",
+    sourceIds: ["bittercoin-macao"],
+    status: "source-checked",
+  },
+  {
+    id: "martin-nadal-kim-2021",
+    artistId: "martin-nadal",
+    year: 2021,
+    title: "Bittercoin in The Art Commons",
+    description:
+      "Kim Yoonseo discusses the calculator’s accumulating paper, resource use and open-source infrastructure.",
+    kind: "criticism",
+    sourceIds: ["kim-art-commons"],
+    status: "source-checked",
+  },
+  {
+    id: "moxarra-2025-essay",
+    artistId: "moxarra-gonzalez",
+    year: 2025,
+    title: "DYOR curatorial essay",
+    description:
+      "Nina Roehrs’s retrospective essay discusses Crypto Glossary and documents the digital exhibition space. The essay was published in December 2025.",
+    kind: "criticism",
+    sourceIds: ["roehrs-dyor-essay"],
+    status: "source-checked",
+  },
+  {
+    id: "dovey-treaty-2025",
+    artistId: "max-dovey",
+    year: 2025,
+    title: "The Treaty of Finsbury Park 2025",
+    description:
+      "Dovey reports work as a collaborative artist and live-action role-play host in the project.",
+    kind: "practice",
+    sourceIds: ["dovey-treaty"],
+    status: "artist-reported",
+  },
+  {
+    id: "johannes-gees-kleee-2019",
+    artistId: "johannes-gees",
+    year: 2019,
+    title: "kleee02",
+    description:
+      "The artist archive dates the shared generative project’s Ethereum contract to April 10, 2019.",
+    kind: "practice",
+    sourceIds: ["kleee-gees"],
+    status: "artist-reported",
+  },
+  {
+    id: "johannes-gees-kleee-2021",
+    artistId: "johannes-gees",
+    year: 2021,
+    title: "A sudden buying surge",
+    description:
+      "Swissinfo reports limited initial interest followed by demand in August 2021, giving a dated account of market rediscovery.",
+    kind: "criticism",
+    sourceIds: ["kleee-swissinfo"],
+    status: "source-checked",
+  },
+  {
+    id: "johannes-gees-kleee-2022",
+    artistId: "johannes-gees",
+    year: 2022,
+    title: "kleee02 laser projection",
+    description:
+      "Gees’s interview discusses the shared project’s presentation at Engadin Art Talks. It establishes the work’s later presentation, with individual attendance unverified for Maissen.",
+    kind: "exhibition",
+    sourceIds: ["kleee-designboom"],
+    status: "source-checked",
+  },
+  {
+    id: "kelian-maissen-kleee-2019",
+    artistId: "kelian-maissen",
+    year: 2019,
+    title: "kleee02",
+    description:
+      "The artist archive dates the shared generative project’s Ethereum contract to April 10, 2019.",
+    kind: "practice",
+    sourceIds: ["kleee-gees"],
+    status: "artist-reported",
+  },
+  {
+    id: "kelian-maissen-kleee-2021",
+    artistId: "kelian-maissen",
+    year: 2021,
+    title: "A sudden buying surge",
+    description:
+      "Swissinfo reports limited initial interest followed by demand in August 2021, giving a dated account of market rediscovery.",
+    kind: "criticism",
+    sourceIds: ["kleee-swissinfo"],
+    status: "source-checked",
+  },
+  {
+    id: "kelian-maissen-kleee-2022",
+    artistId: "kelian-maissen",
+    year: 2022,
+    title: "kleee02 laser projection",
+    description:
+      "Gees’s interview discusses the shared project’s presentation at Engadin Art Talks. It establishes the work’s later presentation, with individual attendance unverified for Maissen.",
+    kind: "exhibition",
+    sourceIds: ["kleee-designboom"],
+    status: "source-checked",
+  },
   e(
     "b18",
     "bard-ionson",
@@ -1209,6 +1996,80 @@ export const events: CareerEvent[] = [
 ];
 export const exhibitions: ResearchExhibition[] = [
   {
+    id: "gray-area-distributed-2018",
+    title: "Distributed Systems",
+    year: 2018,
+    venue: "Gray Area Festival, San Francisco",
+    kind: "exhibition",
+    artistIds: ["gabriel-dunne", "cullen-miller"],
+    sourceId: "gray-area-2018",
+    note: "The organiser’s checklist credits both artists for Claves Angelicæ. It also lists Sarah Friend, Primavera De Filippi, Harm van den Dorpel and other artists outside the current directory.",
+  },
+  {
+    id: "perfect-priceless-2018",
+    title: "Perfect & Priceless",
+    year: 2018,
+    venue: "Kate Vass Galerie, Zürich",
+    kind: "exhibition",
+    artistIds: ["gabriel-dunne", "cullen-miller"],
+    sourceId: "claves-gallery",
+    supportingSourceIds: ["claves-archive"],
+    note: "The gallery records Claves Angelicæ in the 2018–2019 exhibition. This record uses the opening year.",
+  },
+  {
+    id: "connected-bots-2019",
+    title: "Open Codes. Connected Bots",
+    year: 2019,
+    venue: "Chronus Art Center, Shanghai",
+    kind: "exhibition",
+    artistIds: ["cesar-escudero-andaluz", "martin-nadal"],
+    institutionId: "chronus-zkm",
+    sourceId: "bittercoin-zkm",
+    note: "Co-produced by Chronus Art Center and ZKM. Both artists are credited for BitterCoin.",
+  },
+  {
+    id: "art-macao-bittercoin-2021",
+    title: "Art Macao · Bittercoin",
+    year: 2021,
+    venue: "Mong-Ha Villas, Macao",
+    kind: "exhibition",
+    artistIds: ["cesar-escudero-andaluz", "martin-nadal"],
+    sourceId: "bittercoin-macao",
+    note: "The festival lists Bittercoin from July 23 to October 24, 2021.",
+  },
+  {
+    id: "edge-demiurge-2026",
+    title: "At the edge of the demiurge",
+    year: 2026,
+    venue: "Header/Footer Gallery, online",
+    kind: "exhibition",
+    artistIds: ["cesar-escudero-andaluz"],
+    sourceId: "escudero-2026",
+    note: "New Media Caucus’s October announcement names the artist. Curated by Rodrigo Guzman-Serrano.",
+  },
+  {
+    id: "dada-tate-programme-2019",
+    title: "DADA at Tate Modern · live drawing programme",
+    year: 2019,
+    venue: "Tate Modern, London, and remote participation",
+    kind: "programme",
+    artistIds: ["marko-zubak", "moxarra-gonzalez", "vanesa-stati", "serste"],
+    sourceId: "dada-tate",
+    note: "DADA’s announcement names all four artists among the participating roster for November 29. The programme included remote contributions. This is an announced programme relationship.",
+  },
+  {
+    id: "dyor-crypto-glossary-2022",
+    title: "DYOR · Crypto Glossary",
+    year: 2022,
+    venue: "Kunsthalle Zürich",
+    kind: "exhibition",
+    artistIds: ["moxarra-gonzalez"],
+    institutionId: "kunsthalle-zurich",
+    sourceId: "moxarra-glossary",
+    supportingSourceIds: ["roehrs-dyor-essay"],
+    note: "Moxarra’s illustrations and Adina Glickstein’s text were developed with Spike Art Magazine for the 2022–2023 exhibition curated by Nina Roehrs.",
+  },
+  {
     id: "spiral-fondazione-aversano",
     title: "./spiral",
     year: 2026,
@@ -1301,6 +2162,20 @@ export const exhibitions: ResearchExhibition[] = [
   },
 ];
 export const institutions: ResearchInstitution[] = [
+  {
+    id: "chronus-zkm",
+    name: "Chronus Art Center / ZKM",
+    context:
+      "Media-art institutions that co-produced Open Codes. Connected Bots in Shanghai in 2019. The evidence establishes exhibition participation.",
+    sourceId: "bittercoin-zkm",
+  },
+  {
+    id: "kunsthalle-zurich",
+    name: "Kunsthalle Zürich",
+    context:
+      "Contemporary-art institution presenting DYOR in 2022–2023. Project participation and collection accession require separate evidence.",
+    sourceId: "moxarra-glossary",
+  },
   {
     id: "bodleian",
     name: "Bodleian Libraries, Oxford",

@@ -110,7 +110,16 @@ async function main() {
       .selectArtists("worth-revisiting", "", "All", 2026)
       .map((artist) => artist.id)
       .sort(),
-    ["brandi-kyle", "lawrence-lee", "nissla", "oficinas-tk"],
+    [
+      "brandi-kyle",
+      "cullen-miller",
+      "gabriel-dunne",
+      "lawrence-lee",
+      "marko-zubak",
+      "moxarra-gonzalez",
+      "nissla",
+      "oficinas-tk",
+    ],
   );
   assert.equal(
     data.selectArtists("directory", "placeofmany", "All", 2026)[0].id,
@@ -122,6 +131,24 @@ async function main() {
       .connections("nissla", 2021)
       .some((item) => item.artist.id === "gisel-florez"),
   );
+  assert.equal(data.artists.length, 24);
+  assert.ok(data.artistStats("max-dovey", 2026).first === 2017);
+  assert.ok(
+    data
+      .connections("gabriel-dunne", 2026)
+      .some((item) => item.artist.id === "cullen-miller"),
+  );
+  assert.ok(
+    data
+      .connections("vanesa-stati", 2026, true)
+      .some((item) => item.artist.id === "serste"),
+  );
+  for (const artist of data.artists) {
+    for (const reading of data.artistCuratorialReadings(artist.id)) {
+      for (const sourceId of reading.sourceIds)
+        assert.ok(data.sources.some((source) => source.id === sourceId));
+    }
+  }
   for (const artist of data.artists) {
     for (const sourceId of artist.feature?.sourceIds ?? []) {
       assert.ok(data.sources.some((source) => source.id === sourceId));
