@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const Module = require("node:module");
 const ts = require("typescript");
-function load(relative) {
+function load(relative, imports = {}) {
   const filename = path.join(process.cwd(), relative);
   const compiled = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
     compilerOptions: {
@@ -15,6 +15,8 @@ function load(relative) {
   const child = new Module(filename, module);
   child.filename = filename;
   child.paths = module.paths;
+  child.require = (name) =>
+    imports[name] ?? Module.prototype.require.call(child, name);
   child._compile(compiled, filename);
   return child.exports;
 }
@@ -130,7 +132,44 @@ async function main() {
     .map((item) => item.id);
   assert.ok(selected.includes("bard-ionson") && selected.includes("xcopy"));
   assert.ok(!selected.includes("robbie-barrat"));
-  const route = load("src/app/api/research/draft/route.ts");
+  const publicSource = load("src/lib/research/public-source.ts");
+  const rootUrl = "https://example.org/index";
+  const childUrl = "https://example.org/exhibition";
+  const sourceText =
+    "In 2020 Sample Artist exhibited paintings in the public gallery.";
+  const pages = new Map([
+    [
+      rootUrl,
+      publicSource.parseSource(
+        '<title>Exhibition archive</title><nav><a href="/navigation">Navigation</a></nav><main><p>Read this archive of recent gallery exhibitions.</p><a href="/exhibition#roster">Gallery roster</a><a href="/exhibition">Duplicate</a><a href="#top">Top</a><a href="http://127.0.0.1/path">Local</a><a href="javascript:void(0)">Script</a></main>',
+        "text/html",
+        new URL(rootUrl),
+      ),
+    ],
+    [
+      childUrl,
+      publicSource.parseSource(sourceText, "text/plain", new URL(childUrl)),
+    ],
+  ]);
+  assert.deepEqual(pages.get(rootUrl).links, [
+    { url: childUrl, label: "Gallery roster" },
+  ]);
+  assert.ok(!pages.get(rootUrl).text.includes("Navigation"));
+  await assert.rejects(
+    publicSource.readPublicSource("http://127.0.0.1/path"),
+    /public HTTP/,
+  );
+  const createRoute = () =>
+    load("src/app/api/research/draft/route.ts", {
+      "@/lib/research/public-source": {
+        ...publicSource,
+        readPublicSource: async (url) => {
+          if (!pages.has(url)) throw new Error("Source unavailable.");
+          return pages.get(url);
+        },
+      },
+    });
+  const route = createRoute();
   const { NextRequest } = require("next/server");
   const previous = {};
   for (const name of [
@@ -247,6 +286,50 @@ async function main() {
       assert.equal((await route.POST(request(body))).status, 200);
     assert.equal((await route.POST(request(body))).status, 429);
     assert.equal(calls, 4);
+
+    const linkedRoute = createRoute();
+    const discovery = await linkedRoute.POST(
+      request({ mode: "discover", sourceUrl: rootUrl }),
+    );
+    assert.equal(discovery.status, 200);
+    assert.deepEqual((await discovery.json()).links, [
+      { url: childUrl, label: "Gallery roster" },
+    ]);
+    assert.equal(calls, 4);
+    global.fetch = async (_url, options) => {
+      calls++;
+      const sent = JSON.parse(JSON.parse(options.body).messages[1].content);
+      assert.equal(sent.sourceText, sourceText);
+      assert.equal(sent.sourceUrl, childUrl);
+      return Response.json({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                subject: sent.subject,
+                claims: [{ ...claim, evidence: sourceText }],
+              }),
+            },
+          },
+        ],
+      });
+    };
+    const linked = await linkedRoute.POST(
+      request({ mode: "linked", sourceUrl: childUrl }),
+    );
+    assert.equal(linked.status, 200);
+    const linkedDraft = await linked.json();
+    assert.equal(linkedDraft.source.url, childUrl);
+    assert.equal(linkedDraft.claims[0].evidence, sourceText);
+    assert.equal(
+      (
+        await linkedRoute.POST(
+          request({ mode: "linked", sourceUrl: "https://example.org/missing" }),
+        )
+      ).status,
+      422,
+    );
+    assert.equal(calls, 5);
   } finally {
     global.fetch = oldFetch;
     for (const [name, value] of Object.entries(previous)) {
@@ -255,7 +338,7 @@ async function main() {
     }
   }
   console.log(
-    "Passed: source integrity, temporal filters, sparse coverage, exhibition/programme distinctions, institutional and gallery lenses, fail-closed AI access, exact evidence validation, secret exclusion and rate limiting. No provider requests made.",
+    "Passed: source integrity, temporal filters, sparse coverage, exhibition/programme distinctions, institutional and gallery lenses, fail-closed AI access, exact evidence validation, public link discovery, linked-source reading, secret exclusion and rate limiting. No provider requests made.",
   );
 }
 main().catch((error) => {

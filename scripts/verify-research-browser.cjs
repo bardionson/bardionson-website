@@ -152,7 +152,7 @@ async function main() {
       .getByRole("textbox", { name: "Source URL" })
       .fill("https://example.org/research");
     await page
-      .getByRole("textbox", { name: "Author", exact: true })
+      .getByRole("textbox", { name: "Author (optional)", exact: true })
       .fill("Example writer");
     await page
       .getByRole("textbox", { name: "Author relationship" })
@@ -170,6 +170,89 @@ async function main() {
       .getByRole("status")
       .filter({ hasText: "AI research is not connected yet." })
       .waitFor();
+    const startUrl = "https://example.org/research";
+    const childUrl = "https://example.org/exhibition";
+    const unavailableUrl = "https://example.org/missing";
+    const requests = [];
+    await page.route("**/api/research/draft", async (route) => {
+      const { sourceUrl, mode, sourceText } = route.request().postDataJSON();
+      requests.push([mode, sourceUrl]);
+      assert.ok(!sourceText);
+      if (mode === "discover") {
+        await route.fulfill({
+          json: {
+            source: { url: startUrl, title: "Research index" },
+            links: [
+              { url: childUrl, label: "Exhibition" },
+              { url: unavailableUrl, label: "Missing source" },
+            ],
+            linksTruncated: false,
+          },
+        });
+      } else if (sourceUrl === unavailableUrl) {
+        await route.fulfill({
+          status: 422,
+          json: { error: "Source unavailable." },
+        });
+      } else {
+        await route.fulfill({
+          json: {
+            subject: "Artists and works named in the source",
+            source: {
+              url: sourceUrl,
+              title:
+                sourceUrl === startUrl ? "Research index" : "Exhibition roster",
+            },
+            model: "test-model",
+            warning: "Unpublished AI proposal.",
+            links: [],
+            claims:
+              sourceUrl === startUrl
+                ? []
+                : [
+                    {
+                      kind: "exhibition",
+                      year: 2020,
+                      summary: "The artist exhibited in 2020.",
+                      evidence:
+                        "In 2020 the artist exhibited a series of paintings.",
+                      scope: "artist",
+                    },
+                  ],
+          },
+        });
+      }
+    });
+    for (const name of [
+      "Artist or subject",
+      "Author (optional)",
+      "Author relationship",
+      "Source passage",
+    ]) {
+      await page.getByRole("textbox", { name }).fill("");
+    }
+    await page
+      .getByRole("button", { name: "Research page and linked sources" })
+      .click();
+    await page.getByText("3 of 3 sources processed").waitFor();
+    assert.deepEqual(requests, [
+      ["discover", startUrl],
+      ["linked", startUrl],
+      ["linked", childUrl],
+      ["linked", unavailableUrl],
+    ]);
+    await page
+      .getByRole("combobox", { name: "Sources read" })
+      .selectOption(childUrl);
+    await page
+      .getByText("In 2020 the artist exhibited a series of paintings.")
+      .waitFor();
+    await page.getByText("Sources that could not be read").click();
+    await page.getByRole("link", { name: "Missing source" }).waitFor();
+    await page
+      .getByRole("button", { name: "Download all research findings" })
+      .waitFor();
+    await page.unroute("**/api/research/draft");
     await page.goto(
       process.env.RESEARCH_URL || "http://localhost:3099/research",
     );
@@ -191,7 +274,7 @@ async function main() {
     assert.ok((await rows.first().innerText()).includes("XCOPY"));
     assert.deepEqual(errors, []);
     console.log(
-      "Passed: directory, artist selection, empty state, longevity order, event-year filtering, JSON export, exhibition/programme distinctions, connection navigation, methodology, protected service message and mobile layout.",
+      "Passed: directory, artist selection, empty state, longevity order, event-year filtering, JSON export, exhibition/programme distinctions, connection navigation, methodology, protected service message, automatic link research, and mobile layout.",
     );
     console.log("Screenshots:", output);
   } finally {

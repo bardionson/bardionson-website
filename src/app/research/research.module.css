@@ -698,7 +698,8 @@
   color: var(--quiet);
 }
 .desk input,
-.desk textarea {
+.desk textarea,
+.desk select {
   background: #142019;
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -720,6 +721,19 @@
 .desk button:disabled {
   opacity: 0.5;
   cursor: wait;
+}
+.researchActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.researchLink {
+  overflow-wrap: anywhere;
+}
+.researchLink a {
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: underline;
 }
 .draftClaim {
   border-top: 1px solid var(--line);

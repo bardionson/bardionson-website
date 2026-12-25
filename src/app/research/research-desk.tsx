@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./research.module.css";
 interface Claim {
   kind: string;
@@ -9,76 +9,271 @@ interface Claim {
   scope: string;
   review?: "accepted" | "rejected";
 }
+interface SourceReference {
+  url: string;
+  label: string;
+}
 interface Draft {
   subject: string;
   claims: Claim[];
   model: string;
-  source: { url: string; author: string; relationship: string };
+  source: { url: string; title?: string; author: string; relationship: string };
+  links: SourceReference[];
+  textTruncated: boolean;
   warning: string;
 }
+interface Discovery {
+  source: { url: string; title: string };
+  links: SourceReference[];
+  linksTruncated: boolean;
+}
+interface Reading {
+  input: SourceReference;
+  draft: Draft;
+}
+interface ResearchRun {
+  startUrl: string;
+  total: number;
+  processed: number;
+  linksTruncated: boolean;
+  failures: { source: SourceReference; error: string }[];
+}
+
+class ResearchError extends Error {
+  constructor(
+    message: string,
+    readonly halt: boolean,
+  ) {
+    super(message);
+  }
+}
+
+async function readSource<T>(
+  token: string,
+  body: Record<string, string>,
+  signal: AbortSignal,
+): Promise<T> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    signal.throwIfAborted();
+    const response = await fetch("/api/research/draft", {
+      method: "POST",
+      signal,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(body),
+    });
+    if (response.status === 429 && body.mode === "linked" && attempt < 2) {
+      const wait = Number(response.headers.get("Retry-After")) || 5;
+      await new Promise<void>((resolve, reject) => {
+        const stop = () => {
+          window.clearTimeout(timer);
+          reject(signal.reason);
+        };
+        const timer = window.setTimeout(
+          () => {
+            signal.removeEventListener("abort", stop);
+            resolve();
+          },
+          Math.min(wait, 60) * 1000,
+        );
+        signal.addEventListener("abort", stop, { once: true });
+      });
+      continue;
+    }
+    const data = await response.json().catch(() => null);
+    if (!response.ok) {
+      const message =
+        typeof data?.error === "string"
+          ? data.error
+          : "Research request failed.";
+      throw new ResearchError(
+        message,
+        [401, 429, 503].includes(response.status) ||
+          message.startsWith("The model provider"),
+      );
+    }
+    if (!data)
+      throw new ResearchError(
+        "The server returned an unreadable response.",
+        false,
+      );
+    return data as T;
+  }
+  throw new ResearchError("Research is temporarily rate limited.", true);
+}
+
 export default function ResearchDesk() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [draft, setDraft] = useState<Draft | null>(null);
+  const [readings, setReadings] = useState<Reading[]>([]);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [run, setRun] = useState<ResearchRun | null>(null);
+  const activeRequest = useRef<AbortController | null>(null);
+  const active =
+    readings.find((reading) => reading.input.url === selected) ?? readings[0];
+  const draft = active?.draft;
+
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const values = new FormData(form);
+    if (activeRequest.current) return;
+    const button = (event.nativeEvent as SubmitEvent).submitter;
+    const follow = button?.getAttribute("value") === "follow";
+    const form = new FormData(event.currentTarget);
+    const token = String(form.get("token") ?? "");
+    const fields = {
+      subject: String(form.get("subject") ?? ""),
+      sourceUrl: String(form.get("sourceUrl") ?? ""),
+      sourceText: String(form.get("sourceText") ?? ""),
+      author: String(form.get("author") ?? ""),
+      relationship: String(form.get("relationship") ?? ""),
+    };
+    const controller = new AbortController();
+    const signal = controller.signal;
+    activeRequest.current = controller;
     setBusy(true);
-    setMessage("");
-    setDraft(null);
+    setMessage(
+      follow ? "Finding links in the document…" : "Reading the source…",
+    );
+    setReadings([]);
+    setSelected(null);
+    setRun(null);
     try {
-      const response = await fetch("/api/research/draft", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${values.get("token")}`,
-        },
-        body: JSON.stringify({
-          subject: values.get("subject"),
-          sourceUrl: values.get("sourceUrl"),
-          sourceText: values.get("sourceText"),
-          author: values.get("author"),
-          relationship: values.get("relationship"),
-        }),
-      });
-      const data = await response.json();
-      if (!response.ok)
-        throw new Error(data.error || "Research request failed.");
-      setDraft(data);
+      if (!follow) {
+        const draft = await readSource<Draft>(token, fields, signal);
+        setReadings([
+          { input: { url: fields.sourceUrl, label: fields.sourceUrl }, draft },
+        ]);
+        setMessage(
+          "Draft ready. Review each finding against its supporting passage.",
+        );
+        return;
+      }
+
+      const discovery = await readSource<Discovery>(
+        token,
+        { sourceUrl: fields.sourceUrl, mode: "discover" },
+        signal,
+      );
+      const queue = [
+        { url: discovery.source.url, label: discovery.source.title },
+        ...discovery.links,
+      ];
+      const firstRun = {
+        startUrl: discovery.source.url,
+        total: queue.length,
+        processed: 0,
+        linksTruncated: discovery.linksTruncated,
+        failures: [],
+      };
+      setRun(firstRun);
       setMessage(
-        "Draft ready. Check each proposed claim against its passage before exporting.",
+        "Reading the document and following its links. Keep this tab open.",
+      );
+      let cursor = 0;
+      const processLinks = async () => {
+        while (cursor < queue.length && !signal.aborted) {
+          const index = cursor++;
+          const input = queue[index];
+          try {
+            const draft = await readSource<Draft>(
+              token,
+              {
+                ...(index === 0 ? fields : { subject: fields.subject }),
+                sourceUrl: input.url,
+                mode: "linked",
+              },
+              signal,
+            );
+            setReadings((previous) => [...previous, { input, draft }]);
+            setRun(
+              (previous) =>
+                previous && {
+                  ...previous,
+                  processed: previous.processed + 1,
+                },
+            );
+          } catch (error) {
+            if (signal.aborted) return;
+            if (error instanceof ResearchError && error.halt) {
+              controller.abort();
+              throw error;
+            }
+            setRun(
+              (previous) =>
+                previous && {
+                  ...previous,
+                  processed: previous.processed + 1,
+                  failures: [
+                    ...previous.failures,
+                    {
+                      source: input,
+                      error:
+                        error instanceof Error
+                          ? error.message
+                          : "Unable to read this source.",
+                    },
+                  ],
+                },
+            );
+          }
+        }
+      };
+      await Promise.all(
+        Array.from({ length: Math.min(3, queue.length) }, processLinks),
+      );
+      setMessage(
+        signal.aborted
+          ? "Research stopped. Findings collected so far are available below."
+          : "Research finished. Review or download the findings below.",
       );
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : "Research request failed.",
+        error instanceof ResearchError
+          ? error.message
+          : signal.aborted
+            ? "Research stopped. Findings collected so far are available below."
+            : "The research request could not be completed.",
       );
     } finally {
+      activeRequest.current = null;
       setBusy(false);
     }
   }
+
   function review(index: number, status: "accepted" | "rejected") {
-    setDraft((current) =>
-      current
-        ? {
-            ...current,
-            claims: current.claims.map((claim, i) =>
-              i === index ? { ...claim, review: status } : claim,
-            ),
-          }
-        : null,
+    setReadings((previous) =>
+      previous.map((reading) =>
+        reading.input.url === active?.input.url
+          ? {
+              ...reading,
+              draft: {
+                ...reading.draft,
+                claims: reading.draft.claims.map((claim, i) =>
+                  i === index ? { ...claim, review: status } : claim,
+                ),
+              },
+            }
+          : reading,
+      ),
     );
   }
+
   function download() {
-    if (!draft) return;
     const url = URL.createObjectURL(
       new Blob(
         [
           JSON.stringify(
             {
-              ...draft,
+              ...(run
+                ? {
+                    researchRun: run,
+                    sources: readings.map((reading) => reading.draft),
+                  }
+                : draft),
               publicationStatus: "unpublished",
-              reviewedAt: new Date().toISOString(),
+              exportedAt: new Date().toISOString(),
             },
             null,
             2,
@@ -97,64 +292,124 @@ export default function ResearchDesk() {
     <details className={styles.desk}>
       <summary>Editorial research desk · source reading & review</summary>
       <p>
-        A protected tool for the editor. It proposes records from supplied text;
-        it does not browse or publish. A server-side model connection and editor
-        access token are required. Reviews remain in this browser session until
-        exported.
+        Enter a public document URL. Research the page alone or follow its links
+        for findings with source passages. Keep this tab open during linked
+        research.
       </p>
       <form onSubmit={submit}>
         <label>
-          Artist or subject
-          <input
-            name="subject"
-            required
-            maxLength={120}
-            placeholder="Artist name"
-          />
+          Artist or subject (optional)
+          <input name="subject" maxLength={120} placeholder="Artist name" />
         </label>
         <label>
           Source URL
           <input name="sourceUrl" required type="url" placeholder="https://…" />
         </label>
         <label>
-          Author
-          <input name="author" required maxLength={120} />
+          Author (optional)
+          <input name="author" maxLength={120} />
         </label>
         <label>
-          Author relationship
+          Author relationship (optional)
           <input
             name="relationship"
-            required
             maxLength={160}
             placeholder="Curator, collector, representing gallery, artist…"
           />
         </label>
         <label>
-          Source passage
+          Source passage (optional)
           <textarea
             name="sourceText"
-            required
             minLength={40}
             maxLength={18000}
-            placeholder="Paste the passage to examine. This text and its attribution will be sent to the configured model provider."
+            placeholder="Leave blank to read the page. Paste text here if you want to use a specific passage."
           />
         </label>
         <label>
           Editor access token
           <input name="token" required type="password" autoComplete="off" />
         </label>
-        <button type="submit" disabled={busy}>
-          {busy ? "Preparing a source-grounded draft…" : "Prepare review draft"}
-        </button>
+        <div className={styles.researchActions}>
+          <button type="submit" value="follow" disabled={busy}>
+            Research page and linked sources
+          </button>
+          <button type="submit" disabled={busy}>
+            Prepare review draft
+          </button>
+          {busy && (
+            <button
+              type="button"
+              onClick={() => activeRequest.current?.abort()}
+            >
+              Stop research
+            </button>
+          )}
+        </div>
       </form>
       <p role="status" aria-live="polite">
         {message}
       </p>
-      {draft && (
+      {run && (
         <div>
           <p>
-            {draft.warning} Model: {draft.model}. Review decisions are editorial
-            notes, not proof that the source is accurate.
+            {run.processed} of {run.total} sources processed · {readings.length}{" "}
+            read · {run.failures.length} unavailable
+            {run.linksTruncated &&
+              " · The document exceeded the 1,000-link limit"}
+          </p>
+          {run.failures.length > 0 && (
+            <details>
+              <summary>Sources that could not be read</summary>
+              <ul>
+                {run.failures.map(({ source, error }) => (
+                  <li className={styles.researchLink} key={source.url}>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {source.label}
+                    </a>
+                    <p>{error}</p>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          {readings.length > 1 && (
+            <label>
+              Sources read
+              <select
+                value={active?.input.url ?? ""}
+                onChange={(event) => setSelected(event.target.value)}
+              >
+                {readings.map(({ input, draft }) => (
+                  <option key={input.url} value={input.url}>
+                    {draft.source.title || input.label} ({draft.claims.length}{" "}
+                    findings)
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
+      )}
+      {draft && (
+        <div>
+          <p className={styles.researchLink}>
+            <a
+              href={draft.source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {draft.source.title || "Open source"}
+            </a>
+          </p>
+          <p>
+            {draft.warning} Model: {draft.model}.{" "}
+            {draft.textTruncated &&
+              "Only a portion of this long page was read."}
           </p>
           {draft.claims.length === 0 && (
             <p>No supported claims were returned.</p>
@@ -183,10 +438,30 @@ export default function ResearchDesk() {
               </button>
             </article>
           ))}
-          <button type="button" onClick={download}>
-            Download review JSON
-          </button>
+          {draft.links.length > 0 && (
+            <details>
+              <summary>References on this page ({draft.links.length})</summary>
+              <ul>
+                {draft.links.map((link) => (
+                  <li className={styles.researchLink} key={link.url}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
+      )}
+      {(draft || run) && (
+        <button type="button" onClick={download}>
+          {run ? "Download all research findings" : "Download review JSON"}
+        </button>
       )}
     </details>
   );

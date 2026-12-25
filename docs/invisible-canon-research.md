@@ -25,13 +25,13 @@ For OpenRouter, use `RESEARCH_PROVIDER=openrouter`, `RESEARCH_OPENROUTER_API_KEY
 
 Never use NEXT_PUBLIC_ for these values. Never export the website environment to a public file. Secrets are not returned to the browser or logged by this route. No Tape T variables are modified by this implementation.
 
-The endpoint processes pasted source text, not arbitrary fetched URLs. It has a request size limit, 45-second provider timeout, maximum 8 claims, output token limit, exact supporting-passage validation and per-instance limit of 5 authenticated attempts per five minutes. Invalid drafts fail closed. It performs no database mutation or publishing. Public unauthenticated calls cannot spend provider credits when configured correctly.
+A public URL is enough to start. A pasted passage can focus the model on particular text. **Research page and linked sources** scans the starting document for direct references, then reads the document and each distinct link it finds. It accepts public HTML, plain text, and Markdown. Each run includes up to 1,000 links and each source is read within a 4 MB download limit and an 18,000-character text window. The desk reports long-page truncation and links it could not read. It checks every returned passage against the text submitted to the model.
 
-Per-instance throttling is not a distributed quota: use a dedicated provider spending cap before enabling this on Vercel. Longer-term work should move to a durable job queue with an account-wide budget, audit history and authenticated editor sessions.
+The browser keeps the run moving while the tab is open. Each linked page can use one model call. There are per-instance limits of 5 manual or discovery requests per five minutes and 30 linked requests per minute. Set the provider's spending cap for the size of run you want to allow.
 
-The editorial desk shows proposals and supporting passages, lets the editor accept/reject each for a draft, then downloads review JSON. Decisions are in-memory browser session state only until exported; accepting is not public publication or an independent fact check. Add approved records to data.ts through code review for this pilot.
+The desk lets an editor accept or reject findings and download a JSON review file with sources and failures. Export the file before closing the tab to keep the results. Review and add approved records to data.ts through code review.
 
-The service does not yet search, crawl, schedule, verify linked-page contents, run Google search, build market histories or predict success. No Google key is required for this stage. Google discovery can later be a separate adapter with source attribution and deduplication.
+The run follows direct references only. Scheduled jobs, general web search, and PDF or sign-in-only sources are outside this workflow. No Google key is required.
 
 [Martin Lukas Ostachowski’s History of Crypto Art and NFTs](https://mlo.art/research/history-of-crypto-art/) is a seed source for discovering artists with documented early visibility. Follow the linked primary sources and check later activity before drawing conclusions about an artist’s visibility today.
 
