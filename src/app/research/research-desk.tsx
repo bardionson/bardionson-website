@@ -52,6 +52,7 @@ async function readSource<T>(
   token: string,
   body: Record<string, string>,
   signal: AbortSignal,
+  onWait: (seconds: number) => void,
 ): Promise<T> {
   for (let attempt = 0; attempt < 3; attempt++) {
     signal.throwIfAborted();
@@ -64,20 +65,19 @@ async function readSource<T>(
       },
       body: JSON.stringify(body),
     });
-    if (response.status === 429 && body.mode === "linked" && attempt < 2) {
-      const wait = Number(response.headers.get("Retry-After")) || 5;
+    const delay = Number(response.headers.get("Retry-After"));
+    const wait = delay > 0 ? delay : 5 * 2 ** attempt + Math.random();
+    if (response.status === 429 && attempt < 2 && wait <= 120) {
+      onWait(Math.ceil(wait));
       await new Promise<void>((resolve, reject) => {
         const stop = () => {
           window.clearTimeout(timer);
           reject(signal.reason);
         };
-        const timer = window.setTimeout(
-          () => {
-            signal.removeEventListener("abort", stop);
-            resolve();
-          },
-          Math.min(wait, 60) * 1000,
-        );
+        const timer = window.setTimeout(() => {
+          signal.removeEventListener("abort", stop);
+          resolve();
+        }, wait * 1000);
         signal.addEventListener("abort", stop, { once: true });
       });
       continue;
@@ -139,9 +139,15 @@ export default function ResearchDesk() {
     setReadings([]);
     setSelected(null);
     setRun(null);
+    const onWait = (seconds: number) =>
+      setMessage(
+        "Rate limited. Retrying the current source in " +
+          seconds +
+          " seconds. Keep this tab open.",
+      );
     try {
       if (!follow) {
-        const draft = await readSource<Draft>(token, fields, signal);
+        const draft = await readSource<Draft>(token, fields, signal, onWait);
         setReadings([
           { input: { url: fields.sourceUrl, label: fields.sourceUrl }, draft },
         ]);
@@ -155,6 +161,7 @@ export default function ResearchDesk() {
         token,
         { sourceUrl: fields.sourceUrl, mode: "discover" },
         signal,
+        onWait,
       );
       const queue = [
         { url: discovery.source.url, label: discovery.source.title },
@@ -182,6 +189,10 @@ export default function ResearchDesk() {
               mode: "linked",
             },
             signal,
+            onWait,
+          );
+          setMessage(
+            "Reading the document and following its links. Keep this tab open.",
           );
           setReadings((previous) => [...previous, { input, draft }]);
           setRun(

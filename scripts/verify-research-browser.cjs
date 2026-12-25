@@ -175,6 +175,7 @@ async function main() {
     const unavailableUrl = "https://example.org/missing";
     const requests = [];
     let rejectModel = false;
+    let throttleFirstReading = false;
     await page.route("**/api/research/draft", async (route) => {
       const { sourceUrl, mode, sourceText } = route.request().postDataJSON();
       requests.push([mode, sourceUrl]);
@@ -188,6 +189,16 @@ async function main() {
               { url: unavailableUrl, label: "Missing source" },
             ],
             linksTruncated: false,
+          },
+        });
+      } else if (throttleFirstReading && sourceUrl === startUrl) {
+        throttleFirstReading = false;
+        await route.fulfill({
+          status: 429,
+          headers: { "Retry-After": "1" },
+          json: {
+            error: "OpenAI is limiting model requests.",
+            stopResearch: true,
           },
         });
       } else if (rejectModel) {
@@ -278,6 +289,26 @@ async function main() {
       ["discover", startUrl],
       ["linked", startUrl],
     ]);
+    rejectModel = false;
+    throttleFirstReading = true;
+    requests.length = 0;
+    await page
+      .getByRole("button", { name: "Research page and linked sources" })
+      .click();
+    await page
+      .getByRole("status")
+      .filter({ hasText: "Retrying the current source in 1 seconds" })
+      .waitFor();
+    assert.deepEqual(requests, [
+      ["discover", startUrl],
+      ["linked", startUrl],
+    ]);
+    await page.getByText("3 of 3 sources processed").waitFor();
+    assert.equal(
+      requests.filter(([mode, url]) => mode === "linked" && url === startUrl)
+        .length,
+      2,
+    );
     await page.unroute("**/api/research/draft");
     await page.goto(
       process.env.RESEARCH_URL || "http://localhost:3099/research",

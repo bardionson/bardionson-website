@@ -330,6 +330,61 @@ async function main() {
       422,
     );
     assert.equal(calls, 5);
+
+    process.env.RESEARCH_PROVIDER = "openai";
+    process.env.RESEARCH_MODEL = "gpt-6-sol";
+    const logged = [];
+    const logError = console.error;
+    console.error = (...args) => logged.push(args);
+    try {
+      const providerRoute = createRoute();
+      const read = () => providerRoute.POST(request(body));
+      global.fetch = async () =>
+        Response.json(
+          { error: { code: "rate_limit_exceeded" } },
+          {
+            status: 429,
+            headers: { "retry-after-ms": "5500", "Retry-After": "120" },
+          },
+        );
+      const temporary = await read();
+      assert.equal(temporary.status, 429);
+      assert.equal(temporary.headers.get("Retry-After"), "6");
+      global.fetch = async () =>
+        Response.json(
+          {
+            error: {
+              code: "project_spend_limit_exceeded",
+              message: "private upstream details",
+            },
+          },
+          { status: 429, headers: { "Retry-After": "10" } },
+        );
+      const quota = await read();
+      assert.equal(quota.status, 502);
+      assert.equal(quota.headers.get("Retry-After"), null);
+      const quotaBody = await quota.json();
+      assert.match(quotaBody.error, /API project reached its spending limit/);
+      assert.ok(quotaBody.stopResearch);
+      assert.ok(
+        !JSON.stringify([quotaBody, logged]).includes(
+          "private upstream details",
+        ),
+      );
+      global.fetch = async () =>
+        Response.json(
+          { error: { code: "rate_limit_exceeded" } },
+          {
+            status: 429,
+            headers: { "x-should-retry": "false", "Retry-After": "1" },
+          },
+        );
+      const doNotRetry = await read();
+      assert.equal(doNotRetry.status, 502);
+      assert.equal(doNotRetry.headers.get("Retry-After"), null);
+    } finally {
+      console.error = logError;
+    }
   } finally {
     global.fetch = oldFetch;
     for (const [name, value] of Object.entries(previous)) {

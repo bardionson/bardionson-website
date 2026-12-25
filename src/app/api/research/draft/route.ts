@@ -44,6 +44,46 @@ function reply(error: string, status: number) {
     { status, headers: { "Cache-Control": "no-store" } },
   );
 }
+const accountLimitMessages = new Map([
+  ["insufficient_quota", "reported insufficient API credits or quota"],
+  [
+    "credit_balance_exhausted",
+    "reported that the API credit balance is exhausted",
+  ],
+  [
+    "organization_spend_limit_exceeded",
+    "reported that the organization reached its spending limit",
+  ],
+  [
+    "project_spend_limit_exceeded",
+    "reported that the API project reached its spending limit",
+  ],
+  [
+    "api_key_spend_limit_exceeded",
+    "reported that the API key reached its spending limit",
+  ],
+  [
+    "organization_usage_limit_exceeded",
+    "reported that the organization reached its approved usage limit",
+  ],
+  [
+    "billing_hard_limit_reached",
+    "reported that the API account reached its billing limit",
+  ],
+]);
+
+function retryAfter(headers: Headers): number | undefined {
+  const millis = Number(headers.get("retry-after-ms"));
+  if (Number.isFinite(millis) && millis > 0) return Math.ceil(millis / 1000);
+  const value = headers.get("retry-after");
+  if (!value) return;
+  const delay = Number(value);
+  if (Number.isFinite(delay)) return delay > 0 ? Math.ceil(delay) : undefined;
+  const date = Date.parse(value);
+  if (Number.isFinite(date) && date > Date.now())
+    return Math.ceil((date - Date.now()) / 1000);
+}
+
 export async function POST(request: NextRequest) {
   const expected = process.env.RESEARCH_ADMIN_TOKEN?.trim();
   const provider = process.env.RESEARCH_PROVIDER?.trim() || "openrouter";
@@ -257,39 +297,59 @@ export async function POST(request: NextRequest) {
     );
     if (!response.ok) {
       const failure = await response.json().catch(() => null);
-      const code = failure?.error?.code;
+      const code =
+        typeof failure?.error?.code === "string" ? failure.error.code : "";
       const status = response.status;
       const providerName = direct ? "OpenAI" : "OpenRouter";
-      let detail =
-        "The model provider returned HTTP " +
-        status +
-        ". Try again in a moment.";
-      if (code === "model_not_found" || status === 404)
+      const accountLimit =
+        accountLimitMessages.get(code) ??
+        (failure?.error?.type === "insufficient_quota" || status === 402
+          ? accountLimitMessages.get("insufficient_quota")
+          : undefined);
+      const retryable =
+        !accountLimit &&
+        (status === 429 ||
+          (status === 503 && code === "server_is_overloaded")) &&
+        response.headers.get("x-should-retry")?.toLowerCase() !== "false";
+      const wait = retryable ? retryAfter(response.headers) : undefined;
+
+      let detail = providerName + " returned HTTP " + status + ".";
+      if (accountLimit) detail = providerName + " " + accountLimit + ".";
+      else if (code === "model_not_found" || status === 404)
         detail =
           providerName +
           " could not find the configured model for this API project.";
       else if (status === 401 || status === 403)
         detail =
           providerName + " rejected the research API key or its permissions.";
-      else if (code === "insufficient_quota" || status === 402)
-        detail = providerName + " reported insufficient API credits or quota.";
       else if (status === 429)
+        detail = retryable
+          ? providerName +
+            " is limiting model requests. Check the model’s request and token limits in the API project if this keeps happening."
+          : providerName +
+            " rejected the request with a limit that it marked as non-retryable.";
+      else if (status === 503 && retryable)
         detail =
-          providerName +
-          " is rate limiting model requests. Try again in a moment.";
+          providerName + " reports that the model is temporarily overloaded.";
       else if (status === 400)
         detail = providerName + " rejected the model request format.";
+
       const requestId = response.headers.get("x-request-id") ?? "";
       console.error("Editorial research provider request failed", {
         provider,
         status,
+        code: /^[a-z][a-z0-9_]{0,63}$/.test(code) ? code : undefined,
+        retryable,
+        retryAfter: wait,
         requestId: /^req_[a-z0-9]{8,100}$/i.test(requestId)
           ? requestId
           : undefined,
       });
+      const headers = new Headers({ "Cache-Control": "no-store" });
+      if (wait) headers.set("Retry-After", String(wait));
       return NextResponse.json(
         { error: detail, stopResearch: true },
-        { status: 502, headers: { "Cache-Control": "no-store" } },
+        { status: retryable ? 429 : 502, headers },
       );
     }
     const result = await response.json();
