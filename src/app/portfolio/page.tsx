@@ -45,6 +45,9 @@ export default function PortfolioPage() {
                         <Link href="/licensing" className="glassmorphism hover:bg-white/10 text-white px-6 py-3 rounded-full font-medium transition-colors whitespace-nowrap">
                             Print Licensing
                         </Link>
+                        <Link href="/public-art" className="glassmorphism hover:bg-white/10 text-white px-6 py-3 rounded-full font-medium transition-colors whitespace-nowrap">
+                            Public Art
+                        </Link>
                         <Link href="/cv" className="glassmorphism hover:bg-white/10 text-white px-6 py-3 rounded-full font-medium transition-all hover:scale-105 inline-flex items-center gap-2 whitespace-nowrap">
                             View Full CV &amp; Exhibitions →
                         </Link>
