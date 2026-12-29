@@ -155,6 +155,7 @@ export default function RootLayout({
                 <p>© {new Date().getFullYear()} Bård Ionson Studio. All rights reserved.</p>
                 <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-3">
                   <Link href="/installations" className="hover:text-white transition-colors">Installations</Link>
+                  <Link href="/public-art" className="hover:text-white transition-colors">Public Art</Link>
                   <Link href="/press-kit" className="hover:text-white transition-colors">Press Kit</Link>
                   <Link href="/cv" className="hover:text-white transition-colors">CV</Link>
                   <Link href="/news" className="hover:text-white transition-colors">News &amp; Press</Link>

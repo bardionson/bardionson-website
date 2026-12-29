@@ -16,6 +16,7 @@ const staticRoutes: Array<{
   { path: "/collect", changeFrequency: "weekly", priority: 0.9 },
   { path: "/print-at-home", changeFrequency: "weekly", priority: 0.85 },
   { path: "/installations", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/public-art", changeFrequency: "monthly", priority: 0.85 },
   { path: "/primary-market", changeFrequency: "weekly", priority: 0.85 },
   { path: "/secondary-market", changeFrequency: "daily", priority: 0.75 },
   { path: "/licensing", changeFrequency: "monthly", priority: 0.8 },
