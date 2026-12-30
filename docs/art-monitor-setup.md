@@ -45,21 +45,21 @@ No manual SQL migrations are needed:
 
 ## 4. Scheduled Polling (`vercel.json`)
 
-`vercel.json` configures Vercel Cron to hit `/api/monitor/cron` every **20 minutes**:
+`vercel.json` configures Vercel Cron to hit `/api/monitor/cron` every **6 hours**:
 
 ```json
 {
   "crons": [
     {
       "path": "/api/monitor/cron",
-      "schedule": "*/20 * * * *"
+      "schedule": "0 */6 * * *"
     }
   ]
 }
 ```
 
 ### Vercel Hobby Plan Note
-Vercel's **Pro** plan supports `*/20 * * * *`. If this project is on the **Hobby** plan (which only permits once-per-day Vercel crons), change `schedule` in `vercel.json` to `"0 9 * * *"` (or remove `crons`) and call `https://bardionson.art/api/monitor/cron` every 15–20 minutes from an external scheduler like **cron-job.org** or a **GitHub Actions** schedule with header:
+Vercel's **Pro** plan supports `0 */6 * * *`. If this project is on the **Hobby** plan (which only permits once-per-day Vercel crons), change `schedule` in `vercel.json` to `"0 9 * * *"` (or remove `crons`) and call `https://bardionson.art/api/monitor/cron` every 6 hours from an external scheduler like **cron-job.org** or a **GitHub Actions** schedule with header:
 
 ```text
 Authorization: Bearer <YOUR_CRON_SECRET>

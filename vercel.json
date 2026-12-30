@@ -7,7 +7,7 @@
     },
     {
       "path": "/api/monitor/cron",
-      "schedule": "*/20 * * * *"
+      "schedule": "0 */6 * * *"
     },
     {
       "path": "/api/research/cron",
