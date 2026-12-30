@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Play, X } from "lucide-react";
 import {
+  ARTCRUSH_URL,
   barricadeWorks,
   digitalScreenSamples,
   transitShowcase,
@@ -13,6 +14,27 @@ function aspectClass(aspect: "landscape" | "portrait" | "square") {
   if (aspect === "portrait") return "aspect-[9/16] max-h-[420px] mx-auto";
   if (aspect === "square") return "aspect-square max-h-[380px] mx-auto";
   return "aspect-video";
+}
+
+function renderPartner(partner: string) {
+  const token = "ArtCrush Gallery";
+  if (!partner.includes(token)) return partner;
+  const parts = partner.split(token);
+  return parts.map((part, index) => (
+    <span key={index}>
+      {part}
+      {index < parts.length - 1 && (
+        <a
+          href={ARTCRUSH_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-white transition-colors"
+        >
+          {token}
+        </a>
+      )}
+    </span>
+  ));
 }
 
 function VimeoPreviewCard({
@@ -110,7 +132,7 @@ export function TransitShowcaseGrid() {
               {item.title}
             </h3>
             <p className="text-xs text-white/55 mb-3">
-              {item.artwork} · {item.partner}
+              {item.artwork} · {renderPartner(item.partner)}
             </p>
             <p className="text-sm text-white/70 leading-relaxed mt-auto">
               {item.description}

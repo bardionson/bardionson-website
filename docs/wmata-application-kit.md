@@ -19,17 +19,17 @@ Upload folder (gitignored, local): `wmata-upload-pack/`
 
 ## 2. Bio (≤50 words — no special characters `@ # $ ^ & * _ + = ? \ /`)
 
-> Bård Ionson is a Virginia-based generative artist and systems engineer whose work bridges photography, code, and interactive installations. Held in the permanent collections of Oxford University Bodleian Libraries and the Francisco Carolinum Museum, he is a 2026 .ART Award finalist with public digital screen exhibitions internationally.
+Bård Ionson is a Virginia-based generative artist and systems engineer whose work bridges photography, code, and interactive installations. Held in the permanent collections of Oxford University Bodleian Libraries and the Francisco Carolinum Museum, his work has appeared on public digital screens in rail stations, airports, and cities internationally.
 
-*(46 words — zero forbidden characters)*
+*(48 words — zero forbidden characters)*
 
 ---
 
 ## 3. Artist Statement (≤100 words — no special characters `@ # $ ^ & * _ + = ? \ /`)
 
-> My work explores the space between the familiar and the imagined, transforming original photography and custom code into luminous public artworks designed for everyday movement. Whether animating transit screens, wrapping construction walls in joyful color, or inviting commuters to freeze a live frame into a free physical print, I aim to bring curiosity and calm to shared civic spaces. Drawing on prior exhibitions across Northern Virginia, Washington DC, and international transit hubs, every project is delivered ready for custom digital displays, large-scale architectural panels, and hands-on community activations.
+I make generative visual art, motion loops for public screens, large-scale graphic panels, and interactive installations. Drawn to the space between the familiar and the imagined, I begin with my own photographs and paintings, then transform them through custom code, generative models, and electronic hardware until something unexpected comes into view. This matters because transit spaces are where diverse communities cross paths in daily routine. Offering commuters a brief moment of luminous color, calm curiosity, or hands-on creative choice turns a passing corridor into a shared human experience and brings wonder into everyday civic life.
 
-*(92 words — zero forbidden characters)*
+*(95 words — zero forbidden characters)*
 
 ---
 

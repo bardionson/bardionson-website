@@ -14,14 +14,14 @@ Institutional recognition separates specialist context and relationship type. No
 
 The public dashboard needs no AI credentials. Configure the editorial service in Vercel Production and redeploy.
 
-| Variable | Direct OpenAI setting |
+| Variable | Direct Google Gemini setting |
 | --- | --- |
-| `RESEARCH_PROVIDER` | `openai` |
-| `RESEARCH_OPENAI_API_KEY` | A server-side key from the OpenAI API project in the organization that holds the credits |
-| `RESEARCH_MODEL` | A direct OpenAI model ID that supports strict structured outputs, such as `gpt-6-sol` |
+| `RESEARCH_PROVIDER` | `google` |
+| `GOOGLE_API_KEY` | A server-side Gemini API key (`RESEARCH_GOOGLE_API_KEY` and `GEMINI_API_KEY` are also accepted in priority order) |
+| `RESEARCH_MODEL` | Optional. Defaults to `gemini-2.5-flash` when using Google |
 | `RESEARCH_ADMIN_TOKEN` | The secret you use to sign in to the editorial form. |
 
-For OpenRouter, use `RESEARCH_PROVIDER=openrouter`, `RESEARCH_OPENROUTER_API_KEY`, and an OpenRouter model ID. An unset provider preserves the previous OpenRouter configuration. Calls use the configured provider only.
+To switch later to **OpenRouter**, set `RESEARCH_PROVIDER=openrouter`, `RESEARCH_OPENROUTER_API_KEY`, and an OpenRouter model ID in `RESEARCH_MODEL`. To switch to **direct OpenAI**, set `RESEARCH_PROVIDER=openai`, `RESEARCH_OPENAI_API_KEY`, and an OpenAI model ID that supports strict structured outputs. If `RESEARCH_PROVIDER` is unset, Google is used when a Google key is set without `RESEARCH_OPENROUTER_API_KEY`; otherwise OpenRouter is selected. Calls use the configured provider only.
 
 Never use NEXT_PUBLIC_ for these values. Never export the website environment to a public file. Secrets are not returned to the browser or logged by this route. No Tape T variables are modified by this implementation.
 
@@ -31,7 +31,7 @@ The browser keeps the run moving while the tab is open. Each linked page can use
 
 The desk lets an editor accept or reject findings and download a JSON review file with sources and failures. Export the file before closing the tab to keep the results. Review and add approved records to data.ts through code review.
 
-The run follows direct references only. Scheduled jobs, general web search, and PDF or sign-in-only sources are outside this workflow. No Google key is required.
+The run follows direct references only. Scheduled jobs, general web search, and PDF or sign-in-only sources are outside this workflow. No Google Search API key is required; a Gemini API key is only needed when using `RESEARCH_PROVIDER=google`.
 
 [Martin Lukas Ostachowski’s History of Crypto Art and NFTs](https://mlo.art/research/history-of-crypto-art/) is a seed source for discovering artists with documented early visibility. Follow the linked primary sources and check later activity before drawing conclusions about an artist’s visibility today.
 

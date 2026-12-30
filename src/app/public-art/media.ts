@@ -1,3 +1,5 @@
+export const ARTCRUSH_URL = "https://www.artcrush.com";
+
 export type TransitPlacement = {
   id: string;
   title: string;

@@ -202,6 +202,9 @@ async function main() {
   for (const name of [
     "RESEARCH_ADMIN_TOKEN",
     "RESEARCH_PROVIDER",
+    "RESEARCH_GOOGLE_API_KEY",
+    "GOOGLE_API_KEY",
+    "GEMINI_API_KEY",
     "RESEARCH_OPENAI_API_KEY",
     "RESEARCH_OPENROUTER_API_KEY",
     "RESEARCH_MODEL",
@@ -411,6 +414,142 @@ async function main() {
       assert.equal(doNotRetry.headers.get("Retry-After"), null);
     } finally {
       console.error = logError;
+    }
+
+    // Direct Google Gemini provider tests (isolated route instance).
+    const googleRoute = createRoute();
+    delete process.env.RESEARCH_MODEL;
+    delete process.env.RESEARCH_OPENROUTER_API_KEY;
+    delete process.env.RESEARCH_OPENAI_API_KEY;
+    process.env.RESEARCH_PROVIDER = "google";
+    assert.equal((await googleRoute.POST(request(body))).status, 503);
+
+    process.env.GOOGLE_API_KEY = "google-test-key";
+    let googleCalls = 0;
+    global.fetch = async (url, options) => {
+      googleCalls++;
+      assert.equal(
+        url,
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      );
+      assert.ok(!String(url).includes("google-test-key"));
+      assert.equal(options.headers["x-goog-api-key"], "google-test-key");
+      assert.equal(options.headers.Authorization, undefined);
+      const sent = JSON.parse(options.body);
+      assert.ok(sent.systemInstruction?.parts?.[0]?.text);
+      assert.equal(sent.contents?.[0]?.role, "user");
+      assert.equal(sent.generationConfig.responseMimeType, "application/json");
+      assert.equal(sent.generationConfig.responseSchema.type, "OBJECT");
+      assert.equal(sent.generationConfig.responseSchema.properties.claims.type, "ARRAY");
+      return Response.json({
+        modelVersion: "gemini-2.5-flash-preview",
+        candidates: [
+          {
+            content: {
+              parts: [
+                { thought: true, text: "internal reasoning not json" },
+                {
+                  text: JSON.stringify({
+                    subject: body.subject,
+                    claims: [claim],
+                  }),
+                },
+              ],
+            },
+          },
+        ],
+      });
+    };
+    const googleRes = await googleRoute.POST(request(body));
+    assert.equal(googleRes.status, 200);
+    const googleBody = await googleRes.json();
+    assert.equal(googleBody.model, "gemini-2.5-flash-preview");
+    assert.equal(googleBody.claims[0].evidence, body.sourceText);
+    assert.ok(!JSON.stringify(googleBody).includes("google-test-key"));
+    assert.equal(googleCalls, 1);
+
+    // Auto-select Google when RESEARCH_PROVIDER is unset and only GOOGLE_API_KEY is present.
+    delete process.env.RESEARCH_PROVIDER;
+    const autoGoogleRes = await googleRoute.POST(request(body));
+    assert.equal(autoGoogleRes.status, 200);
+    assert.equal(googleCalls, 2);
+
+    // Keep defaulting to OpenRouter when RESEARCH_PROVIDER is unset and OpenRouter key is set.
+    process.env.RESEARCH_OPENROUTER_API_KEY = "dummy-openrouter";
+    process.env.RESEARCH_MODEL = "provider/model";
+    let autoOrCalls = 0;
+    global.fetch = async (url) => {
+      autoOrCalls++;
+      assert.equal(url, "https://openrouter.ai/api/v1/chat/completions");
+      return Response.json({
+        model: "provider/model",
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                subject: body.subject,
+                claims: [claim],
+              }),
+            },
+          },
+        ],
+      });
+    };
+    const autoOrRes = await googleRoute.POST(request(body));
+    assert.equal(autoOrRes.status, 200);
+    assert.equal(autoOrCalls, 1);
+
+    // Google error handling: UNAVAILABLE -> 429 retryable; PERMISSION_DENIED -> 502 stopResearch.
+    process.env.RESEARCH_PROVIDER = "google";
+    delete process.env.RESEARCH_MODEL;
+    const googleLogged = [];
+    const savedLogError = console.error;
+    console.error = (...args) => googleLogged.push(args);
+    try {
+      global.fetch = async () =>
+        Response.json(
+          {
+            error: {
+              code: 503,
+              status: "UNAVAILABLE",
+              message: "private google details",
+            },
+          },
+          { status: 503, headers: { "Retry-After": "4" } },
+        );
+      const unavailableRes = await googleRoute.POST(request(body));
+      assert.equal(unavailableRes.status, 429);
+      assert.equal(unavailableRes.headers.get("Retry-After"), "4");
+      const unavailableBody = await unavailableRes.json();
+      assert.ok(
+        !JSON.stringify([unavailableBody, googleLogged]).includes(
+          "private google details",
+        ),
+      );
+
+      global.fetch = async () =>
+        Response.json(
+          {
+            error: {
+              code: 403,
+              status: "PERMISSION_DENIED",
+              message: "private permission details",
+            },
+          },
+          { status: 403 },
+        );
+      const deniedRes = await googleRoute.POST(request(body));
+      assert.equal(deniedRes.status, 502);
+      const deniedBody = await deniedRes.json();
+      assert.ok(deniedBody.stopResearch);
+      assert.match(deniedBody.error, /Google Gemini rejected the research API key/);
+      assert.ok(
+        !JSON.stringify([deniedBody, googleLogged]).includes(
+          "private permission details",
+        ),
+      );
+    } finally {
+      console.error = savedLogError;
     }
   } finally {
     global.fetch = oldFetch;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { StudioInquiryForm } from "@/components/forms/StudioInquiryForm";
 import { SITE_URL, STUDIO_EMAIL, absoluteUrl } from "@/lib/site";
-import { communityActivations } from "./media";
+import { ARTCRUSH_URL, communityActivations } from "./media";
 import {
   BarricadeWorksGallery,
   DigitalScreenSamplesGrid,
@@ -134,7 +134,16 @@ export default function PublicArtPage() {
             Proven on Public Transit &amp; Civic Screens
           </h2>
           <p className="text-white/70 leading-relaxed">
-            In partnership with ArtCrush Gallery, Clear Channel, Times OOH, and regional outdoor media networks, these works have played above rail departure boards, inside airport terminals, on public kiosks, architectural concourses, highway billboards, and street-level transit signage across Belgium (Namur Rail Station), India (Chandigarh Airport), the Netherlands, Spain, Jordan, and New York City (including Oculus Digital Visions).
+            In partnership with{" "}
+            <a
+              href={ARTCRUSH_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline underline-offset-4 hover:text-white transition-colors"
+            >
+              ArtCrush Gallery ↗
+            </a>
+            , the global public digital-art platform, alongside Clear Channel, Times OOH, and regional outdoor media networks, these works have played above rail departure boards, inside airport terminals, on public kiosks, architectural concourses, highway billboards, and street-level transit signage across Belgium (Namur Rail Station), India (Chandigarh Airport), the Netherlands, Spain, Jordan, and New York City (including Oculus Digital Visions).
           </p>
         </div>
 
@@ -356,7 +365,17 @@ export default function PublicArtPage() {
               <li>Francisco Carolinum Museum, Linz (<em>Alternate Fires</em>)</li>
               <li>2026 .ART Award Finalist (<em>Balloons In The Sky</em>)</li>
               <li>2024 We Love the Art Winner, AI Category (<em>Spirit Of Fire</em>)</li>
-              <li>ArtCrush Gallery — Belgium, India, Netherlands, Spain, Jordan &amp; NYC</li>
+              <li>
+                <a
+                  href={ARTCRUSH_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline underline-offset-4 hover:text-white transition-colors"
+                >
+                  ArtCrush Gallery ↗
+                </a>{" "}
+                — Belgium, India, Netherlands, Spain, Jordan &amp; NYC
+              </li>
             </ul>
             <div className="pt-2 flex flex-wrap gap-3 text-sm">
               <a
