@@ -15,6 +15,7 @@ const disallowPaths = [
   "/api/subscribe",
   "/api/inquire",
   "/api/monitor/",
+  "/api/research/",
   "/collectors",
   "/monitor",
   "/admin/",

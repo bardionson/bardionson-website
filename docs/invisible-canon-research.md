@@ -27,7 +27,11 @@ Never use NEXT_PUBLIC_ for these values. Never export the website environment to
 
 A public URL is enough to start. A pasted passage can focus the model on particular text. **Research page and linked sources** scans the starting document for direct references, then reads the document and each distinct link it finds. It accepts public HTML, plain text, and Markdown. Each run includes up to 1,000 links and each source is read within a 4 MB download limit and an 18,000-character text window. The desk reports long-page truncation and links it could not read. It checks every returned passage against the text submitted to the model.
 
-The browser keeps the run moving while the tab is open. Each linked page can use one model call. There are per-instance limits of 5 manual or discovery requests per five minutes and 30 linked requests per minute. Set the provider's spending cap for the size of run you want to allow.
+The desk also supports **background research jobs** backed by Neon Postgres (`DATABASE_URL`). Click **Run in background (safe to close tab)** to queue a URL and its discovered links into `research_jobs` and `research_job_items`. You can close the tab immediately: `/api/research/cron` runs every 5 minutes (`*/5 * * * *` in `vercel.json`, authorized by `CRON_SECRET`), processes pending sources in batches, persists every finding and error to Neon, and sends a completion email via Resend when a job finishes or stops. Reopen `/research` and click **Load saved jobs** to inspect progress, accept or reject claims (persisted in Neon), stop a job, or download the JSON export.
+
+A read-only, non-secret status endpoint at `/api/research/status` reports provider, model, token, database, cron, and email readiness without exposing any credentials.
+
+The browser-driven **Research page and linked sources** mode remains available for quick in-tab runs. Each linked page can use one model call. There are per-instance limits of 5 manual or discovery requests per five minutes and 30 linked requests per minute. Set the provider's spending cap for the size of run you want to allow.
 
 The desk lets an editor accept or reject findings and download a JSON review file with sources and failures. Export the file before closing the tab to keep the results. Review and add approved records to data.ts through code review.
 

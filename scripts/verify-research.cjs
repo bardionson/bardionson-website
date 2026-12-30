@@ -186,8 +186,13 @@ async function main() {
     publicSource.readPublicSource("http://127.0.0.1/path"),
     /public HTTP/,
   );
+  const createEngine = () =>
+    load("src/lib/research/engine.ts", {
+      "@/lib/research/public-source": publicSource,
+    });
   const createRoute = () =>
     load("src/app/api/research/draft/route.ts", {
+      "@/lib/research/engine": createEngine(),
       "@/lib/research/public-source": {
         ...publicSource,
         readPublicSource: async (url) => {
@@ -441,6 +446,14 @@ async function main() {
       assert.equal(sent.generationConfig.responseMimeType, "application/json");
       assert.equal(sent.generationConfig.responseSchema.type, "OBJECT");
       assert.equal(sent.generationConfig.responseSchema.properties.claims.type, "ARRAY");
+      assert.equal(sent.generationConfig.maxOutputTokens, 8192);
+      assert.equal(sent.generationConfig.thinkingConfig.thinkingBudget, 512);
+      const statusCheck = createEngine().resolveResearchConfig().status;
+      assert.equal(statusCheck.configured, true);
+      assert.equal(statusCheck.provider, "google");
+      assert.equal(statusCheck.model, "gemini-2.5-flash");
+      assert.ok(!JSON.stringify(statusCheck).includes("google-test-key"));
+      assert.ok(!JSON.stringify(statusCheck).includes(token));
       return Response.json({
         modelVersion: "gemini-2.5-flash-preview",
         candidates: [
