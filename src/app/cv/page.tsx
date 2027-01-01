@@ -282,6 +282,14 @@ export default function CVPage() {
                 <section className="mb-12">
                     <h2 className="text-2xl font-bold mb-6 border-b border-white/10 pb-4">Proudly in the Collections of</h2>
                     <div className="flex flex-wrap gap-2">
+                        <a
+                            href="https://cyborg.art/collection"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs bg-white/5 border border-white/10 rounded-full px-3 py-1 text-white/60 hover:text-primary hover:border-primary/30 transition-colors"
+                        >
+                            Cyborg DAO
+                        </a>
                         {[
                             "Benoit Couty", "Anne Spalter", "TokenAngels", "BatSoupYum", "Bryan Brinkman",
                             "EZinCrypto", "La Virgen del Crypto", "Elsie Edicurial", "Coldie", "Colborn Bell",
